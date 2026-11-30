@@ -304,7 +304,9 @@
   .day.today .num{outline:2px solid rgba(255,158,195,.7);outline-offset:2px;}
   .day.sel .num{box-shadow:0 0 0 2px #3A2E3C;}
   .day.today.sel .num{box-shadow:none;}
-  .day.future .num{opacity:.32;}
+  .day.future .num{opacity:.42;color:#B0A0BC;}
+  .day.future.planned .num{opacity:1;background:#F4EDFF;color:#7B58B4;}
+  .day .dot{position:absolute;bottom:1px;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:99px;background:#A97FE0;}
   .day:active .num{transform:scale(.92);}
   .blank{height:1px;}
 
@@ -317,6 +319,7 @@
   .legend .l0{background:#F7F1F7;} .legend .l1{background:#FFE9F1;} .legend .l2{background:#FFD3E2;}
   .legend .l3{background:#FFB7D0;} .legend .l4{background:linear-gradient(140deg,#FF9EC3,#C9B6FF);}
   .legend span{font-size:10.5px;font-weight:700;color:#BDACBD;margin-left:3px;}
+  .legend .lg-dot{width:6px;height:6px;border-radius:99px;background:#A97FE0;margin-left:8px;}
 
   .howto{margin-top:18px;background:#FFFFFFB8;border:1px solid var(--line);border-radius:14px;padding:0 14px;}
   .howto summary{
@@ -376,6 +379,16 @@
     font-size:13px;font-weight:900;color:#8B4E7A;background:#FFF0F6;border:1.5px solid #FFD3E4;
   }
   .seed-btn:active{transform:scale(.96);}
+
+  /* ── 미리 적어 둔 할 일(미래 날짜) ── */
+  .item.plan-item{background:linear-gradient(180deg,#FCF8FF,#FFFFFF);border:1px solid #F2E9FB;}
+  .item.plan-item .emoji{background:#F5EEFF;}
+  .item.plan-item .name{color:#5C4B69;}
+  .plan-badge{
+    flex:0 0 auto;font-size:10.5px;font-weight:900;color:#7B58B4;background:#F3EBFF;
+    border:1px solid #E7DBFA;border-radius:99px;padding:5px 9px;white-space:nowrap;letter-spacing:-.01em;
+  }
+  .dn-tag.future{color:#2E7D5B;background:#E9F9F1;}
   .add .add-ic{font-size:18px;font-weight:600;line-height:1;}
   .add .add-txt{font-size:14px;font-weight:800;}
 
@@ -562,7 +575,7 @@
       <span class="count-chip" id="countChip">0 / 0</span>
     </div>
     <div class="hint" id="hint">
-      <span>💡 카드를 톡 누르면 체크, <b>⋯</b>를 누르면 수정할 수 있어요</span>
+      <span id="hintTxt">💡 카드를 톡 누르면 체크, <b>⋯</b>를 누르면 수정할 수 있어요</span>
       <button id="hintClose" aria-label="안내 닫기">×</button>
     </div>
     <div class="list" id="list"></div>
@@ -585,6 +598,7 @@
     <div class="legend">
       <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i>
       <span>색이 진할수록 많이 해냈어요</span>
+      <i class="lg-dot"></i><span>미리 적어 둔 날</span>
     </div>
   </section>
 
@@ -671,7 +685,7 @@
   /* ─────────── 저장소 ─────────── */
   var KEY = 'daye_check_v1';
 
-  var APP_VERSION = 6;
+  var APP_VERSION = 7;
 
   var DEFAULT_ITEMS = [
     { id: 'knit',      emoji: '📦', name: '니트레터링 오늘 보낼 거 확인', desc: '주문·발송 건 유무 확인하기', type: 'check', target: 1, color: 1 },
@@ -783,6 +797,11 @@
       state.v = 6;
     }
 
+    if (!(state.v >= 7)) {
+      // v7: 미래 날짜 미리 적기. 저장 구조 그대로(그날만 항목은 이미 snapshot에 들어간다).
+      state.v = 7;
+    }
+
     // 저장된 날짜 형태 보정 (값·스냅샷·메모). 기록은 지우지 않는다.
     Object.keys(state.days).forEach(function (k) {
       var d = state.days[k];
@@ -878,10 +897,12 @@
     return (-diff) + '일 후';
   }
   function floorDay() { return addDays(todayKey(), -370); }
+  function ceilDay() { return addDays(todayKey(), 365); } // 미리 적기는 1년 앞까지
 
   function ensureDay(k, seed) {
     if (!state.days[k]) {
-      var snap = seed ? state.items.filter(function (it) { return isActiveOn(it, k); }).map(function (it) {
+      // 미래 날짜에는 루틴을 미리 채우지 않는다(미리 적은 '그날만' 항목만 담는다)
+      var snap = (seed && !isFuture(k)) ? state.items.filter(function (it) { return isActiveOn(it, k); }).map(function (it) {
         return { id: it.id, target: it.target, startDate: it.startDate || null };
       }) : [];
       state.days[k] = { values: {}, snapshot: snap };
@@ -914,7 +935,11 @@
         if ((found.startDate || null) !== (it.startDate || null)) { found.startDate = it.startDate || null; changed = true; }
       }
     }
-    var kept = day.snapshot.filter(function (s) { return !!activeIds[s.id]; });
+    var kept = day.snapshot.filter(function (s) {
+      if (activeIds[s.id]) return true;
+      // 미리 적어 둔 '그날만' 항목은 그날이 되어도 오늘 목록에 남긴다
+      return !findItem(s.id) && typeof s.name === 'string' && !!s.name;
+    });
     if (kept.length !== day.snapshot.length) { day.snapshot = kept; changed = true; }
     if (changed) save();
   }
@@ -953,6 +978,19 @@
   function findItem(id) {
     for (var i = 0; i < state.items.length; i++) if (state.items[i].id === id) return state.items[i];
     return null;
+  }
+
+  // 미래 날짜에 미리 적어 둔 '그날만' 항목
+  function plansOf(k) {
+    var d = state.days[k];
+    if (!d || !Array.isArray(d.snapshot)) return [];
+    return d.snapshot.filter(function (s) { return s && typeof s.name === 'string' && !!s.name; });
+  }
+  function hasPlan(k) {
+    if (plansOf(k).length > 0) return true;
+    var d = state.days[k];
+    if (d && d.notes) { for (var n in d.notes) if (d.notes[n]) return true; }
+    return false;
   }
 
   // 그 날 화면에 보여 줄 항목들. 저장된 기록이 있으면 그날의 스냅샷을,
@@ -1045,7 +1083,7 @@
     dayTag: $('dayTag'), pastBar: $('pastBar'), pastTxt: $('pastTxt'),
     backToday: $('backToday'), prevDay: $('prevDay'), nextDay: $('nextDay'), dnLabel: $('dnLabel'),
     pct: $('pct'), pctSub: $('pctSub'), barFill: $('barFill'), bar: $('bar'), msg: $('msg'),
-    list: $('list'), listTitle: $('listTitle'), countChip: $('countChip'), hint: $('hint'), addLabel: $('addLabel'),
+    list: $('list'), listTitle: $('listTitle'), countChip: $('countChip'), hint: $('hint'), hintTxt: $('hintTxt'), addLabel: $('addLabel'),
     calLabel: $('calLabel'), calGrid: $('calGrid'), calSum: $('calSum'), calDetail: $('calDetail'), calTitle: $('calTitle'),
     prevM: $('prevM'), nextM: $('nextM'),
     sheetWrap: $('sheetWrap'), sheetTitle: $('sheetTitle'), emojiGrid: $('emojiGrid'),
@@ -1073,6 +1111,23 @@
     var col = colorOf(it);
     var note = getNote(k, it.id);
     var style = ' style="--it-bg:' + col.bg + ';--it-ink:' + col.ink + ';--it-soft:' + col.soft + '"';
+
+    // 미래 날짜는 '미리 적기' 모드 — 체크 대신 적어 둔 내용을 보고 고칠 수 있다
+    if (isFuture(k)) {
+      var psub = it.type === 'count'
+        ? '하루 ' + it.target + (it.target >= 10 ? '개' : '회') + ' 예정'
+        : (it.desc || '한 번 체크');
+      return '<div class="item plan-item" data-id="' + esc(it.id) + '"' + style + '>' +
+               '<span class="emoji" data-act="edit">' + esc(it.emoji) + '</span>' +
+               '<div class="item-txt" data-act="edit">' +
+                 '<span class="name">' + esc(it.name) + '</span>' +
+                 '<span class="sub">' + psub + '</span>' +
+                 (note ? '<span class="memo">📝 ' + esc(note) + '</span>' : '') +
+               '</div>' +
+               '<span class="plan-badge">예정</span>' +
+               '<button class="more" data-act="edit" aria-label="' + esc(it.name) + ' 수정">⋯</button>' +
+             '</div>';
+    }
 
     var head = '<span class="emoji" data-act="main">' + esc(it.emoji) + '</span>' +
                '<div class="item-txt" data-act="main">' +
@@ -1137,6 +1192,7 @@
   function renderDay() {
     var k = viewDay;
     var isToday = (k === TODAY);
+    var isFut = !isToday && isFuture(k); // 미래 날짜 = 미리 적기 모드
     var rec = isToday || hasRecord(k);
     var entries = rec ? entriesFor(k) : [];
     var values = (state.days[k] && state.days[k].values) || {};
@@ -1146,22 +1202,36 @@
     el.dateLine.textContent = longDate(k);
     el.dayTag.hidden = false;
     el.dayTag.textContent = dayRelation(k);
-    el.dayTag.classList.toggle('past', !isToday);
+    el.dayTag.classList.toggle('past', !isToday && !isFut);
+    el.dayTag.classList.toggle('future', isFut);
     el.pastBar.hidden = isToday;
-    if (!isToday) el.pastTxt.textContent = '🗓 ' + shortDate(k) + ' · 지난 기록 보기·수정';
-    el.greet.textContent = isToday ? greetText() : (rec ? '이 날 기록을 고칠 수 있어요' : '이 날은 기록이 없어요');
-    el.listTitle.textContent = isToday ? '오늘의 체크' : shortDate(k) + ' 기록';
-    el.addLabel.textContent = isToday ? '새 할 일 추가' : '이 날 기록 추가';
+    if (!isToday) {
+      el.pastTxt.textContent = isFut
+        ? '📌 ' + shortDate(k) + ' · 미리 적어 둘 수 있어요'
+        : '🗓 ' + shortDate(k) + ' · 지난 기록 보기·수정';
+    }
+    el.greet.textContent = isToday ? greetText()
+      : isFut ? '이 날 할 일을 미리 적어 둘 수 있어요'
+      : (rec ? '이 날 기록을 고칠 수 있어요' : '이 날은 기록이 없어요');
+    el.listTitle.textContent = isToday ? '오늘의 체크' : (isFut ? shortDate(k) + ' 할 일' : shortDate(k) + ' 기록');
+    el.addLabel.textContent = isToday ? '새 할 일 추가' : (isFut ? '이 날 할 일 미리 추가' : '이 날 기록 추가');
 
     el.prevDay.disabled = (k <= floorDay());
-    el.nextDay.disabled = (k >= TODAY);
+    el.nextDay.disabled = (k >= ceilDay());
 
-    el.pct.innerHTML = (rec ? st.pct : '–') + '<span>%</span>';
-    el.pctSub.textContent = rec ? (st.itemsTotal + '개 중 ' + st.itemsDone + '개 완료') : '기록 없음';
-    var showPct = rec ? st.pct : 0;
+    if (isFut) {
+      el.pct.innerHTML = st.itemsTotal + '<span>개</span>';
+      el.pctSub.textContent = st.itemsTotal > 0 ? '미리 적어 둔 할 일' : '아직 적어 둔 할 일이 없어요';
+      el.countChip.textContent = st.itemsTotal > 0 ? st.itemsTotal + '개 예정' : '비어 있어요';
+    } else {
+      el.pct.innerHTML = (rec ? st.pct : '–') + '<span>%</span>';
+      el.pctSub.textContent = rec ? (st.itemsTotal + '개 중 ' + st.itemsDone + '개 완료') : '기록 없음';
+      el.countChip.textContent = st.itemsDone + ' / ' + st.itemsTotal;
+    }
+    var showPct = (!isFut && rec) ? st.pct : 0;
     el.barFill.style.width = showPct + '%';
     el.bar.setAttribute('aria-valuenow', String(showPct));
-    el.countChip.textContent = st.itemsDone + ' / ' + st.itemsTotal;
+    el.bar.hidden = isFut; // 미래 날짜에는 채울 진행률이 없어요
 
     var s = streakCount();
     if (s > 0) {
@@ -1175,7 +1245,11 @@
     }
 
     var msg;
-    if (isToday) {
+    if (isFut) {
+      msg = st.itemsTotal > 0
+        ? st.itemsTotal + '개 적어 뒀어요 · 당일이 되면 오늘의 체크로 넘어와요'
+        : '생각날 때 미리 적어 두면 그날 잊지 않아요';
+    } else if (isToday) {
       if (st.itemsTotal === 0 && upcoming.length > 0) msg = '예정된 루틴이 시작되면 자동으로 나타나요';
       else if (st.itemsTotal === 0) msg = '할 일을 하나 추가해서 시작해 볼까요?';
       else if (st.pct === 0) msg = '가볍게 하나부터 시작해 볼까요?';
@@ -1196,7 +1270,15 @@
     }
     el.msg.textContent = msg;
 
-    if (isToday && st.itemsTotal === 0) {
+    var html = '';
+    for (var i = 0; i < entries.length; i++) html += itemHTML(entries[i], k);
+
+    if (isFut) {
+      el.list.innerHTML = entries.length
+        ? html
+        : '<div class="empty"><b>📌</b>' + esc(shortDate(k)) + '에 할 일을 미리 적어 둘 수 있어요.<br>' +
+          '생각날 때 아래 버튼으로 저장해 두세요.</div>';
+    } else if (isToday && st.itemsTotal === 0) {
       el.list.innerHTML = upcoming.length
         ? '<div class="empty"><b>🗓</b>오늘 할 일은 아직 없어요.<br>예정된 루틴이 시작되면 자동으로 나타나요.</div>'
         : '<div class="empty"><b>🌱</b>아직 할 일이 없어요.<br>아래 버튼으로 첫 할 일을 추가해 보세요.</div>';
@@ -1207,8 +1289,6 @@
     } else if (entries.length === 0) {
       el.list.innerHTML = '<div class="empty"><b>🌱</b>이 날은 남은 항목이 없어요.<br>아래에서 새 기록을 추가할 수 있어요.</div>';
     } else {
-      var html = '';
-      for (var i = 0; i < entries.length; i++) html += itemHTML(entries[i], k);
       el.list.innerHTML = html;
     }
 
@@ -1232,6 +1312,9 @@
       el.upcoming.hidden = true;
     }
 
+    el.hintTxt.innerHTML = isFut
+      ? '💡 지금 적어 두면 <b>그날 목록</b>으로 그대로 넘어와요'
+      : '💡 카드를 톡 누르면 체크, <b>⋯</b>를 누르면 수정할 수 있어요';
     el.hint.classList.toggle('hide', !!state.hintDismissed);
   }
 
@@ -1250,9 +1333,12 @@
 
   function renderCalendar() {
     var y = view.y, m = view.m;
+    var isCurMonth = (y === nowP.y && m === nowP.m);
+    var isFutMonth = (y > nowP.y) || (y === nowP.y && m > nowP.m);
+    var cp = parseKey(ceilDay());
     el.calLabel.textContent = y + '년 ' + (m + 1) + '월';
-    el.calTitle.textContent = (y === nowP.y && m === nowP.m) ? '이번 달 기록' : (m + 1) + '월 기록';
-    el.nextM.disabled = (y > nowP.y) || (y === nowP.y && m >= nowP.m);
+    el.calTitle.textContent = isCurMonth ? '이번 달 기록' : (isFutMonth ? (m + 1) + '월 예정' : (m + 1) + '월 기록');
+    el.nextM.disabled = (y > cp.y) || (y === cp.y && m >= cp.m);
 
     var first = new Date(Date.UTC(y, m, 1)).getUTCDay();
     var last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
@@ -1261,30 +1347,40 @@
     for (var w = 0; w < 7; w++) html += '<span class="wd">' + WD[w] + '</span>';
     for (var b = 0; b < first; b++) html += '<span class="blank"></span>';
 
-    var sum = 0, cnt = 0, perfect = 0;
+    var sum = 0, cnt = 0, perfect = 0, planDays = 0;
     for (var d = 1; d <= last; d++) {
       var k = keyFrom(y, m, d);
       var st = dayStats(k);
+      var fut = isFuture(k);
       var has = !!st && st.itemsTotal > 0;
-      if (has && !isFuture(k)) {
+      var planned = fut && hasPlan(k);
+      if (has && !fut) {
         sum += st.pct; cnt++;
         if (st.pct >= 100) perfect++;
       }
+      if (planned) planDays++;
       var cls = 'day';
-      if (isFuture(k)) cls += ' future';
+      if (fut) cls += ' future';
       else if (has) cls += ' ' + levelClass(st.pct, true);
+      if (planned) cls += ' planned';
       if (k === TODAY) cls += ' today';
       if (k === viewDay) cls += ' sel';
-      var label = (m + 1) + '월 ' + d + '일' + (has ? ' · ' + st.pct + '%' : ' · 기록 없음');
+      var label = (m + 1) + '월 ' + d + '일' +
+        (fut ? (planned ? ' · 미리 적어 둔 할 일' : ' · 아직 오지 않은 날')
+             : (has ? ' · ' + st.pct + '%' : ' · 기록 없음'));
       html += '<button type="button" class="' + cls + '" data-day="' + k + '" aria-label="' + label + '">' +
                 '<span class="num">' + d + '</span>' +
+                (planned ? '<i class="dot"></i>' : '') +
               '</button>';
     }
     el.calGrid.innerHTML = html;
 
-    el.calSum.textContent = cnt > 0
+    el.calSum.textContent = isFutMonth
+      ? (planDays > 0 ? '이 달 미리 적어 둔 날 ' + planDays + '일 · 눌러서 확인해요'
+                      : '아직 오지 않은 달이에요 · 눌러서 미리 적어 둘 수 있어요')
+      : cnt > 0
       ? '이번 달 평균 ' + Math.round(sum / cnt) + '% · 100% ' + perfect + '일'
-      : (m === nowP.m && y === nowP.y ? '오늘부터 기록이 쌓여요' : '이 달에는 기록이 없어요');
+      : (isCurMonth ? '오늘부터 기록이 쌓여요' : '이 달에는 기록이 없어요');
 
     renderCalDetail();
   }
@@ -1296,7 +1392,8 @@
     var head = (p.m + 1) + '월 ' + p.d + '일 (' + weekday(k) + ')';
     var txt;
     if (isFuture(k)) {
-      txt = head + ' · 아직 오지 않은 날이에요';
+      var pn = plansOf(k).length;
+      txt = head + (pn > 0 ? ' · 미리 적어 둔 할 일 ' + pn + '개' : ' · 눌러서 미리 적어 둘 수 있어요');
     } else if (st && st.itemsTotal > 0) {
       txt = head + ' · ' + st.itemsTotal + '개 중 ' + st.itemsDone + '개 완료 · ' + st.pct + '%';
     } else {
@@ -1315,8 +1412,8 @@
   function setViewDay(k) {
     var floor = floorDay();
     if (k < floor) k = floor;
-    var t = todayKey();
-    if (k > t) k = t;
+    var c = ceilDay();
+    if (k > c) k = c;
     viewDay = k;
     var p = parseKey(k);
     view = { y: p.y, m: p.m };
@@ -1465,7 +1562,8 @@
   var delTimer = null;
 
   function delLabel() {
-    return viewDay === TODAY ? '이 할 일 삭제' : '이 날 기록에서 지우기';
+    if (viewDay === TODAY) return '이 할 일 삭제';
+    return isFuture(viewDay) ? '이 날 할 일 지우기' : '이 날 기록에서 지우기';
   }
 
   (function buildEmojiGrid() {
@@ -1496,20 +1594,26 @@
   function openSheet(it) {
     var k = viewDay;
     var isToday = (k === TODAY);
+    var fut = !isToday && isFuture(k);
     editingId = it ? it.id : null;
     editingOneOff = !!(it && it.oneOff);
-    sheetEmoji = it ? it.emoji : '✅';
+    sheetEmoji = it ? it.emoji : (fut ? '📌' : '✅');
     sheetType = it ? it.type : 'check';
     sheetTarget = it ? it.target : 3;
     el.sheetTitle.textContent = it
-      ? (isToday ? '할 일 수정' : shortDate(k) + ' 기록 수정')
-      : (isToday ? '새 할 일 추가' : shortDate(k) + ' 기록 추가');
+      ? (isToday ? '할 일 수정' : shortDate(k) + (fut ? ' 할 일 수정' : ' 기록 수정'))
+      : (isToday ? '새 할 일 추가' : shortDate(k) + (fut ? ' 할 일 미리 추가' : ' 기록 추가'));
     el.nameInput.value = it ? it.name : '';
     el.memoField.hidden = !it;
     el.memoInput.value = it ? getNote(k, it.id) : '';
     el.delBtn.hidden = !it || (!isToday && !editingOneOff);
 
-    if (!isToday) {
+    if (fut) {
+      el.startNote.hidden = false;
+      el.startNote.textContent = it
+        ? '📌 ' + shortDate(k) + '에 미리 적어 둔 할 일이에요. 이 날짜에만 적용돼요.'
+        : '📌 ' + shortDate(k) + '에 미리 적어 둬요. 당일이 되면 오늘의 체크로 넘어와요.';
+    } else if (!isToday) {
       el.startNote.hidden = false;
       el.startNote.textContent = it
         ? '🗓 이 수정은 ' + shortDate(k) + ' 기록에만 적용돼요. 다른 날짜는 그대로예요.'
@@ -1583,6 +1687,11 @@
         var it = findItem(editingId);
         if (it) {
           it.emoji = sheetEmoji; it.name = name; it.type = sheetType; it.target = target;
+        } else {
+          // 미리 적어 뒀던 '그날만' 항목이 오늘로 넘어온 경우
+          var td = ensureDay(TODAY, false), ts = null;
+          for (var ti = 0; ti < td.snapshot.length; ti++) if (td.snapshot[ti].id === editingId) { ts = td.snapshot[ti]; break; }
+          if (ts) { ts.emoji = sheetEmoji; ts.name = name; ts.type = sheetType; ts.target = target; }
         }
         setNote(k, editingId, memo);
         save(); renderAll(); closeSheet();
@@ -1598,7 +1707,7 @@
         if (memo) { day.notes = day.notes || {}; day.notes[editingId] = memo; }
         else if (day.notes) delete day.notes[editingId];
         save(); renderAll(); closeSheet();
-        showToast(shortDate(k) + ' 기록을 수정했어요');
+        showToast(shortDate(k) + (isFuture(k) ? ' 할 일을 수정했어요' : ' 기록을 수정했어요'));
       }
     } else {
       var item = { id: uid(), emoji: sheetEmoji, name: name, desc: '', type: sheetType, target: target, color: nextColor(), startDate: null };
@@ -1614,7 +1723,7 @@
         });
         if (memo) { d2.notes = d2.notes || {}; d2.notes[item.id] = memo; }
         save(); renderAll(); closeSheet();
-        showToast(shortDate(k) + ' 기록에 추가했어요');
+        showToast(shortDate(k) + (isFuture(k) ? ' 할 일을 적어 뒀어요' : ' 기록에 추가했어요'));
       }
     }
   });
@@ -1656,7 +1765,7 @@
         if (pd.notes) delete pd.notes[id];
       }
       save(); renderAll(); closeSheet();
-      showToast(shortDate(k) + ' 기록에서 지웠어요');
+      showToast(shortDate(k) + (isFuture(k) ? ' 할 일을 지웠어요' : ' 기록에서 지웠어요'));
     }
   });
 
@@ -1687,7 +1796,7 @@
     setViewDay(addDays(viewDay, -1));
   });
   el.nextDay.addEventListener('click', function () {
-    if (viewDay >= TODAY) return;
+    if (viewDay >= ceilDay()) return;
     setViewDay(addDays(viewDay, 1));
   });
   el.backToday.addEventListener('click', function () { setViewDay(TODAY); });
@@ -1714,7 +1823,6 @@
     var b = e.target.closest('.day');
     if (!b) return;
     var k = b.getAttribute('data-day');
-    if (k > TODAY) { showToast('아직 오지 않은 날이에요'); return; }
     setViewDay(k);
     try { el.calGrid.closest('.cal').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (er) {}
   });
