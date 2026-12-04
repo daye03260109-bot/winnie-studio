@@ -685,13 +685,14 @@
   /* ─────────── 저장소 ─────────── */
   var KEY = 'daye_check_v1';
 
-  var APP_VERSION = 7;
+  var APP_VERSION = 8;
 
   var DEFAULT_ITEMS = [
     { id: 'knit',      emoji: '📦', name: '니트레터링 오늘 보낼 거 확인', desc: '주문·발송 건 유무 확인하기', type: 'check', target: 1, color: 1 },
     { id: 'thread',    emoji: '🧵', name: '스레드 글 올리기',             type: 'count', target: 5, color: 4 },
     { id: 'winnie',    emoji: '📱', name: '인스타 @winnie__zip 업로드',   type: 'check', target: 1, color: 0 },
     { id: 'sekai',     emoji: '🇯🇵', name: '인스타 @sekai__clip 업로드',  type: 'check', target: 1, color: 3 },
+    { id: 'simsim',    emoji: '🎲', name: '인스타 심심집 (@simsim_zip) 업로드', desc: '퀴즈·테스트 한 편 올리기', type: 'check', target: 1, color: 6 },
     { id: 'pinterest', emoji: '📌', name: '핀터레스트 업로드',            type: 'count', target: 40, color: 5 },
     { id: 'inflearn',  emoji: '🎓', name: '인피디 4기 강의·숙제',          type: 'check', target: 1, color: 2, startDate: '2026-12-02' }
   ];
@@ -800,6 +801,26 @@
     if (!(state.v >= 7)) {
       // v7: 미래 날짜 미리 적기. 저장 구조 그대로(그날만 항목은 이미 snapshot에 들어간다).
       state.v = 7;
+    }
+
+    if (!(state.v >= 8)) {
+      // v8: 인스타 심심집(@simsim_zip) 루틴 추가. 이미 있으면 건드리지 않고, 기록·기존 항목은 그대로 둔다.
+      if (!state.items.some(function (i) { return i.id === 'simsim'; })) {
+        var spos = state.items.length;
+        for (var s8 = 0; s8 < state.items.length; s8++) {
+          if (state.items[s8].id === 'sekai') { spos = s8 + 1; break; }
+        }
+        if (spos === state.items.length) {
+          for (var p8 = 0; p8 < state.items.length; p8++) {
+            if (state.items[p8].id === 'pinterest' || state.items[p8].id === 'inflearn') { spos = p8; break; }
+          }
+        }
+        state.items.splice(spos, 0, {
+          id: 'simsim', emoji: '🎲', name: '인스타 심심집 (@simsim_zip) 업로드',
+          desc: '퀴즈·테스트 한 편 올리기', type: 'check', target: 1, color: 6, startDate: null
+        });
+      }
+      state.v = 8;
     }
 
     // 저장된 날짜 형태 보정 (값·스냅샷·메모). 기록은 지우지 않는다.
