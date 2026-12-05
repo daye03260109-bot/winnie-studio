@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>인스타 아카이브</title>
+<meta name="theme-color" content="#FCF3D6">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="인스타 아카이브">
+<meta name="application-name" content="인스타 아카이브">
+<meta name="description" content="인스타에 올릴 캡처를 폴더별로 모으고, 만든 건 완료 체크하는 아카이브">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<style>
+  :root {
+    --butter-bg: #FCF3D6;
+    --butter-deep: #F6E7B8;
+    --butter-card: #FFFDF7;
+    --butter-border: #EADBA8;
+    --ink: #3B2F23;
+    --ink-soft: #857460;
+    --accent: #E27D54;
+    --accent-dark: #C8633B;
+    --done: #3B9672;
+    --done-bg: #E6F5EE;
+    --danger: #D64545;
+    --shadow: 0 4px 14px rgba(105, 82, 42, 0.08);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--butter-bg);
+    color: var(--ink);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overscroll-behavior-y: contain;
+  }
+
+  .app-shell {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: calc(16px + env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom));
+    min-width: 0;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .app-title {
+    font-family: "Jua", "Pretendard", -apple-system, sans-serif;
+    font-size: 25px;
+    font-weight: 400;
+    margin: 0;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .count-pill {
+    background: var(--butter-deep);
+    color: var(--ink-soft);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 6px;
+  }
+
+  .icon-btn {
+    background: var(--butter-card);
+    border: 1px solid var(--butter-border);
+    color: var(--ink);
+    border-radius: 12px;
+    padding: 7px 11px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 2px 6px rgba(105, 82, 42, 0.05);
+  }
+
+  .icon-btn:active {
+    transform: scale(0.97);
+  }
+
+  /* Folder Bar */
+  .folder-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 2px 0 10px;
+    margin-bottom: 10px;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  .folder-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .folder-chip {
+    flex: 0 0 auto;
+    background: var(--butter-card);
+    border: 1.5px solid var(--butter-border);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+  }
+
+  .folder-chip.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #FFFDF7;
+  }
+
+  .folder-chip .badge {
+    font-size: 11px;
+    opacity: 0.78;
+    font-weight: 700;
+  }
+
+  .folder-add-chip {
+    flex: 0 0 auto;
+    background: transparent;
+    border: 1.5px dashed #C7B37E;
+    color: var(--ink-soft);
+    border-radius: 999px;
+    padding: 8px 13px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* Filter + Folder Manage Row */
+  .sub-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .filter-group {
+    display: inline-flex;
+    background: var(--butter-deep);
+    padding: 3px;
+    border-radius: 12px;
+    gap: 2px;
+  }
+
+  .filter-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-soft);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 9px;
+    cursor: pointer;
+  }
+
+  .filter-btn.active {
+    background: var(--butter-card);
+    color: var(--ink);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  }
+
+  .folder-manage-btn {
+    background: transparent;
+    border: none;
+    color: var(--ink-soft);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 4px 6px;
+  }
+
+  /* Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  @media (min-width: 640px) {
+    .grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .card {
+    background: var(--butter-card);
+    border: 1px solid var(--butter-border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: transform 0.12s ease;
+  }
+
+  .card.is-done {
+    border-color: #B4DCCB;
+  }
+
+  .thumb-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    background: #F4E9C6;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .thumb-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.2s, filter 0.2s;
+  }
+
+  .card.is-done .thumb-wrap img {
+    opacity: 0.72;
+    filter: saturate(0.85);
+  }
+
+  .done-stamp {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: var(--done);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 999px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    display: none;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .card.is-done .done-stamp {
+    display: inline-flex;
+  }
+
+  .folder-tag {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    max-width: calc(100% - 16px);
+    background: rgba(59, 47, 35, 0.78);
+    color: #FFFDF7;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    backdrop-filter: blur(4px);
+  }
+
+  .card-foot {
+    padding: 9px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: var(--butter-card);
+  }
+
+  .card-memo {
+    font-size: 12px;
+    color: var(--ink-soft);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .check-btn {
+    flex: 0 0 auto;
+    border: 1.5px solid var(--butter-border);
+    background: #FFF9E6;
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .check-btn.done {
+    background: var(--done-bg);
+    border-color: var(--done);
+    color: var(--done);
+  }
+
+  /* Empty state */
+  .empty-box {
+    background: var(--butter-card);
+    border: 1.5px dashed var(--butter-border);
+    border-radius: 20px;
+    padding: 44px 20px;
+    text-align: center;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+
+  .empty-emoji {
+    font-size: 38px;
+    margin-bottom: 10px;
+  }
+
+  .empty-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0 0 6px;
+  }
+
+  .empty-desc {
+    font-size: 13px;
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  /* FAB */
+  .fab-wrap {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(18px + env(safe-area-inset-bottom));
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 20;
+  }
+
+  .fab-btn {
+    pointer-events: auto;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 14px 24px;
+    font-size: 15px;
+    font-weight: 800;
+    box-shadow: 0 8px 22px rgba(200, 99, 59, 0.35);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .fab-btn:active {
+    transform: scale(0.96);
+  }
+
+  .fab-btn:disabled {
+    opacity: 0.7;
+  }
+
+  /* Modal / Sheet */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(38, 29, 18, 0.52);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 50;
+    padding: 16px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .modal-backdrop {
+      align-items: center;
+    }
+  }
+
+  .modal-card {
+    width: 100%;
+    max-width: 440px;
+    max-height: 88vh;
+    overflow-y: auto;
+    background: var(--butter-card);
+    border-radius: 22px;
+    padding: 20px;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.25);
+    margin-bottom: env(safe-area-inset-bottom);
+  }
+
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .modal-title {
+    font-size: 17px;
+    font-weight: 800;
+    margin: 0;
+  }
+
+  .close-btn {
+    background: var(--butter-deep);
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .field-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin: 12px 0 6px;
+  }
+
+  .text-input, .select-input {
+    width: 100%;
+    padding: 11px 13px;
+    border-radius: 12px;
+    border: 1.5px solid var(--butter-border);
+    background: #fff;
+    font-size: 14px;
+    color: var(--ink);
+    font-family: inherit;
+    outline: none;
+  }
+
+  .text-input:focus, .select-input:focus {
+    border-color: var(--accent);
+  }
+
+  .btn-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .btn-primary {
+    flex: 1;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.65;
+  }
+
+  .btn-secondary {
+    flex: 1;
+    background: var(--butter-deep);
+    color: var(--ink);
+    border: none;
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-danger {
+    background: #FDECEC;
+    color: var(--danger);
+    border: 1px solid #F6C5C5;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    flex: 1;
+  }
+
+  .preview-img {
+    width: 100%;
+    max-height: 46vh;
+    object-fit: contain;
+    background: #F4E9C6;
+    border-radius: 14px;
+    display: block;
+  }
+
+  .warn-box {
+    background: #FFF3E6;
+    border: 1px solid #F3D3B3;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #8A5A33;
+    margin-top: 16px;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-16px);
+    background: rgba(59, 47, 35, 0.92);
+    color: #FFFDF7;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 16px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    z-index: 80;
+    white-space: nowrap;
+    max-width: calc(100vw - 32px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .loading-box {
+    text-align: center;
+    padding: 48px 16px;
+    color: var(--ink-soft);
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="header">
+      <div class="title-wrap">
+        <h1 class="app-title">🧈 인스타 아카이브</h1>
+        <span class="count-pill" id="summaryPill">0개</span>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="openNewFolderBtn" type="button">+ 폴더</button>
+      </div>
+    </header>
+
+    <nav class="folder-bar" id="folderBar"></nav>
+
+    <div class="sub-bar">
+      <div class="filter-group" id="filterGroup">
+        <button class="filter-btn active" data-filter="all" type="button">전체</button>
+        <button class="filter-btn" data-filter="todo" type="button">만들 것</button>
+        <button class="filter-btn" data-filter="done" type="button">완료됨</button>
+      </div>
+      <button class="folder-manage-btn" id="manageFolderBtn" type="button" style="display:none;">폴더 이름·삭제</button>
+    </div>
+
+    <main id="gridArea"><div class="loading-box">불러오는 중…</div></main>
+  </div>
+
+  <div class="fab-wrap">
+    <button class="fab-btn" id="uploadTriggerBtn" type="button">
+      <span>📸</span>
+      <span>캡처 사진 추가</span>
+    </button>
+    <input type="file" id="fileInput" accept="image/*" multiple style="display:none;">
+  </div>
+
+  <!-- 폴더 추가 / 수정 모달 -->
+  <div class="modal-backdrop" id="folderModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 class="modal-title" id="folderModalTitle">새 폴더 만들기</h2>
+        <button class="close-btn" type="button" data-close="folderModal">✕</button>
+      </div>
+      <label class="field-label" for="folderNameInput">폴더 이름</label>
+      <input class="text-input" id="folderNameInput" type="text" placeholder="예: 퀴즈 릴스, 카드뉴스 레퍼런스" maxlength="40">
+      <div class="btn-row" id="folderModalActions"></div>
+    </div>
+  </div>
+
+  <!-- 업로드 전 폴더/메모 선택 모달 -->
+  <div class="modal-backdrop" id="uploadModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 class="modal-title" id="uploadModalTitle">사진 저장하기</h2>
+        <button class="close-btn" type="button" data-close="uploadModal">✕</button>
+      </div>
+      <label class="field-label" for="uploadFolderSelect">저장할 폴더</label>
+      <select class="select-input" id="uploadFolderSelect"></select>
+      <label class="field-label" for="uploadMemoInput">간단한 메모 (선택)</label>
+      <input class="text-input" id="uploadMemoInput" type="text" placeholder="예: 첫 줄 후킹 참고, 초성 릴스" maxlength="200">
+      <div class="btn-row">
+        <button class="btn-secondary" type="button" data-close="uploadModal">취소</button>
+        <button class="btn-primary" id="confirmUploadBtn" type="button">저장하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 사진 상세보기 모달 -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 class="modal-title">캡처 상세</h2>
+        <button class="close-btn" type="button" data-close="detailModal">✕</button>
+      </div>
+      <img class="preview-img" id="detailImg" src="" alt="미리보기">
+      <label class="field-label" for="detailFolderSelect">폴더 이동</label>
+      <select class="select-input" id="detailFolderSelect"></select>
+      <label class="field-label" for="detailMemoInput">메모</label>
+      <input class="text-input" id="detailMemoInput" type="text" placeholder="메모를 남겨 보세요" maxlength="200">
+      <div class="btn-row">
+        <button class="btn-danger" id="detailDeleteBtn" type="button">삭제</button>
+        <button class="btn-secondary" id="detailToggleBtn" type="button">완료 체크</button>
+        <button class="btn-primary" id="detailSaveBtn" type="button">저장</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------------- IndexedDB ---------------- */
+  var DB_NAME = "insta_archive_db_v1";
+  var DB_VERSION = 1;
+  var DEFAULT_FOLDERS = [
+    { id: "f_simsim", name: "🎲 심심집" },
+    { id: "f_sekai", name: "🇯🇵 일본어 퀴즈" },
+    { id: "f_hook", name: "✨ 후킹·디자인 참고" },
+    { id: "f_etc", name: "📁 기타" }
+  ];
+
+  var dbPromise = null;
+
+  function openDb() {
+    if (dbPromise) return dbPromise;
+    dbPromise = new Promise(function (resolve, reject) {
+      var req = indexedDB.open(DB_NAME, DB_VERSION);
+      req.onupgradeneeded = function () {
+        var db = req.result;
+        if (!db.objectStoreNames.contains("folders")) {
+          var fs = db.createObjectStore("folders", { keyPath: "id" });
+          fs.createIndex("sort_order", "sort_order");
+        }
+        if (!db.objectStoreNames.contains("items")) {
+          var is = db.createObjectStore("items", { keyPath: "id" });
+          is.createIndex("folder_id", "folder_id");
+          is.createIndex("created_at", "created_at");
+        }
+      };
+      req.onsuccess = function () { resolve(req.result); };
+      req.onerror = function () { reject(req.error); };
+      req.onblocked = function () { reject(new Error("blocked")); };
+    });
+    return dbPromise;
+  }
+
+  function storeReq(storeName, mode, fn) {
+    return openDb().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        var tx = db.transaction(storeName, mode);
+        var store = tx.objectStore(storeName);
+        var req;
+        try { req = fn(store); } catch (e) { reject(e); return; }
+        tx.oncomplete = function () { resolve(req ? req.result : undefined); };
+        tx.onerror = function () { reject(tx.error || new Error("idb error")); };
+        tx.onabort = function () { reject(tx.error || new Error("idb abort")); };
+      });
+    });
+  }
+
+  function getAll(storeName) { return storeReq(storeName, "readonly", function (s) { return s.getAll(); }); }
+  function put(storeName, value) { return storeReq(storeName, "readwrite", function (s) { return s.put(value); }); }
+  function del(storeName, key) { return storeReq(storeName, "readwrite", function (s) { return s.delete(key); }); }
+  function countAll(storeName) { return storeReq(storeName, "readonly", function (s) { return s.count(); }); }
+
+  function uid(prefix) {
+    return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  }
+
+  /* ---------------- State ---------------- */
+  var state = { folders: [], items: [] };
+  var activeFolder = sessionStorage.getItem("ia_folder") || "all";
+  var activeFilter = sessionStorage.getItem("ia_filter") || "all";
+  var pendingFiles = [];
+  var editingItemId = null;
+  var editingFolderId = null;
+  var urlCache = new Map();
+  var booted = false;
+
+  /* ---------------- Helpers ---------------- */
+  function $(id) { return document.getElementById(id); }
+
+  function showToast(msg) {
+    var el = $("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2200);
+  }
+
+  function openModal(id) { $(id).classList.add("open"); }
+  function closeModal(id) { $(id).classList.remove("open"); }
+
+  function folderNameById(fid) {
+    var f = state.folders.find(function (x) { return x.id === fid; });
+    return f ? f.name : "기타";
+  }
+
+  function itemsInFolder(fid) {
+    return state.items.filter(function (x) { return x.folder_id === fid; });
+  }
+
+  function urlFor(item) {
+    if (!item || !item.blob) return "";
+    var hit = urlCache.get(item.id);
+    if (hit) return hit;
+    var u = URL.createObjectURL(item.blob);
+    urlCache.set(item.id, u);
+    return u;
+  }
+
+  function releaseUrls() {
+    var alive = new Set(state.items.map(function (x) { return x.id; }));
+    urlCache.forEach(function (u, id) {
+      if (!alive.has(id)) {
+        URL.revokeObjectURL(u);
+        urlCache.delete(id);
+      }
+    });
+  }
+
+  function releaseUrl(id) {
+    if (urlCache.has(id)) {
+      URL.revokeObjectURL(urlCache.get(id));
+      urlCache.delete(id);
+    }
+  }
+
+  /* ---------------- Load ---------------- */
+  function seedFolders() {
+    var now = new Date().toISOString();
+    return DEFAULT_FOLDERS.reduce(function (p, f, i) {
+      return p.then(function () {
+        return put("folders", {
+          id: f.id,
+          name: f.name,
+          sort_order: i + 1,
+          created_at: now
+        });
+      });
+    }, Promise.resolve());
+  }
+
+  function reload() {
+    return Promise.all([getAll("folders"), getAll("items")]).then(function (res) {
+      var folders = res[0] || [];
+      var items = res[1] || [];
+      folders.sort(function (a, b) {
+        return (a.sort_order || 0) - (b.sort_order || 0) ||
+          String(a.created_at).localeCompare(String(b.created_at));
+      });
+      items.sort(function (a, b) {
+        return String(b.created_at).localeCompare(String(a.created_at));
+      });
+      state = { folders: folders, items: items };
+      if (activeFolder !== "all" && !folders.some(function (f) { return f.id === activeFolder; })) {
+        activeFolder = "all";
+        sessionStorage.setItem("ia_folder", "all");
+      }
+      releaseUrls();
+      render();
+    });
+  }
+
+  function boot() {
+    if (!("indexedDB" in window)) {
+      $("gridArea").innerHTML = '<div class="empty-box"><div class="empty-emoji">😢</div>' +
+        '<p class="empty-title">이 브라우저에서는 저장이 안 돼요</p>' +
+        '<p class="empty-desc">Chrome 브라우저로 열어 주세요.</p></div>';
+      return;
+    }
+    openDb()
+      .then(function () { return countAll("folders"); })
+      .then(function (n) { return n === 0 ? seedFolders() : null; })
+      .then(reload)
+      .then(function () {
+        booted = true;
+        if (navigator.storage && navigator.storage.persist) {
+          navigator.storage.persist().catch(function () {});
+        }
+      })
+      .catch(function (err) {
+        console.error(err);
+        $("gridArea").innerHTML = '<div class="empty-box"><div class="empty-emoji">😢</div>' +
+          '<p class="empty-title">아카이브를 열지 못했어요</p>' +
+          '<p class="empty-desc">페이지를 새로고침 해 주세요.</p></div>';
+      });
+  }
+
+  /* ---------------- Render ---------------- */
+  function render() {
+    var totalCount = state.items.length;
+    var doneCount = state.items.filter(function (x) { return x.done; }).length;
+    $("summaryPill").textContent = totalCount + "장 · 완료 " + doneCount;
+
+    // 폴더 바
+    var bar = $("folderBar");
+    bar.innerHTML = "";
+
+    var allBtn = document.createElement("button");
+    allBtn.type = "button";
+    allBtn.className = "folder-chip" + (activeFolder === "all" ? " active" : "");
+    allBtn.innerHTML = '<span>전체</span><span class="badge">' + totalCount + "</span>";
+    allBtn.onclick = function () {
+      activeFolder = "all";
+      sessionStorage.setItem("ia_folder", "all");
+      render();
+    };
+    bar.appendChild(allBtn);
+
+    state.folders.forEach(function (f) {
+      var cnt = itemsInFolder(f.id).length;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "folder-chip" + (activeFolder === f.id ? " active" : "");
+      btn.innerHTML = '<span></span><span class="badge">' + cnt + "</span>";
+      btn.querySelector("span").textContent = f.name;
+      btn.onclick = function () {
+        activeFolder = f.id;
+        sessionStorage.setItem("ia_folder", f.id);
+        render();
+      };
+      bar.appendChild(btn);
+    });
+
+    var addChip = document.createElement("button");
+    addChip.type = "button";
+    addChip.className = "folder-add-chip";
+    addChip.textContent = "+ 새 폴더";
+    addChip.onclick = openCreateFolderModal;
+    bar.appendChild(addChip);
+
+    // 폴더 관리 버튼
+    var manageBtn = $("manageFolderBtn");
+    manageBtn.style.display = activeFolder === "all" ? "none" : "inline-block";
+
+    // 필터 버튼
+    document.querySelectorAll(".filter-btn").forEach(function (b) {
+      b.classList.toggle("active", b.dataset.filter === activeFilter);
+    });
+
+    // 목록 필터
+    var list = state.items.slice();
+    if (activeFolder !== "all") {
+      list = list.filter(function (x) { return x.folder_id === activeFolder; });
+    }
+    if (activeFilter === "todo") {
+      list = list.filter(function (x) { return !x.done; });
+    } else if (activeFilter === "done") {
+      list = list.filter(function (x) { return x.done; });
+    }
+
+    var gridArea = $("gridArea");
+    if (list.length === 0) {
+      var emptyTitle = activeFilter === "done"
+        ? "아직 완료 체크한 사진이 없어요"
+        : (activeFolder !== "all" ? "이 폴더에 사진이 없어요" : "저장된 캡처가 없어요");
+      gridArea.innerHTML =
+        '<div class="empty-box">' +
+          '<div class="empty-emoji">🧈</div>' +
+          '<p class="empty-title">' + emptyTitle + "</p>" +
+          '<p class="empty-desc">아래 <b>📸 캡처 사진 추가</b> 버튼을 눌러<br>인스타에 올릴 레퍼런스를 모아 보세요!</p>' +
+        "</div>";
+      return;
+    }
+
+    var grid = document.createElement("div");
+    grid.className = "grid";
+
+    list.forEach(function (item) {
+      var card = document.createElement("article");
+      card.className = "card" + (item.done ? " is-done" : "");
+      card.dataset.id = item.id;
+
+      var thumb = document.createElement("div");
+      thumb.className = "thumb-wrap";
+      thumb.onclick = function () { openDetailModal(item.id); };
+
+      var img = document.createElement("img");
+      img.src = urlFor(item);
+      img.alt = item.memo || "캡처 이미지";
+      img.loading = "lazy";
+      img.decoding = "async";
+      thumb.appendChild(img);
+
+      var stamp = document.createElement("span");
+      stamp.className = "done-stamp";
+      stamp.textContent = "✓ 완료";
+      thumb.appendChild(stamp);
+
+      if (activeFolder === "all") {
+        var tag = document.createElement("span");
+        tag.className = "folder-tag";
+        tag.textContent = folderNameById(item.folder_id);
+        thumb.appendChild(tag);
+      }
+
+      var foot = document.createElement("div");
+      foot.className = "card-foot";
+
+      var memo = document.createElement("span");
+      memo.className = "card-memo";
+      memo.textContent = item.memo || "메모 없음";
+      memo.onclick = function () { openDetailModal(item.id); };
+
+      var checkBtn = document.createElement("button");
+      checkBtn.type = "button";
+      checkBtn.className = "check-btn" + (item.done ? " done" : "");
+      checkBtn.textContent = item.done ? "✓ 완료" : "완료 체크";
+      checkBtn.onclick = function (e) {
+        e.stopPropagation();
+        toggleItemDone(item.id);
+      };
+
+      foot.appendChild(memo);
+      foot.appendChild(checkBtn);
+      card.appendChild(thumb);
+      card.appendChild(foot);
+      grid.appendChild(card);
+    });
+
+    gridArea.innerHTML = "";
+    gridArea.appendChild(grid);
+  }
+
+  /* ---------------- Folders ---------------- */
+  function fillFolderSelects() {
+    var opts = state.folders.map(function (f) {
+      var o = document.createElement("option");
+      o.value = f.id;
+      o.textContent = f.name;
+      return o;
+    });
+
+    var up = $("uploadFolderSelect");
+    up.innerHTML = "";
+    opts.forEach(function (o) {
+      var c = o.cloneNode(true);
+      c.selected = c.value === activeFolder;
+      up.appendChild(c);
+    });
+    if (!up.value && state.folders[0]) up.value = state.folders[0].id;
+
+    var dt = $("detailFolderSelect");
+    dt.innerHTML = "";
+    opts.forEach(function (o) { dt.appendChild(o.cloneNode(true)); });
+  }
+
+  function openCreateFolderModal() {
+    editingFolderId = null;
+    $("folderModalTitle").textContent = "새 폴더 만들기";
+    var input = $("folderNameInput");
+    input.value = "";
+
+    var actions = $("folderModalActions");
+    actions.innerHTML = "";
+    var cancel = document.createElement("button");
+    cancel.type = "button";
+    cancel.className = "btn-secondary";
+    cancel.textContent = "취소";
+    cancel.onclick = function () { closeModal("folderModal"); };
+
+    var save = document.createElement("button");
+    save.type = "button";
+    save.className = "btn-primary";
+    save.textContent = "만들기";
+    save.onclick = function () {
+      var name = input.value.trim();
+      if (!name) { showToast("폴더 이름을 적어 주세요"); return; }
+      createFolder(name);
+    };
+
+    actions.appendChild(cancel);
+    actions.appendChild(save);
+    openModal("folderModal");
+    setTimeout(function () { input.focus(); }, 120);
+  }
+
+  function createFolder(name) {
+    var maxOrder = state.folders.reduce(function (m, f) { return Math.max(m, f.sort_order || 0); }, 0);
+    var id = uid("f_");
+    return put("folders", {
+      id: id,
+      name: name.slice(0, 40),
+      sort_order: maxOrder + 1,
+      created_at: new Date().toISOString()
+    }).then(function () {
+      activeFolder = id;
+      sessionStorage.setItem("ia_folder", id);
+      return reload();
+    }).then(function () {
+      closeModal("folderModal");
+      showToast("새 폴더가 만들어졌어요");
+    }).catch(function () {
+      showToast("폴더를 만들지 못했어요");
+    });
+  }
+
+  $("openNewFolderBtn").onclick = openCreateFolderModal;
+
+  $("manageFolderBtn").onclick = function () {
+    if (activeFolder === "all") return;
+    editingFolderId = activeFolder;
+    $("folderModalTitle").textContent = "폴더 수정·삭제";
+    var input = $("folderNameInput");
+    input.value = folderNameById(activeFolder);
+    renderFolderEditActions(false);
+    openModal("folderModal");
+  };
+
+  function renderFolderEditActions(confirmingDelete) {
+    var actions = $("folderModalActions");
+    actions.innerHTML = "";
+
+    if (confirmingDelete) {
+      var n = itemsInFolder(editingFolderId).length;
+      var warn = document.createElement("div");
+      warn.className = "warn-box";
+      warn.style.flex = "1 1 100%";
+      warn.textContent = n > 0
+        ? "이 폴더의 사진 " + n + "장도 함께 삭제돼요. 되돌릴 수 없어요."
+        : "이 폴더를 삭제할까요? 되돌릴 수 없어요.";
+      actions.appendChild(warn);
+
+      var keep = document.createElement("button");
+      keep.type = "button";
+      keep.className = "btn-secondary";
+      keep.textContent = "취소";
+      keep.onclick = function () { renderFolderEditActions(false); };
+
+      var kill = document.createElement("button");
+      kill.type = "button";
+      kill.className = "btn-danger";
+      kill.textContent = "정말 삭제";
+      kill.onclick = function () { deleteFolder(editingFolderId); };
+
+      actions.appendChild(keep);
+      actions.appendChild(kill);
+      return;
+    }
+
+    var delBtn = document.createElement("button");
+    delBtn.type = "button";
+    delBtn.className = "btn-danger";
+    delBtn.textContent = "폴더 삭제";
+    delBtn.onclick = function () {
+      if (state.folders.length <= 1) {
+        showToast("폴더는 최소 1개 남아 있어야 해요");
+        return;
+      }
+      renderFolderEditActions(true);
+    };
+
+    var renameBtn = document.createElement("button");
+    renameBtn.type = "button";
+    renameBtn.className = "btn-primary";
+    renameBtn.textContent = "이름 저장";
+    renameBtn.onclick = function () {
+      var name = $("folderNameInput").value.trim();
+      if (!name) { showToast("폴더 이름을 적어 주세요"); return; }
+      put("folders", {
+        id: editingFolderId,
+        name: name.slice(0, 40),
+        sort_order: (state.folders.find(function (f) { return f.id === editingFolderId; }) || {}).sort_order || 0,
+        created_at: (state.folders.find(function (f) { return f.id === editingFolderId; }) || {}).created_at || new Date().toISOString()
+      }).then(reload).then(function () {
+        closeModal("folderModal");
+        showToast("폴더 이름을 바꿨어요");
+      }).catch(function () {
+        showToast("이름을 바꾸지 못했어요");
+      });
+    };
+
+    actions.appendChild(delBtn);
+    actions.appendChild(renameBtn);
+  }
+
+  function deleteFolder(fid) {
+    var doomed = itemsInFolder(fid);
+    var chain = Promise.resolve();
+    doomed.forEach(function (it) {
+      chain = chain.then(function () { return del("items", it.id); });
+    });
+    return chain
+      .then(function () { return del("folders", fid); })
+      .then(function () {
+        doomed.forEach(function (it) { releaseUrl(it.id); });
+        activeFolder = "all";
+        sessionStorage.setItem("ia_folder", "all");
+        return reload();
+      })
+      .then(function () {
+        closeModal("folderModal");
+        showToast("폴더를 삭제했어요");
+      })
+      .catch(function () {
+        showToast("폴더를 삭제하지 못했어요");
+      });
+  }
+
+  /* ---------------- Image resize ---------------- */
+  var MAX_DIM = 900;
+  var QUALITY = 0.82;
+
+  function loadBitmap(file) {
+    if (window.createImageBitmap) {
+      return createImageBitmap(file).catch(function () { return loadImage(file); });
+    }
+    return loadImage(file);
+  }
+
+  function loadImage(file) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onerror = reject;
+      reader.onload = function () {
+        var img = new Image();
+        img.onload = function () { resolve(img); };
+        img.onerror = reject;
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function compressImage(file) {
+    return loadBitmap(file).then(function (bmp) {
+      var sw = bmp.width, sh = bmp.height;
+      var scale = Math.min(1, MAX_DIM / Math.max(sw, sh));
+      var w = Math.max(1, Math.round(sw * scale));
+      var h = Math.max(1, Math.round(sh * scale));
+      var canvas = document.createElement("canvas");
+      canvas.width = w;
+      canvas.height = h;
+      var ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(bmp, 0, 0, w, h);
+      if (bmp.close) { try { bmp.close(); } catch (e) {} }
+
+      return new Promise(function (resolve, reject) {
+        canvas.toBlob(function (blob) {
+          if (!blob) { reject(new Error("toBlob failed")); return; }
+          resolve({ blob: blob, width: w, height: h });
+        }, "image/jpeg", QUALITY);
+      });
+    });
+  }
+
+  /* ---------------- Upload ---------------- */
+  $("uploadTriggerBtn").onclick = function () {
+    var input = $("fileInput");
+    input.value = "";
+    input.click();
+  };
+
+  $("fileInput").onchange = function (e) {
+    var files = Array.from(e.target.files || []);
+    if (files.length === 0) return;
+    pendingFiles = files;
+
+    fillFolderSelects();
+    $("uploadModalTitle").textContent =
+      files.length > 1 ? "사진 " + files.length + "장 저장하기" : "사진 저장하기";
+    $("uploadMemoInput").value = "";
+    openModal("uploadModal");
+  };
+
+  $("confirmUploadBtn").onclick = function () {
+    if (pendingFiles.length === 0) { closeModal("uploadModal"); return; }
+    var folderId = $("uploadFolderSelect").value || (state.folders[0] && state.folders[0].id);
+    if (!folderId) { showToast("폴더를 먼저 만들어 주세요"); return; }
+    var memo = $("uploadMemoInput").value.trim().slice(0, 200);
+    var files = pendingFiles.slice();
+    var btn = $("confirmUploadBtn");
+    btn.disabled = true;
+
+    var okCount = 0;
+    var failCount = 0;
+    var quotaHit = false;
+    var base = Date.now();
+    var chain = Promise.resolve();
+
+    files.forEach(function (file, i) {
+      chain = chain.then(function () {
+        if (quotaHit) return null;
+        btn.textContent = "올리는 중… " + (i + 1) + "/" + files.length;
+        return compressImage(file).then(function (res) {
+          return put("items", {
+            id: uid("i_"),
+            folder_id: folderId,
+            memo: memo,
+            done: false,
+            created_at: new Date(base + i).toISOString(),
+            width: res.width,
+            height: res.height,
+            type: "image/jpeg",
+            blob: res.blob
+          }).then(function () { okCount++; });
+        }).catch(function (err) {
+          if (err && err.name === "QuotaExceededError") quotaHit = true;
+          failCount++;
+          console.error("upload failed", err);
+        });
+      });
+    });
+
+    chain.then(function () {
+      return reload();
+    }).then(function () {
+      closeModal("uploadModal");
+      if (okCount > 0) {
+        var msg = okCount + "장 저장 완료!";
+        if (failCount > 0) msg += " (" + failCount + "장 실패)";
+        showToast(msg);
+      } else if (quotaHit) {
+        showToast("저장 공간이 부족해요. 사진을 줄이거나 지워 주세요");
+      } else {
+        showToast("저장에 실패했어요");
+      }
+    }).finally(function () {
+      btn.disabled = false;
+      btn.textContent = "저장하기";
+      pendingFiles = [];
+    });
+  };
+
+  /* ---------------- Items ---------------- */
+  function toggleItemDone(itemId) {
+    var item = state.items.find(function (x) { return x.id === itemId; });
+    if (!item) return Promise.resolve();
+    var updated = Object.assign({}, item, { done: !item.done });
+    return put("items", updated).then(reload).then(function () {
+      showToast(updated.done ? "만들기 완료 체크!" : "미완료로 바꿨어요");
+    }).catch(function () {
+      showToast("바꾸지 못했어요");
+    });
+  }
+
+  var detailConfirmDelete = false;
+  var detailConfirmTimer = null;
+
+  function openDetailModal(itemId) {
+    var item = state.items.find(function (x) { return x.id === itemId; });
+    if (!item) return;
+    editingItemId = itemId;
+    detailConfirmDelete = false;
+    clearTimeout(detailConfirmTimer);
+    var delBtn = $("detailDeleteBtn");
+    delBtn.textContent = "삭제";
+
+    $("detailImg").src = urlFor(item);
+    $("detailMemoInput").value = item.memo || "";
+    $("detailToggleBtn").textContent = item.done ? "완료 해제" : "완료 체크";
+
+    fillFolderSelects();
+    $("detailFolderSelect").value = item.folder_id;
+    openModal("detailModal");
+  }
+
+  $("detailToggleBtn").onclick = function () {
+    if (!editingItemId) return;
+    toggleItemDone(editingItemId).then(function () { closeModal("detailModal"); });
+  };
+
+  $("detailSaveBtn").onclick = function () {
+    if (!editingItemId) return;
+    var item = state.items.find(function (x) { return x.id === editingItemId; });
+    if (!item) return;
+    var folderId = $("detailFolderSelect").value || item.folder_id;
+    var memo = $("detailMemoInput").value.trim().slice(0, 200);
+    var updated = Object.assign({}, item, { folder_id: folderId, memo: memo });
+    put("items", updated).then(reload).then(function () {
+      closeModal("detailModal");
+      showToast("수정 내용을 저장했어요");
+    }).catch(function () {
+      showToast("저장하지 못했어요");
+    });
+  };
+
+  $("detailDeleteBtn").onclick = function () {
+    if (!editingItemId) return;
+    var delBtn = $("detailDeleteBtn");
+    if (!detailConfirmDelete) {
+      detailConfirmDelete = true;
+      delBtn.textContent = "정말 삭제?";
+      clearTimeout(detailConfirmTimer);
+      detailConfirmTimer = setTimeout(function () {
+        detailConfirmDelete = false;
+        delBtn.textContent = "삭제";
+      }, 3000);
+      return;
+    }
+    var id = editingItemId;
+    del("items", id).then(function () {
+      releaseUrl(id);
+      return reload();
+    }).then(function () {
+      closeModal("detailModal");
+      showToast("사진을 삭제했어요");
+    }).catch(function () {
+      showToast("삭제하지 못했어요");
+    });
+  };
+
+  /* ---------------- Filter / modal wiring ---------------- */
+  document.querySelectorAll(".filter-btn").forEach(function (btn) {
+    btn.onclick = function () {
+      activeFilter = btn.dataset.filter;
+      sessionStorage.setItem("ia_filter", activeFilter);
+      render();
+    };
+  });
+
+  document.querySelectorAll("[data-close]").forEach(function (b) {
+    b.onclick = function () { closeModal(b.dataset.close); };
+  });
+
+  document.querySelectorAll(".modal-backdrop").forEach(function (bd) {
+    bd.addEventListener("click", function (e) {
+      if (e.target === bd) closeModal(bd.id);
+    });
+  });
+
+  $("folderNameInput").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      var btn = $("folderModalActions").querySelector(".btn-primary");
+      if (btn) btn.click();
+    }
+  });
+
+  /* ---------------- Service worker ---------------- */
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(function () {});
+    });
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>
