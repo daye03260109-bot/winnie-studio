@@ -506,6 +506,7 @@
     display: flex;
     gap: 8px;
     margin-top: 16px;
+    flex-wrap: wrap;
   }
 
   .btn-primary {
@@ -566,6 +567,19 @@
     line-height: 1.5;
     color: #8A5A33;
     margin-top: 16px;
+    width: 100%;
+  }
+
+  .warn-actions {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    margin-top: 8px;
+  }
+
+  .warn-actions .btn-secondary,
+  .warn-actions .btn-danger {
+    flex: 1;
   }
 
   /* Toast */
@@ -1100,11 +1114,13 @@
       var n = itemsInFolder(editingFolderId).length;
       var warn = document.createElement("div");
       warn.className = "warn-box";
-      warn.style.flex = "1 1 100%";
       warn.textContent = n > 0
         ? "이 폴더의 사진 " + n + "장도 함께 삭제돼요. 되돌릴 수 없어요."
         : "이 폴더를 삭제할까요? 되돌릴 수 없어요.";
       actions.appendChild(warn);
+
+      var row = document.createElement("div");
+      row.className = "warn-actions";
 
       var keep = document.createElement("button");
       keep.type = "button";
@@ -1118,8 +1134,9 @@
       kill.textContent = "정말 삭제";
       kill.onclick = function () { deleteFolder(editingFolderId); };
 
-      actions.appendChild(keep);
-      actions.appendChild(kill);
+      row.appendChild(keep);
+      row.appendChild(kill);
+      actions.appendChild(row);
       return;
     }
 
