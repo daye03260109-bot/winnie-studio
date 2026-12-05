@@ -1314,6 +1314,13 @@
     });
 
     chain.then(function () {
+      if (okCount > 0) {
+        // 방금 올린 사진이 바로 보이도록 필터·폴더를 맞춰 준다
+        activeFilter = "all";
+        sessionStorage.setItem("ia_filter", "all");
+        activeFolder = folderId;
+        sessionStorage.setItem("ia_folder", folderId);
+      }
       return reload();
     }).then(function () {
       closeModal("uploadModal");
