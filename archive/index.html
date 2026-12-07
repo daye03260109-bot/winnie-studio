@@ -1451,7 +1451,8 @@
     }
     var first = parts[0] || "";
     if (first.charAt(0) === "@") return { label: first, host: host };
-    return { label: first ? host + "/" + first : host, host: host };
+    if (!first) return { label: host, host: "" };
+    return { label: host + "/" + first, host: "" };
   }
 
   function avatarChar(info) {
