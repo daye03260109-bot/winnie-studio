@@ -589,6 +589,221 @@
     flex: 1;
   }
 
+  /* Tabs */
+  .tab-bar {
+    display: flex;
+    gap: 6px;
+    background: var(--butter-deep);
+    padding: 4px;
+    border-radius: 16px;
+    margin-bottom: 14px;
+    min-width: 0;
+  }
+
+  .tab-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 800;
+    padding: 10px 6px;
+    border-radius: 12px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+  }
+
+  .tab-btn .tab-count {
+    font-size: 11px;
+    font-weight: 800;
+    background: rgba(59, 47, 35, 0.08);
+    color: var(--ink-soft);
+    border-radius: 999px;
+    padding: 1px 6px;
+    min-width: 18px;
+    text-align: center;
+  }
+
+  .tab-btn.active {
+    background: var(--butter-card);
+    color: var(--ink);
+    box-shadow: 0 2px 8px rgba(105, 82, 42, 0.10);
+  }
+
+  .tab-btn.active .tab-count {
+    background: var(--butter-deep);
+    color: var(--ink);
+  }
+
+  @media (max-width: 380px) {
+    .tab-btn { font-size: 12.5px; padding: 9px 4px; gap: 3px; }
+    .tab-btn .tab-count { display: none; }
+  }
+
+  .pane[hidden] {
+    display: none !important;
+  }
+
+  /* 벤치마킹 계정 */
+  .bench-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: -2px 0 12px;
+  }
+
+  .bench-hint {
+    font-size: 12px;
+    color: var(--ink-soft);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .acct-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .acct {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--butter-card);
+    border: 1px solid var(--butter-border);
+    border-radius: 16px;
+    padding: 11px 12px;
+    box-shadow: var(--shadow);
+  }
+
+  .acct-avatar {
+    flex: 0 0 auto;
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    font-weight: 800;
+    background: var(--butter-deep);
+    color: var(--ink);
+  }
+
+  .acct-main {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .acct-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .acct-label {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+
+  .acct-badge {
+    flex: 0 0 auto;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+    background: var(--butter-deep);
+    color: var(--ink-soft);
+  }
+
+  .acct-memo {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    line-height: 1.4;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    word-break: break-word;
+  }
+
+  .acct-host {
+    font-size: 10.5px;
+    color: #A99881;
+  }
+
+  .acct-actions {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: stretch;
+  }
+
+  .acct-open {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 8px 12px;
+    border-radius: 11px;
+    box-shadow: 0 3px 10px rgba(200, 99, 59, 0.25);
+    white-space: nowrap;
+  }
+
+  .acct-open:active {
+    transform: scale(0.96);
+  }
+
+  .acct-del {
+    border: 1px solid #F0D8D8;
+    background: #FFF7F7;
+    color: #C05A5A;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  .hint-text {
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    margin: 6px 0 0;
+    line-height: 1.45;
+  }
+
+  .confirm-text {
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 1.55;
+    margin: 0;
+  }
+
   /* Toast */
   .toast {
     position: fixed;
@@ -632,27 +847,56 @@
       </div>
       <div class="header-actions">
         <button class="icon-btn" id="openNewFolderBtn" type="button">+ 폴더</button>
+        <button class="icon-btn" id="openNewSectionBtn" type="button" style="display:none;">+ 섹션</button>
       </div>
     </header>
 
-    <nav class="folder-bar" id="folderBar"></nav>
+    <nav class="tab-bar" id="tabBar">
+      <button class="tab-btn active" data-tab="capture" type="button">
+        <span>📸 캡처 보관함</span>
+        <span class="tab-count" id="capTabCount">0</span>
+      </button>
+      <button class="tab-btn" data-tab="bench" type="button">
+        <span>🔖 벤치마킹 계정</span>
+        <span class="tab-count" id="benchTabCount">0</span>
+      </button>
+    </nav>
 
-    <div class="sub-bar">
-      <div class="filter-group" id="filterGroup">
-        <button class="filter-btn active" data-filter="all" type="button">전체</button>
-        <button class="filter-btn" data-filter="todo" type="button">만들 것</button>
-        <button class="filter-btn" data-filter="done" type="button">완료됨</button>
+    <section class="pane" id="capturePane">
+      <nav class="folder-bar" id="folderBar"></nav>
+
+      <div class="sub-bar">
+        <div class="filter-group" id="filterGroup">
+          <button class="filter-btn active" data-filter="all" type="button">전체</button>
+          <button class="filter-btn" data-filter="todo" type="button">만들 것</button>
+          <button class="filter-btn" data-filter="done" type="button">완료됨</button>
+        </div>
+        <button class="folder-manage-btn" id="manageFolderBtn" type="button" style="display:none;">폴더 이름·삭제</button>
       </div>
-      <button class="folder-manage-btn" id="manageFolderBtn" type="button" style="display:none;">폴더 이름·삭제</button>
-    </div>
 
-    <main id="gridArea"><div class="loading-box">불러오는 중…</div></main>
+      <main id="gridArea"><div class="loading-box">불러오는 중…</div></main>
+    </section>
+
+    <section class="pane" id="benchPane" hidden>
+      <nav class="folder-bar" id="sectionBar"></nav>
+
+      <div class="bench-head">
+        <span class="bench-hint">참고할 계정을 모아 두고 바로 열어 봐요</span>
+        <button class="folder-manage-btn" id="manageSectionBtn" type="button" style="display:none;">섹션 삭제</button>
+      </div>
+
+      <main id="accountArea"></main>
+    </section>
   </div>
 
   <div class="fab-wrap">
     <button class="fab-btn" id="uploadTriggerBtn" type="button">
       <span>📸</span>
       <span>캡처 사진 추가</span>
+    </button>
+    <button class="fab-btn" id="addAccountBtn" type="button" hidden>
+      <span>🔖</span>
+      <span>계정 추가</span>
     </button>
     <input type="file" id="fileInput" accept="image/*" multiple style="display:none;">
   </div>
@@ -708,6 +952,58 @@
     </div>
   </div>
 
+  <!-- 벤치마킹 계정 추가 모달 -->
+  <div class="modal-backdrop" id="accountModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 class="modal-title">벤치마킹 계정 추가</h2>
+        <button class="close-btn" type="button" data-close="accountModal">✕</button>
+      </div>
+      <label class="field-label" for="accountSectionSelect">섹션</label>
+      <select class="select-input" id="accountSectionSelect"></select>
+      <label class="field-label" for="accountLinkInput">계정 링크 또는 아이디</label>
+      <input class="text-input" id="accountLinkInput" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://www.instagram.com/simsim_zip/">
+      <p class="hint-text">아이디만 넣어도 돼요. 예: <b>@simsim_zip</b> → 인스타그램 링크로 저장</p>
+      <label class="field-label" for="accountMemoInput">한 줄 메모 (선택)</label>
+      <input class="text-input" id="accountMemoInput" type="text" placeholder="예: 자막 스타일 참고" maxlength="200">
+      <div class="btn-row">
+        <button class="btn-secondary" type="button" data-close="accountModal">취소</button>
+        <button class="btn-primary" id="saveAccountBtn" type="button">저장하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 섹션 추가 모달 -->
+  <div class="modal-backdrop" id="sectionModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 class="modal-title">새 섹션 만들기</h2>
+        <button class="close-btn" type="button" data-close="sectionModal">✕</button>
+      </div>
+      <label class="field-label" for="sectionNameInput">섹션 이름</label>
+      <input class="text-input" id="sectionNameInput" type="text" placeholder="예: 🍰 카페, 💪 운동, ✈️ 여행" maxlength="30">
+      <div class="btn-row">
+        <button class="btn-secondary" type="button" data-close="sectionModal">취소</button>
+        <button class="btn-primary" id="saveSectionBtn" type="button">만들기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 삭제 확인 모달 -->
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 class="modal-title" id="confirmTitle">삭제할까요?</h2>
+        <button class="close-btn" type="button" data-close="confirmModal">✕</button>
+      </div>
+      <p class="confirm-text" id="confirmText"></p>
+      <div class="btn-row">
+        <button class="btn-secondary" type="button" data-close="confirmModal" id="confirmCancelBtn">취소</button>
+        <button class="btn-danger" id="confirmOkBtn" type="button">삭제</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
 <script>
@@ -716,12 +1012,20 @@
 
   /* ---------------- IndexedDB ---------------- */
   var DB_NAME = "insta_archive_db_v1";
-  var DB_VERSION = 1;
+  var DB_VERSION = 2;
   var DEFAULT_FOLDERS = [
     { id: "f_simsim", name: "🎲 심심집" },
     { id: "f_sekai", name: "🇯🇵 일본어 퀴즈" },
     { id: "f_hook", name: "✨ 후킹·디자인 참고" },
     { id: "f_etc", name: "📁 기타" }
+  ];
+  var DEFAULT_SECTIONS = [
+    { id: "s_quiz", name: "🧩 퀴즈" },
+    { id: "s_psych", name: "🧠 심리" },
+    { id: "s_card", name: "📰 카드뉴스" },
+    { id: "s_money", name: "💰 경제" },
+    { id: "s_meme", name: "🤣 밈" },
+    { id: "s_fun", name: "😂 웃긴 거" }
   ];
 
   var dbPromise = null;
@@ -740,6 +1044,16 @@
           var is = db.createObjectStore("items", { keyPath: "id" });
           is.createIndex("folder_id", "folder_id");
           is.createIndex("created_at", "created_at");
+        }
+        // v2 — 기존 folders·items는 손대지 않고 두 개만 새로 만든다.
+        if (!db.objectStoreNames.contains("account_sections")) {
+          var ss = db.createObjectStore("account_sections", { keyPath: "id" });
+          ss.createIndex("sort_order", "sort_order");
+        }
+        if (!db.objectStoreNames.contains("accounts")) {
+          var asc = db.createObjectStore("accounts", { keyPath: "id" });
+          asc.createIndex("section_id", "section_id");
+          asc.createIndex("created_at", "created_at");
         }
       };
       req.onsuccess = function () { resolve(req.result); };
@@ -773,12 +1087,15 @@
   }
 
   /* ---------------- State ---------------- */
-  var state = { folders: [], items: [] };
+  var state = { folders: [], items: [], account_sections: [], accounts: [] };
+  var activeTab = sessionStorage.getItem("ia_tab") || "capture";
   var activeFolder = sessionStorage.getItem("ia_folder") || "all";
   var activeFilter = sessionStorage.getItem("ia_filter") || "all";
+  var activeSection = sessionStorage.getItem("ia_section") || "all";
   var pendingFiles = [];
   var editingItemId = null;
   var editingFolderId = null;
+  var confirmAction = null;
   var urlCache = new Map();
   var booted = false;
 
@@ -794,7 +1111,10 @@
   }
 
   function openModal(id) { $(id).classList.add("open"); }
-  function closeModal(id) { $(id).classList.remove("open"); }
+  function closeModal(id) {
+    $(id).classList.remove("open");
+    if (id === "confirmModal") confirmAction = null;
+  }
 
   function folderNameById(fid) {
     var f = state.folders.find(function (x) { return x.id === fid; });
@@ -846,10 +1166,31 @@
     }, Promise.resolve());
   }
 
+  function seedSections() {
+    var now = new Date().toISOString();
+    return DEFAULT_SECTIONS.reduce(function (p, s, i) {
+      return p.then(function () {
+        return put("account_sections", {
+          id: s.id,
+          name: s.name,
+          sort_order: i + 1,
+          created_at: now
+        });
+      });
+    }, Promise.resolve());
+  }
+
   function reload() {
-    return Promise.all([getAll("folders"), getAll("items")]).then(function (res) {
+    return Promise.all([
+      getAll("folders"),
+      getAll("items"),
+      getAll("account_sections"),
+      getAll("accounts")
+    ]).then(function (res) {
       var folders = res[0] || [];
       var items = res[1] || [];
+      var sections = res[2] || [];
+      var accounts = res[3] || [];
       folders.sort(function (a, b) {
         return (a.sort_order || 0) - (b.sort_order || 0) ||
           String(a.created_at).localeCompare(String(b.created_at));
@@ -857,10 +1198,21 @@
       items.sort(function (a, b) {
         return String(b.created_at).localeCompare(String(a.created_at));
       });
-      state = { folders: folders, items: items };
+      sections.sort(function (a, b) {
+        return (a.sort_order || 0) - (b.sort_order || 0) ||
+          String(a.created_at).localeCompare(String(b.created_at));
+      });
+      accounts.sort(function (a, b) {
+        return String(b.created_at).localeCompare(String(a.created_at));
+      });
+      state = { folders: folders, items: items, account_sections: sections, accounts: accounts };
       if (activeFolder !== "all" && !folders.some(function (f) { return f.id === activeFolder; })) {
         activeFolder = "all";
         sessionStorage.setItem("ia_folder", "all");
+      }
+      if (activeSection !== "all" && !sections.some(function (s) { return s.id === activeSection; })) {
+        activeSection = "all";
+        sessionStorage.setItem("ia_section", "all");
       }
       releaseUrls();
       render();
@@ -877,6 +1229,8 @@
     openDb()
       .then(function () { return countAll("folders"); })
       .then(function (n) { return n === 0 ? seedFolders() : null; })
+      .then(function () { return countAll("account_sections"); })
+      .then(function (n) { return n === 0 ? seedSections() : null; })
       .then(reload)
       .then(function () {
         booted = true;
@@ -894,9 +1248,41 @@
 
   /* ---------------- Render ---------------- */
   function render() {
+    renderChrome();
+    renderCapture();
+    renderBench();
+  }
+
+  function renderChrome() {
+    var doneCount = state.items.filter(function (x) { return x.done; }).length;
+    document.querySelectorAll(".tab-btn").forEach(function (b) {
+      b.classList.toggle("active", b.dataset.tab === activeTab);
+    });
+    $("capturePane").hidden = activeTab !== "capture";
+    $("benchPane").hidden = activeTab !== "bench";
+    $("uploadTriggerBtn").hidden = activeTab !== "capture";
+    $("addAccountBtn").hidden = activeTab !== "bench";
+    $("openNewFolderBtn").style.display = activeTab === "capture" ? "inline-flex" : "none";
+    $("openNewSectionBtn").style.display = activeTab === "bench" ? "inline-flex" : "none";
+    $("capTabCount").textContent = state.items.length;
+    $("benchTabCount").textContent = state.accounts.length;
+    $("summaryPill").textContent = activeTab === "capture"
+      ? state.items.length + "장 · 완료 " + doneCount
+      : "계정 " + state.accounts.length + "개";
+  }
+
+  document.querySelectorAll(".tab-btn").forEach(function (btn) {
+    btn.onclick = function () {
+      activeTab = btn.dataset.tab;
+      sessionStorage.setItem("ia_tab", activeTab);
+      renderChrome();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+  });
+
+  function renderCapture() {
     var totalCount = state.items.length;
     var doneCount = state.items.filter(function (x) { return x.done; }).length;
-    $("summaryPill").textContent = totalCount + "장 · 완료 " + doneCount;
 
     // 폴더 바
     var bar = $("folderBar");
@@ -1027,6 +1413,370 @@
     gridArea.innerHTML = "";
     gridArea.appendChild(grid);
   }
+
+  /* ---------------- 벤치마킹 계정 ---------------- */
+  var SECTION_TINTS = [
+    { bg: "#FCE9DC", fg: "#B4592E" },
+    { bg: "#EDE7FA", fg: "#6B4FA8" },
+    { bg: "#E3F0E9", fg: "#2F7A5A" },
+    { bg: "#FBF0CF", fg: "#8A6A17" },
+    { bg: "#FCE3EC", fg: "#A84066" },
+    { bg: "#E4EFFB", fg: "#2E6396" }
+  ];
+
+  function sectionById(sid) {
+    return state.account_sections.find(function (s) { return s.id === sid; });
+  }
+
+  function sectionNameById(sid) {
+    var s = sectionById(sid);
+    return s ? s.name : "기타";
+  }
+
+  function sectionTint(sid) {
+    var i = state.account_sections.findIndex(function (s) { return s.id === sid; });
+    return SECTION_TINTS[(i < 0 ? 0 : i) % SECTION_TINTS.length];
+  }
+
+  function linkInfo(url) {
+    var u;
+    try { u = new URL(url); } catch (e) { return { label: url || "", host: "" }; }
+    var host = u.hostname.replace(/^www\./, "");
+    var parts = u.pathname.split("/").filter(Boolean).map(function (p) {
+      try { return decodeURIComponent(p); } catch (e) { return p; }
+    });
+    if (/(^|\.)instagram\.com$/.test(host) && parts[0]) {
+      var h = parts[0].charAt(0) === "@" ? parts[0] : "@" + parts[0];
+      return { label: h, host: "instagram.com" };
+    }
+    var first = parts[0] || "";
+    if (first.charAt(0) === "@") return { label: first, host: host };
+    return { label: first ? host + "/" + first : host, host: host };
+  }
+
+  function avatarChar(info) {
+    var base = (info.label || "").replace(/^@/, "");
+    return (base.charAt(0) || "#").toUpperCase();
+  }
+
+  function normalizeLink(raw) {
+    var s = (raw || "").trim();
+    if (!s) return "";
+    if (/^https?:\/\//i.test(s)) return s;
+    if (/^www\./i.test(s)) return "https://" + s;
+    if (s.charAt(0) === "@") s = s.slice(1);
+    if (/^[A-Za-z0-9._]{1,40}$/.test(s)) return "https://www.instagram.com/" + s + "/";
+    return "https://" + s.replace(/^\/+/, "");
+  }
+
+  function renderBench() {
+    var sections = state.account_sections;
+    var accounts = state.accounts;
+
+    var bar = $("sectionBar");
+    bar.innerHTML = "";
+
+    var allBtn = document.createElement("button");
+    allBtn.type = "button";
+    allBtn.className = "folder-chip" + (activeSection === "all" ? " active" : "");
+    allBtn.innerHTML = '<span>전체</span><span class="badge">' + accounts.length + "</span>";
+    allBtn.onclick = function () {
+      activeSection = "all";
+      sessionStorage.setItem("ia_section", "all");
+      renderBench();
+      renderChrome();
+    };
+    bar.appendChild(allBtn);
+
+    sections.forEach(function (s) {
+      var cnt = accounts.filter(function (a) { return a.section_id === s.id; }).length;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "folder-chip" + (activeSection === s.id ? " active" : "");
+      btn.innerHTML = '<span></span><span class="badge">' + cnt + "</span>";
+      btn.querySelector("span").textContent = s.name;
+      btn.onclick = function () {
+        activeSection = s.id;
+        sessionStorage.setItem("ia_section", s.id);
+        renderBench();
+        renderChrome();
+      };
+      bar.appendChild(btn);
+    });
+
+    var addChip = document.createElement("button");
+    addChip.type = "button";
+    addChip.className = "folder-add-chip";
+    addChip.textContent = "+ 섹션";
+    addChip.onclick = openAddSectionModal;
+    bar.appendChild(addChip);
+
+    $("manageSectionBtn").style.display = activeSection === "all" ? "none" : "inline-block";
+
+    var list = accounts.slice();
+    if (activeSection !== "all") {
+      list = list.filter(function (a) { return a.section_id === activeSection; });
+    }
+
+    var area = $("accountArea");
+    if (list.length === 0) {
+      var emptyTitle = activeSection === "all"
+        ? "아직 담아 둔 계정이 없어요"
+        : "이 섹션엔 담긴 계정이 없어요";
+      area.innerHTML =
+        '<div class="empty-box">' +
+          '<div class="empty-emoji">🔖</div>' +
+          '<p class="empty-title">' + emptyTitle + "</p>" +
+          '<p class="empty-desc">아래 <b>🔖 계정 추가</b> 버튼을 누르고<br>인스타 링크나 아이디를 넣어 보세요!</p>' +
+        "</div>";
+      return;
+    }
+
+    var wrap = document.createElement("div");
+    wrap.className = "acct-list";
+
+    list.forEach(function (acc) {
+      var info = linkInfo(acc.url);
+
+      var card = document.createElement("article");
+      card.className = "acct";
+
+      var avatar = document.createElement("div");
+      avatar.className = "acct-avatar";
+      avatar.textContent = avatarChar(info);
+
+      var main = document.createElement("div");
+      main.className = "acct-main";
+
+      var top = document.createElement("div");
+      top.className = "acct-top";
+
+      var label = document.createElement("span");
+      label.className = "acct-label";
+      label.textContent = info.label;
+      top.appendChild(label);
+
+      if (activeSection === "all" && sections.length > 1) {
+        var tint = sectionTint(acc.section_id);
+        var badge = document.createElement("span");
+        badge.className = "acct-badge";
+        badge.textContent = sectionNameById(acc.section_id);
+        badge.style.background = tint.bg;
+        badge.style.color = tint.fg;
+        top.appendChild(badge);
+      }
+
+      main.appendChild(top);
+
+      if (acc.memo) {
+        var memo = document.createElement("div");
+        memo.className = "acct-memo";
+        memo.textContent = acc.memo;
+        main.appendChild(memo);
+      }
+
+      if (info.host) {
+        var hostEl = document.createElement("div");
+        hostEl.className = "acct-host";
+        hostEl.textContent = info.host;
+        main.appendChild(hostEl);
+      }
+
+      var actions = document.createElement("div");
+      actions.className = "acct-actions";
+
+      var openLink = document.createElement("a");
+      openLink.className = "acct-open";
+      openLink.href = acc.url;
+      openLink.target = "_blank";
+      openLink.rel = "noopener noreferrer";
+      openLink.textContent = "열기 ↗";
+
+      var delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "acct-del";
+      delBtn.textContent = "삭제";
+      delBtn.onclick = function () { askDeleteAccount(acc); };
+
+      actions.appendChild(openLink);
+      actions.appendChild(delBtn);
+
+      card.appendChild(avatar);
+      card.appendChild(main);
+      card.appendChild(actions);
+      wrap.appendChild(card);
+    });
+
+    area.innerHTML = "";
+    area.appendChild(wrap);
+  }
+
+  function showConfirm(opts) {
+    $("confirmTitle").textContent = opts.title || "삭제할까요?";
+    $("confirmText").textContent = opts.text || "";
+    $("confirmOkBtn").textContent = opts.okText || "삭제";
+    confirmAction = opts.onOk || null;
+    openModal("confirmModal");
+  }
+
+  $("confirmOkBtn").onclick = function () {
+    var fn = confirmAction;
+    confirmAction = null;
+    closeModal("confirmModal");
+    if (fn) fn();
+  };
+
+
+  function askDeleteAccount(acc) {
+    var info = linkInfo(acc.url);
+    showConfirm({
+      title: "계정 삭제",
+      text: "‘" + info.label + "’ 계정을 목록에서 지울까요?",
+      okText: "삭제",
+      onOk: function () {
+        del("accounts", acc.id).then(reload).then(function () {
+          showToast("계정을 지웠어요");
+        }).catch(function () {
+          showToast("지우지 못했어요");
+        });
+      }
+    });
+  }
+
+  function openAddAccountModal() {
+    if (state.account_sections.length === 0) {
+      showToast("먼저 섹션을 하나 만들어 주세요");
+      return;
+    }
+    var sel = $("accountSectionSelect");
+    sel.innerHTML = "";
+    state.account_sections.forEach(function (s) {
+      var o = document.createElement("option");
+      o.value = s.id;
+      o.textContent = s.name;
+      if (s.id === activeSection) o.selected = true;
+      sel.appendChild(o);
+    });
+    if (activeSection === "all" && state.account_sections[0]) {
+      sel.value = state.account_sections[0].id;
+    }
+    $("accountLinkInput").value = "";
+    $("accountMemoInput").value = "";
+    openModal("accountModal");
+    setTimeout(function () { $("accountLinkInput").focus(); }, 120);
+  }
+
+  $("addAccountBtn").onclick = openAddAccountModal;
+
+  $("saveAccountBtn").onclick = function () {
+    var sectionId = $("accountSectionSelect").value;
+    var url = normalizeLink($("accountLinkInput").value);
+    var memo = $("accountMemoInput").value.trim().slice(0, 200);
+    if (!sectionId) { showToast("섹션을 먼저 골라 주세요"); return; }
+    if (!url) { showToast("계정 링크나 아이디를 넣어 주세요"); return; }
+
+    var btn = $("saveAccountBtn");
+    btn.disabled = true;
+    btn.textContent = "저장 중…";
+
+    put("accounts", {
+      id: uid("a_"),
+      section_id: sectionId,
+      url: url,
+      memo: memo,
+      created_at: new Date().toISOString()
+    }).then(function () {
+      activeSection = sectionId;
+      sessionStorage.setItem("ia_section", sectionId);
+      return reload();
+    }).then(function () {
+      closeModal("accountModal");
+      showToast("계정을 담았어요");
+    }).catch(function () {
+      showToast("저장하지 못했어요");
+    }).then(function () {
+      btn.disabled = false;
+      btn.textContent = "저장하기";
+    });
+  };
+
+  $("accountLinkInput").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      $("saveAccountBtn").click();
+    }
+  });
+
+  function openAddSectionModal() {
+    $("sectionNameInput").value = "";
+    openModal("sectionModal");
+    setTimeout(function () { $("sectionNameInput").focus(); }, 120);
+  }
+
+  $("openNewSectionBtn").onclick = openAddSectionModal;
+
+  $("saveSectionBtn").onclick = function () {
+    var name = $("sectionNameInput").value.trim();
+    if (!name) { showToast("섹션 이름을 적어 주세요"); return; }
+    var maxOrder = state.account_sections.reduce(function (m, s) { return Math.max(m, s.sort_order || 0); }, 0);
+    var newId = uid("s_");
+    put("account_sections", {
+      id: newId,
+      name: name.slice(0, 30),
+      sort_order: maxOrder + 1,
+      created_at: new Date().toISOString()
+    }).then(function () {
+      activeSection = newId;
+      sessionStorage.setItem("ia_section", newId);
+      return reload();
+    }).then(function () {
+      closeModal("sectionModal");
+      showToast("새 섹션을 만들었어요");
+    }).catch(function () {
+      showToast("만들지 못했어요");
+    });
+  };
+
+  $("sectionNameInput").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      $("saveSectionBtn").click();
+    }
+  });
+
+  $("manageSectionBtn").onclick = function () {
+    if (activeSection === "all") return;
+    if (state.account_sections.length <= 1) {
+      showToast("섹션은 최소 1개는 있어야 해요");
+      return;
+    }
+    var sid = activeSection;
+    var name = sectionNameById(sid);
+    var n = state.accounts.filter(function (a) { return a.section_id === sid; }).length;
+    showConfirm({
+      title: "섹션 삭제",
+      text: n > 0
+        ? "‘" + name + "’ 섹션과 그 안의 계정 " + n + "개를 지울까요? 되돌릴 수 없어요."
+        : "‘" + name + "’ 섹션을 지울까요?",
+      okText: "정말 삭제",
+      onOk: function () {
+        var doomed = state.accounts.filter(function (a) { return a.section_id === sid; });
+        var chain = Promise.resolve();
+        doomed.forEach(function (a) {
+          chain = chain.then(function () { return del("accounts", a.id); });
+        });
+        chain.then(function () { return del("account_sections", sid); }).then(function () {
+          activeSection = "all";
+          sessionStorage.setItem("ia_section", "all");
+          return reload();
+        }).then(function () {
+          showToast("섹션을 삭제했어요");
+        }).catch(function () {
+          showToast("삭제하지 못했어요");
+        });
+      }
+    });
+  };
 
   /* ---------------- Folders ---------------- */
   function fillFolderSelects() {

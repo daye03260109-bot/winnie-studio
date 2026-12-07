@@ -1,6 +1,6 @@
 /* 인스타 아카이브 — 홈 화면(독립 실행)에서도 열리도록 하는 서비스워커
    사진 데이터는 IndexedDB에 있고, 여기서는 화면 껍데기만 캐시한다. */
-var CACHE = "insta-archive-v2";
+var CACHE = "insta-archive-v3";
 var SHELL = [
   "./",
   "./index.html",
