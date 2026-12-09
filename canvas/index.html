@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>위니 캔버스</title>
+  <meta name="theme-color" content="#ff85a1" />
+  <meta name="description" content="위니 캔버스 — 릴스·게시물 캔버스에서 사진과 글씨를 얹어 바로 저장" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="위니 캔버스" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Gaegu&family=Hahmlet:wght@100..900&family=Jua&family=Nanum+Pen+Script&display=swap" />
+  <style>
+    :root {
+      --bg: #fdf8f4;
+      --surface: #ffffff;
+      --surface-soft: #f7f1fa;
+      --border: #ede3f2;
+      --text: #2d2638;
+      --muted: #8b7f9a;
+      --accent: #ff85a1;
+      --accent-soft: #fff0f4;
+      --yellow: #ffd646;
+      --shadow: 0 8px 24px rgba(130, 95, 160, 0.10);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141416;
+        --surface: #1e1f23;
+        --surface-soft: #282a30;
+        --border: #32343c;
+        --text: #f4f3ef;
+        --muted: #9b9890;
+        --accent: #ff8566;
+        --accent-soft: #36221c;
+        --shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+      }
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; overflow: hidden;
+      background: var(--bg); color: var(--text);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .app {
+      display: flex; flex-direction: column; height: 100dvh;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    /* Top Bar */
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 10px 14px;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 6px;
+      font-family: 'Jua', 'Pretendard', sans-serif;
+      font-size: 17px; font-weight: 700; white-space: nowrap;
+    }
+    .top-actions {
+      display: flex; align-items: center; gap: 6px; overflow-x: auto;
+    }
+    .pill-btn {
+      border: 1px solid var(--border); background: var(--surface-soft);
+      color: var(--text); border-radius: 999px;
+      padding: 6px 11px; font-size: 12px; font-weight: 600;
+      cursor: pointer; white-space: nowrap; font-family: inherit;
+    }
+    .pill-btn.active {
+      background: var(--accent-soft); color: var(--accent); border-color: var(--accent);
+    }
+    .save-btn {
+      border: none; background: var(--accent); color: #fff;
+      border-radius: 999px; padding: 7px 14px;
+      font-size: 13px; font-weight: 700; cursor: pointer;
+      white-space: nowrap; font-family: inherit;
+    }
+
+    /* Main Layout */
+    .workspace {
+      flex: 1; min-height: 0; display: flex; flex-direction: column;
+    }
+    @media (min-width: 860px) {
+      .workspace { flex-direction: row; }
+    }
+
+    /* Stage */
+    .stage-wrap {
+      flex: 1; min-height: 0; min-width: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 10px 12px 6px; position: relative; overflow: hidden;
+    }
+    .page-strip {
+      display: flex; align-items: center; gap: 6px; margin-bottom: 8px;
+      max-width: 100%; overflow-x: auto; padding: 2px 4px; flex-shrink: 0;
+    }
+    .page-chip {
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--muted); border-radius: 10px;
+      padding: 4px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .page-chip.active {
+      background: var(--text); color: var(--surface); border-color: var(--text);
+    }
+    .canvas-box {
+      position: relative; box-shadow: var(--shadow);
+      border-radius: 10px; overflow: hidden;
+      touch-action: none; user-select: none;
+      background: #101218;
+    }
+    .safe-guide {
+      position: absolute; left: 0; right: 0;
+      border-top: 1.5px dashed rgba(255, 214, 70, 0.75);
+      border-bottom: 1.5px dashed rgba(255, 214, 70, 0.75);
+      pointer-events: none; z-index: 900;
+      display: flex; align-items: flex-start; justify-content: flex-end;
+    }
+    .safe-guide span {
+      background: rgba(16, 18, 24, 0.75); color: #ffd646;
+      font-size: 9px; font-weight: 700; padding: 2px 5px; border-radius: 4px;
+      margin: 3px;
+    }
+    .layer-el {
+      position: absolute; cursor: move; transform-origin: center center;
+    }
+    .layer-el.selected {
+      outline: 2px solid #ffd646; outline-offset: 2px;
+    }
+    .layer-img {
+      width: 100%; height: 100%; display: block; object-fit: cover; pointer-events: none;
+    }
+    .layer-text {
+      white-space: pre-wrap; word-break: keep-all; line-height: 1.28;
+      padding: 4px 8px; border-radius: 8px;
+    }
+
+    /* Inspector / Dock */
+    .dock {
+      background: var(--surface); border-top: 1px solid var(--border);
+      display: flex; flex-direction: column; flex-shrink: 0;
+      max-height: 44dvh;
+    }
+    @media (min-width: 860px) {
+      .dock {
+        width: 360px; max-height: none; border-top: none; border-left: 1px solid var(--border);
+      }
+    }
+    .tabs {
+      display: flex; border-bottom: 1px solid var(--border);
+      overflow-x: auto; flex-shrink: 0;
+    }
+    .tab-btn {
+      flex: 1; min-width: 58px; border: none; background: transparent;
+      color: var(--muted); padding: 9px 6px; font-size: 12px; font-weight: 700;
+      cursor: pointer; border-bottom: 2px solid transparent; font-family: inherit;
+    }
+    .tab-btn.active {
+      color: var(--accent); border-bottom-color: var(--accent);
+    }
+    .panel {
+      padding: 12px 14px; overflow-y: auto; flex: 1; min-height: 0;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .row {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .label {
+      font-size: 11px; font-weight: 700; color: var(--muted); min-width: 52px;
+    }
+    .btn {
+      border: 1px solid var(--border); background: var(--surface-soft);
+      color: var(--text); border-radius: 10px;
+      padding: 8px 12px; font-size: 12px; font-weight: 600;
+      cursor: pointer; font-family: inherit;
+    }
+    .btn.primary {
+      background: var(--accent); color: #fff; border-color: var(--accent);
+    }
+    .btn.danger {
+      color: #e04848; border-color: rgba(224, 72, 72, 0.35);
+    }
+    .swatch {
+      width: 26px; height: 26px; border-radius: 50%;
+      border: 2px solid var(--border); cursor: pointer; flex-shrink: 0;
+    }
+    .swatch.active { border-color: var(--accent); transform: scale(1.1); }
+    input[type="text"], textarea, select {
+      width: 100%; border: 1px solid var(--border); background: var(--surface-soft);
+      color: var(--text); border-radius: 10px; padding: 8px 10px;
+      font-size: 13px; font-family: inherit;
+    }
+    textarea { resize: vertical; min-height: 54px; }
+    input[type="range"] { flex: 1; accent-color: var(--accent); }
+    input[type="color"] {
+      width: 32px; height: 28px; border: none; background: transparent; padding: 0; cursor: pointer;
+    }
+    .tpl-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+    }
+    .tpl-card {
+      border: 1px solid var(--border); background: var(--surface-soft);
+      border-radius: 12px; padding: 10px; text-align: left; cursor: pointer;
+      color: var(--text); font-family: inherit;
+    }
+    .tpl-card strong { display: block; font-size: 13px; margin-bottom: 3px; }
+    .tpl-card span { font-size: 11px; color: var(--muted); }
+    .toast {
+      position: fixed; top: 56px; left: 50%; transform: translateX(-50%);
+      background: rgba(20, 20, 22, 0.9); color: #fff;
+      padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      z-index: 2000; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">🎨 위니 캔버스</div>
+    <div class="top-actions">
+      <button class="pill-btn active" id="reelsBtn">📱 릴스</button>
+      <button class="pill-btn" id="postBtn">🖼️ 게시물</button>
+      <button class="pill-btn active" id="guideBtn">1:1선</button>
+      <button class="save-btn" id="exportBtn">저장</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <div class="stage-wrap" id="stageWrap">
+      <div class="page-strip" id="pageStrip"></div>
+      <div class="canvas-box" id="canvasBox">
+        <div class="safe-guide" id="safeGuide"><span>1:1 게시물 안전영역</span></div>
+      </div>
+    </div>
+
+    <aside class="dock">
+      <div class="tabs" id="tabs">
+        <button class="tab-btn active" data-tab="edit">✏️ 편집</button>
+        <button class="tab-btn" data-tab="add">➕ 추가</button>
+        <button class="tab-btn" data-tab="bg">🎨 배경</button>
+        <button class="tab-btn" data-tab="tpl">✨ 템플릿</button>
+      </div>
+      <div class="panel" id="panel"></div>
+    </aside>
+  </div>
+</div>
+
+<input type="file" id="imgInput" accept="image/*" hidden />
+<input type="file" id="bgImgInput" accept="image/*" hidden />
+<div class="toast" id="toast"></div>
+
+<script>
+const RATIOS = [
+  { id: '9:16', label: '📱 릴스 (9:16)', w: 1080, h: 1920 },
+  { id: '3:4',  label: '🖼️ 게시물 (3:4)', w: 1080, h: 1440 }
+];
+const FONTS = [
+  { id: 'Pretendard', label: 'Pretendard (깔끔 고딕)' },
+  { id: 'Black Han Sans', label: 'Black Han Sans (두꺼운 제목)' },
+  { id: 'Do Hyeon', label: '도현체 (간판·강조)' },
+  { id: 'Jua', label: '주아체 (동글동글)' },
+  { id: 'Gaegu', label: '개구체 (손글씨)' },
+  { id: 'Nanum Pen', label: '나눔펜 (펜글씨)' },
+  { id: 'Hahmlet', label: '함렛 (감성 명조)' }
+];
+// 웹폰트 이름 매칭: 구글 폰트의 실제 패밀리명은 'Nanum Pen Script'라서
+// 예전 저장값('Nanum Pen')과 새 값 모두 같은 글꼴로 이어지게 한다.
+const FONT_STACKS = {
+  'Nanum Pen': "'Nanum Pen Script', 'Nanum Pen', 'Pretendard', sans-serif",
+  'Nanum Pen Script': "'Nanum Pen Script', 'Pretendard', sans-serif"
+};
+function fontStack(name) {
+  return FONT_STACKS[name] || `'${name}', 'Pretendard', sans-serif`;
+}
+const COLORS = ['#ffffff', '#ffd646', '#101218', '#ffb3c6', '#bae6fd', '#bbf7d0', '#ddd6fe'];
+const BG_SWATCHES = ['#fff3c4', '#ffe4ec', '#e0f2fe', '#dcfce7', '#f3e8ff', '#fffbf2', '#101218', '#000000'];
+
+const STORAGE_KEY = 'winnie_canvas_v1';
+
+let state = {
+  ratioIdx: 0,
+  showGuide: true,
+  activeTab: 'add',
+  activePage: 0,
+  selectedId: null,
+  pages: [makeDefaultPage()]
+};
+
+function uid() { return 'el_' + Math.random().toString(36).slice(2, 9); }
+
+function makeDefaultPage() {
+  return {
+    bgColor: '#101218',
+    bgImage: null,
+    elements: [
+      {
+        id: uid(), type: 'text',
+        text: '소름돋는 무의식 테스트',
+        x: 540, y: 455, fontSize: 34, fontFamily: 'Pretendard',
+        color: '#b9c0ce', bgColor: '', align: 'center', bold: true, stroke: false
+      },
+      {
+        id: uid(), type: 'text',
+        text: '가장 먼저 보인 것은?',
+        x: 540, y: 525, fontSize: 82, fontFamily: 'Black Han Sans',
+        color: '#ffd646', bgColor: '', align: 'center', bold: true, stroke: false
+      },
+      {
+        id: uid(), type: 'text',
+        text: '@simsim_zip',
+        x: 540, y: 1455, fontSize: 26, fontFamily: 'Pretendard',
+        color: '#828896', bgColor: '', align: 'center', bold: true, stroke: false
+      }
+    ]
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.pages) && parsed.pages.length) {
+        state = { ...state, ...parsed };
+      }
+    }
+  } catch (e) {}
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {
+    // 용량 초과 시 알림만
+  }
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove('show'), 2000);
+}
+
+function curRatio() { return RATIOS[state.ratioIdx] || RATIOS[0]; }
+function curPage() { return state.pages[state.activePage] || state.pages[0]; }
+function curEl() {
+  const p = curPage();
+  return p.elements.find(e => e.id === state.selectedId) || null;
+}
+
+let scale = 0.25;
+function layoutStage() {
+  const wrap = document.getElementById('stageWrap');
+  const box = document.getElementById('canvasBox');
+  const r = curRatio();
+  const availW = Math.max(180, wrap.clientWidth - 24);
+  const availH = Math.max(220, wrap.clientHeight - 54);
+  scale = Math.min(availW / r.w, availH / r.h);
+  box.style.width = Math.round(r.w * scale) + 'px';
+  box.style.height = Math.round(r.h * scale) + 'px';
+
+  const guide = document.getElementById('safeGuide');
+  if (state.showGuide && r.id === '9:16') {
+    guide.style.display = 'flex';
+    guide.style.top = Math.round(420 * scale) + 'px';
+    guide.style.height = Math.round(1080 * scale) + 'px';
+  } else {
+    guide.style.display = 'none';
+  }
+}
+
+function renderPages() {
+  const strip = document.getElementById('pageStrip');
+  strip.innerHTML = '';
+  state.pages.forEach((p, idx) => {
+    const b = document.createElement('button');
+    b.className = 'page-chip' + (idx === state.activePage ? ' active' : '');
+    b.textContent = `${idx + 1}장`;
+    b.onclick = () => {
+      state.activePage = idx;
+      state.selectedId = null;
+      renderAll();
+    };
+    strip.appendChild(b);
+  });
+  const addB = document.createElement('button');
+  addB.className = 'page-chip';
+  addB.textContent = '+ 장 추가';
+  addB.onclick = () => {
+    const copy = JSON.parse(JSON.stringify(curPage()));
+    copy.elements.forEach(e => e.id = uid());
+    state.pages.push(copy);
+    state.activePage = state.pages.length - 1;
+    state.selectedId = null;
+    saveState();
+    renderAll();
+    showToast('새 페이지가 추가됐어요');
+  };
+  strip.appendChild(addB);
+  if (state.pages.length > 1) {
+    const delB = document.createElement('button');
+    delB.className = 'page-chip';
+    delB.textContent = '현재 장 삭제';
+    delB.onclick = () => {
+      state.pages.splice(state.activePage, 1);
+      state.activePage = Math.max(0, state.activePage - 1);
+      state.selectedId = null;
+      saveState();
+      renderAll();
+    };
+    strip.appendChild(delB);
+  }
+}
+
+function renderCanvas() {
+  layoutStage();
+  const box = document.getElementById('canvasBox');
+  const guide = document.getElementById('safeGuide');
+  box.innerHTML = '';
+  box.appendChild(guide);
+
+  const page = curPage();
+  box.style.backgroundColor = page.bgColor || '#101218';
+  if (page.bgImage) {
+    box.style.backgroundImage = `url(${page.bgImage})`;
+    box.style.backgroundSize = 'cover';
+    box.style.backgroundPosition = 'center';
+  } else {
+    box.style.backgroundImage = 'none';
+  }
+  if (page.bgImage && (page.bgDarken || 0) > 0) {
+    const bgDim = document.createElement('div');
+    bgDim.style.cssText = `position:absolute;inset:0;background:rgba(0,0,0,${(page.bgDarken || 0) / 100});pointer-events:none;`;
+    box.appendChild(bgDim);
+  }
+
+  page.elements.forEach(el => {
+    const node = document.createElement('div');
+    node.className = 'layer-el' + (el.id === state.selectedId ? ' selected' : '');
+    node.dataset.id = el.id;
+
+    if (el.type === 'image') {
+      const w = el.w * scale;
+      const h = el.h * scale;
+      node.style.width = w + 'px';
+      node.style.height = h + 'px';
+      node.style.left = (el.x * scale - w / 2) + 'px';
+      node.style.top = (el.y * scale - h / 2) + 'px';
+      node.style.borderRadius = ((el.radius || 0) * scale) + 'px';
+      node.style.overflow = 'hidden';
+      node.style.opacity = ((el.opacity ?? 100) / 100);
+      const img = document.createElement('img');
+      img.className = 'layer-img';
+      img.src = el.src;
+      node.appendChild(img);
+      if ((el.darken || 0) > 0) {
+        const dim = document.createElement('div');
+        dim.style.cssText = `position:absolute;inset:0;background:rgba(0,0,0,${el.darken / 100});pointer-events:none;`;
+        node.appendChild(dim);
+      }
+    } else if (el.type === 'text') {
+      node.classList.add('layer-text');
+      node.style.left = (el.x * scale) + 'px';
+      node.style.top = (el.y * scale) + 'px';
+      node.style.transform = 'translate(-50%, -50%)';
+      node.style.fontSize = Math.max(8, el.fontSize * scale) + 'px';
+      node.style.fontFamily = fontStack(el.fontFamily);
+      node.style.fontWeight = el.bold ? '800' : '500';
+      node.style.color = el.color;
+      node.style.textAlign = el.align || 'center';
+      node.style.backgroundColor = el.bgColor || 'transparent';
+      node.style.maxWidth = (curRatio().w * 0.92 * scale) + 'px';
+      if (el.stroke) {
+        node.style.textShadow = '0 2px 8px rgba(0,0,0,0.85), 0 0 2px rgba(0,0,0,0.95)';
+      }
+      node.textContent = el.text;
+    }
+
+    attachDrag(node, el);
+    box.appendChild(node);
+  });
+}
+
+function attachDrag(node, el) {
+  let startX, startY, origX, origY, moved = false;
+  node.addEventListener('pointerdown', e => {
+    e.stopPropagation();
+    node.setPointerCapture(e.pointerId);
+    state.selectedId = el.id;
+    state.activeTab = 'edit';
+    startX = e.clientX;
+    startY = e.clientY;
+    origX = el.x;
+    origY = el.y;
+    moved = false;
+    renderTabs();
+    renderPanel();
+    document.querySelectorAll('.layer-el').forEach(n => {
+      n.classList.toggle('selected', n.dataset.id === el.id);
+    });
+  });
+  node.addEventListener('pointermove', e => {
+    if (!node.hasPointerCapture(e.pointerId)) return;
+    const dx = (e.clientX - startX) / scale;
+    const dy = (e.clientY - startY) / scale;
+    if (Math.abs(dx) > 1 || Math.abs(dy) > 1) moved = true;
+    el.x = Math.round(origX + dx);
+    el.y = Math.round(origY + dy);
+    // 중앙 자석 스냅 (가로 중앙 540 근처)
+    const cx = curRatio().w / 2;
+    if (Math.abs(el.x - cx) < 16) el.x = cx;
+    if (el.type === 'image') {
+      node.style.left = (el.x * scale - (el.w * scale) / 2) + 'px';
+      node.style.top = (el.y * scale - (el.h * scale) / 2) + 'px';
+    } else {
+      node.style.left = (el.x * scale) + 'px';
+      node.style.top = (el.y * scale) + 'px';
+    }
+  });
+  node.addEventListener('pointerup', () => {
+    if (moved) saveState();
+  });
+}
+
+document.getElementById('canvasBox').addEventListener('pointerdown', () => {
+  state.selectedId = null;
+  renderCanvas();
+  renderPanel();
+});
+
+function renderTabs() {
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.tab === state.activeTab);
+  });
+}
+
+function renderPanel() {
+  const panel = document.getElementById('panel');
+  panel.innerHTML = '';
+
+  if (state.activeTab === 'edit') {
+    const el = curEl();
+    if (!el) {
+      panel.innerHTML = '<div style="color:var(--muted);font-size:13px;padding:12px 0;">캔버스에서 글씨나 사진을 터치하면 크기·색상·폰트를 바꿀 수 있어요.</div>';
+      return;
+    }
+    if (el.type === 'text') {
+      const ta = document.createElement('textarea');
+      ta.value = el.text;
+      ta.oninput = () => { el.text = ta.value; renderCanvas(); saveState(); };
+      panel.appendChild(ta);
+
+      const fRow = document.createElement('div');
+      fRow.className = 'row';
+      fRow.innerHTML = '<span class="label">글꼴</span>';
+      const sel = document.createElement('select');
+      sel.style.flex = '1';
+      FONTS.forEach(f => {
+        const o = document.createElement('option');
+        o.value = f.id; o.textContent = f.label;
+        if (el.fontFamily === f.id) o.selected = true;
+        sel.appendChild(o);
+      });
+      sel.onchange = () => { el.fontFamily = sel.value; renderCanvas(); saveState(); };
+      fRow.appendChild(sel);
+      panel.appendChild(fRow);
+
+      const sRow = document.createElement('div');
+      sRow.className = 'row';
+      sRow.innerHTML = `<span class="label">크기 ${el.fontSize}</span>`;
+      const rng = document.createElement('input');
+      rng.type = 'range'; rng.min = 18; rng.max = 150; rng.value = el.fontSize;
+      rng.oninput = () => {
+        el.fontSize = Number(rng.value);
+        sRow.querySelector('.label').textContent = `크기 ${el.fontSize}`;
+        renderCanvas(); saveState();
+      };
+      sRow.appendChild(rng);
+      panel.appendChild(sRow);
+
+      const cRow = document.createElement('div');
+      cRow.className = 'row';
+      cRow.innerHTML = '<span class="label">글자색</span>';
+      COLORS.forEach(c => {
+        const sw = document.createElement('button');
+        sw.className = 'swatch' + (el.color === c ? ' active' : '');
+        sw.style.background = c;
+        sw.onclick = () => { el.color = c; renderCanvas(); renderPanel(); saveState(); };
+        cRow.appendChild(sw);
+      });
+      const cp = document.createElement('input');
+      cp.type = 'color'; cp.value = el.color;
+      cp.oninput = () => { el.color = cp.value; renderCanvas(); saveState(); };
+      cRow.appendChild(cp);
+      panel.appendChild(cRow);
+
+      const bgRow = document.createElement('div');
+      bgRow.className = 'row';
+      bgRow.innerHTML = '<span class="label">박스색</span>';
+      ['', '#101218', '#ffd646', '#ff5c5c', '#ffffff'].forEach(c => {
+        const sw = document.createElement('button');
+        sw.className = 'swatch' + ((el.bgColor || '') === c ? ' active' : '');
+        sw.style.background = c || 'linear-gradient(135deg,#fff 45%,#e04848 50%,#fff 55%)';
+        sw.onclick = () => { el.bgColor = c; renderCanvas(); renderPanel(); saveState(); };
+        bgRow.appendChild(sw);
+      });
+      panel.appendChild(bgRow);
+
+      const optRow = document.createElement('div');
+      optRow.className = 'row';
+      const centerBtn = mkBtn('가로 중앙', () => { el.x = curRatio().w / 2; renderCanvas(); saveState(); });
+      const strokeBtn = mkBtn(el.stroke ? '그림자 ON' : '그림자 OFF', () => { el.stroke = !el.stroke; renderCanvas(); renderPanel(); saveState(); });
+      const frontBtn = mkBtn('맨 앞으로', () => { bringFront(el.id); });
+      const delBtn = mkBtn('삭제', () => { deleteEl(el.id); }, 'danger');
+      optRow.append(centerBtn, strokeBtn, frontBtn, delBtn);
+      panel.appendChild(optRow);
+    } else if (el.type === 'image') {
+      const sRow = document.createElement('div');
+      sRow.className = 'row';
+      sRow.innerHTML = `<span class="label">가로 ${el.w}</span>`;
+      const rng = document.createElement('input');
+      rng.type = 'range'; rng.min = 120; rng.max = 1080; rng.value = el.w;
+      rng.oninput = () => {
+        const ratio = el.h / el.w;
+        el.w = Number(rng.value);
+        el.h = Math.round(el.w * ratio);
+        sRow.querySelector('.label').textContent = `가로 ${el.w}`;
+        renderCanvas(); saveState();
+      };
+      sRow.appendChild(rng);
+      panel.appendChild(sRow);
+
+      const rRow = document.createElement('div');
+      rRow.className = 'row';
+      rRow.innerHTML = `<span class="label">모서리 ${el.radius || 0}</span>`;
+      const rRng = document.createElement('input');
+      rRng.type = 'range'; rRng.min = 0; rRng.max = 120; rRng.value = el.radius || 0;
+      rRng.oninput = () => {
+        el.radius = Number(rRng.value);
+        rRow.querySelector('.label').textContent = `모서리 ${el.radius}`;
+        renderCanvas(); saveState();
+      };
+      rRow.appendChild(rRng);
+      panel.appendChild(rRow);
+
+      const opRow = document.createElement('div');
+      opRow.className = 'row';
+      opRow.innerHTML = `<span class="label">투명도 ${el.opacity ?? 100}%</span>`;
+      const opRng = document.createElement('input');
+      opRng.type = 'range'; opRng.min = 10; opRng.max = 100; opRng.value = el.opacity ?? 100;
+      opRng.oninput = () => {
+        el.opacity = Number(opRng.value);
+        opRow.querySelector('.label').textContent = `투명도 ${el.opacity}%`;
+        renderCanvas(); saveState();
+      };
+      opRow.appendChild(opRng);
+      panel.appendChild(opRow);
+
+      const dkRow = document.createElement('div');
+      dkRow.className = 'row';
+      dkRow.innerHTML = `<span class="label">어둡게 ${el.darken || 0}%</span>`;
+      const dkRng = document.createElement('input');
+      dkRng.type = 'range'; dkRng.min = 0; dkRng.max = 85; dkRng.value = el.darken || 0;
+      dkRng.oninput = () => {
+        el.darken = Number(dkRng.value);
+        dkRow.querySelector('.label').textContent = `어둡게 ${el.darken}%`;
+        renderCanvas(); saveState();
+      };
+      dkRow.appendChild(dkRng);
+      panel.appendChild(dkRow);
+
+      const optRow = document.createElement('div');
+      optRow.className = 'row';
+      optRow.append(
+        mkBtn('가로 꽉 차게(1040)', () => {
+          const ratio = el.h / el.w;
+          el.w = 1040; el.h = Math.round(1040 * ratio);
+          el.x = curRatio().w / 2;
+          renderCanvas(); renderPanel(); saveState();
+        }),
+        mkBtn('맨 뒤로', () => sendBack(el.id)),
+        mkBtn('삭제', () => deleteEl(el.id), 'danger')
+      );
+      panel.appendChild(optRow);
+    }
+  } else if (state.activeTab === 'add') {
+    const r1 = document.createElement('div');
+    r1.className = 'row';
+    r1.append(
+      mkBtn('🖼️ 사진 넣기', () => document.getElementById('imgInput').click(), 'primary'),
+      mkBtn('🔤 큰 제목', () => addText('여기에 제목 입력', 76, '#ffd646', 'Black Han Sans', 500)),
+      mkBtn('📝 작은 설명', () => addText('소름돋는 무의식 테스트', 32, '#ffffff', 'Pretendard', 445))
+    );
+    const r2 = document.createElement('div');
+    r2.className = 'row';
+    r2.append(
+      mkBtn('🏷️ @simsim_zip', () => addText('@simsim_zip', 24, '#828896', 'Pretendard', 1455)),
+      mkBtn('🏷️ @sekai__clip', () => addText('@sekai__clip', 24, '#828896', 'Pretendard', 1455)),
+      mkBtn('💬 1~4 선택지', () => addText('1. 선택지   2. 선택지   3. 선택지   4. 선택지', 30, '#f0f2f7', 'Pretendard', 1390))
+    );
+    panel.append(r1, r2);
+  } else if (state.activeTab === 'bg') {
+    const page = curPage();
+    const cRow = document.createElement('div');
+    cRow.className = 'row';
+    cRow.innerHTML = '<span class="label">배경색</span>';
+    BG_SWATCHES.forEach(c => {
+      const sw = document.createElement('button');
+      sw.className = 'swatch' + (page.bgColor === c ? ' active' : '');
+      sw.style.background = c;
+      sw.onclick = () => { page.bgColor = c; page.bgImage = null; renderCanvas(); renderPanel(); saveState(); };
+      cRow.appendChild(sw);
+    });
+    const cp = document.createElement('input');
+    cp.type = 'color'; cp.value = page.bgColor || '#101218';
+    cp.oninput = () => { page.bgColor = cp.value; page.bgImage = null; renderCanvas(); saveState(); };
+    cRow.appendChild(cp);
+    panel.appendChild(cRow);
+
+    const bRow = document.createElement('div');
+    bRow.className = 'row';
+    bRow.append(
+      mkBtn('🖼️ 배경 이미지 넣기', () => document.getElementById('bgImgInput').click()),
+      mkBtn('배경 이미지 지우기', () => { page.bgImage = null; page.bgDarken = 0; renderCanvas(); renderPanel(); saveState(); })
+    );
+    panel.appendChild(bRow);
+
+    if (page.bgImage) {
+      const bgDkRow = document.createElement('div');
+      bgDkRow.className = 'row';
+      bgDkRow.innerHTML = `<span class="label">배경 어둡게 ${page.bgDarken || 0}%</span>`;
+      const bgDkRng = document.createElement('input');
+      bgDkRng.type = 'range'; bgDkRng.min = 0; bgDkRng.max = 85; bgDkRng.value = page.bgDarken || 0;
+      bgDkRng.oninput = () => {
+        page.bgDarken = Number(bgDkRng.value);
+        bgDkRow.querySelector('.label').textContent = `배경 어둡게 ${page.bgDarken}%`;
+        renderCanvas(); saveState();
+      };
+      bgDkRow.appendChild(bgDkRng);
+      panel.appendChild(bgDkRow);
+    }
+  } else if (state.activeTab === 'tpl') {
+    const grid = document.createElement('div');
+    grid.className = 'tpl-grid';
+    const tpls = [
+      { name: '🖤 심심집 릴스 기본', desc: '다크 배경 · 큰 제목 · 1:1 안전영역', fn: applyDarkReelTpl },
+      { name: '📄 시험지·문해력형', desc: '크림 종이 · 검정 큰 제목 · 퀴즈용', fn: applyPaperTpl },
+      { name: '📰 카드뉴스 3:4', desc: '피드 3:4 · 상단 뱃지 · 깔끔한 강조', fn: applyCardNewsTpl },
+      { name: '🗾 일본어 릴스 기본', desc: '@sekai__clip · 다크 9:16', fn: applyJpReelTpl }
+    ];
+    tpls.forEach(t => {
+      const card = document.createElement('button');
+      card.className = 'tpl-card';
+      card.innerHTML = `<strong>${t.name}</strong><span>${t.desc}</span>`;
+      card.onclick = () => { t.fn(); saveState(); renderAll(); showToast('템플릿을 적용했어요'); };
+      grid.appendChild(card);
+    });
+    panel.appendChild(grid);
+  }
+}
+
+function mkBtn(label, fn, cls = '') {
+  const b = document.createElement('button');
+  b.className = 'btn' + (cls ? ' ' + cls : '');
+  b.textContent = label;
+  b.onclick = fn;
+  return b;
+}
+
+function addText(text, fontSize, color, fontFamily, y) {
+  const el = {
+    id: uid(), type: 'text', text,
+    x: curRatio().w / 2, y: Math.min(curRatio().h - 80, y),
+    fontSize, fontFamily, color, bgColor: '', align: 'center', bold: true, stroke: false
+  };
+  curPage().elements.push(el);
+  state.selectedId = el.id;
+  state.activeTab = 'edit';
+  saveState();
+  renderAll();
+}
+
+function bringFront(id) {
+  const arr = curPage().elements;
+  const idx = arr.findIndex(e => e.id === id);
+  if (idx >= 0) { const [x] = arr.splice(idx, 1); arr.push(x); saveState(); renderCanvas(); }
+}
+function sendBack(id) {
+  const arr = curPage().elements;
+  const idx = arr.findIndex(e => e.id === id);
+  if (idx >= 0) { const [x] = arr.splice(idx, 1); arr.unshift(x); saveState(); renderCanvas(); }
+}
+function deleteEl(id) {
+  const arr = curPage().elements;
+  const idx = arr.findIndex(e => e.id === id);
+  if (idx >= 0) arr.splice(idx, 1);
+  state.selectedId = null;
+  saveState();
+  renderAll();
+}
+
+function applyDarkReelTpl() {
+  state.ratioIdx = 0;
+  const imgs = curPage().elements.filter(e => e.type === 'image');
+  state.pages[state.activePage] = makeDefaultPage();
+  state.pages[state.activePage].elements.splice(2, 0, ...imgs);
+}
+function applyPaperTpl() {
+  state.ratioIdx = 0;
+  const imgs = curPage().elements.filter(e => e.type === 'image');
+  state.pages[state.activePage] = {
+    bgColor: '#fffbf2', bgImage: null,
+    elements: [
+      { id: uid(), type: 'text', text: '대충 읽으면 90%가 틀리는', x: 540, y: 455, fontSize: 34, fontFamily: 'Pretendard', color: '#555555', bgColor: '', align: 'center', bold: true, stroke: false },
+      { id: uid(), type: 'text', text: '문해력 테스트', x: 540, y: 525, fontSize: 82, fontFamily: 'Black Han Sans', color: '#101218', bgColor: '#ffd646', align: 'center', bold: true, stroke: false },
+      ...imgs,
+      { id: uid(), type: 'text', text: '@simsim_zip', x: 540, y: 1455, fontSize: 24, fontFamily: 'Pretendard', color: '#888888', bgColor: '', align: 'center', bold: true, stroke: false }
+    ]
+  };
+}
+function applyCardNewsTpl() {
+  state.ratioIdx = 1;
+  const imgs = curPage().elements.filter(e => e.type === 'image');
+  state.pages[state.activePage] = {
+    bgColor: '#fff3c4', bgImage: null,
+    elements: [
+      { id: uid(), type: 'text', text: '오늘의 핵심 정리', x: 540, y: 140, fontSize: 30, fontFamily: 'Jua', color: '#ffffff', bgColor: '#ff7a59', align: 'center', bold: true, stroke: false },
+      { id: uid(), type: 'text', text: '여기에 카드뉴스 제목', x: 540, y: 245, fontSize: 72, fontFamily: 'Do Hyeon', color: '#1f1e1c', bgColor: '', align: 'center', bold: true, stroke: false },
+      ...imgs,
+      { id: uid(), type: 'text', text: '@simsim_zip', x: 540, y: 1360, fontSize: 26, fontFamily: 'Pretendard', color: '#787268', bgColor: '', align: 'center', bold: true, stroke: false }
+    ]
+  };
+}
+function applyJpReelTpl() {
+  state.ratioIdx = 0;
+  const imgs = curPage().elements.filter(e => e.type === 'image');
+  state.pages[state.activePage] = {
+    bgColor: '#101218', bgImage: null,
+    elements: [
+      { id: uid(), type: 'text', text: '上位1%しか見つけられないテスト', x: 540, y: 455, fontSize: 30, fontFamily: 'Pretendard', color: '#b9c0ce', bgColor: '', align: 'center', bold: true, stroke: false },
+      { id: uid(), type: 'text', text: '一番最初に見えたのは？', x: 540, y: 525, fontSize: 68, fontFamily: 'Pretendard', color: '#ffd646', bgColor: '', align: 'center', bold: true, stroke: false },
+      ...imgs,
+      { id: uid(), type: 'text', text: '@sekai__clip', x: 540, y: 1455, fontSize: 24, fontFamily: 'Pretendard', color: '#828896', bgColor: '', align: 'center', bold: true, stroke: false }
+    ]
+  };
+}
+
+document.getElementById('imgInput').onchange = e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const tmp = new Image();
+    tmp.onload = () => {
+      const targetW = 1040;
+      const targetH = Math.round(tmp.height * (targetW / tmp.width));
+      const el = {
+        id: uid(), type: 'image', src: ev.target.result,
+        w: targetW, h: Math.min(1100, targetH),
+        x: curRatio().w / 2, y: curRatio().h / 2, radius: 18
+      };
+      curPage().elements.push(el);
+      state.selectedId = el.id;
+      state.activeTab = 'edit';
+      saveState();
+      renderAll();
+    };
+    tmp.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+  e.target.value = '';
+};
+
+document.getElementById('bgImgInput').onchange = e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    curPage().bgImage = ev.target.result;
+    saveState();
+    renderCanvas();
+  };
+  reader.readAsDataURL(file);
+  e.target.value = '';
+};
+
+document.getElementById('reelsBtn').onclick = () => {
+  state.ratioIdx = 0;
+  saveState();
+  renderAll();
+  showToast('릴스 사이즈(9:16)로 바꿨어요');
+};
+document.getElementById('postBtn').onclick = () => {
+  state.ratioIdx = 1;
+  saveState();
+  renderAll();
+  showToast('게시물 사이즈(3:4)로 바꿨어요');
+};
+document.getElementById('guideBtn').onclick = () => {
+  state.showGuide = !state.showGuide;
+  saveState();
+  renderAll();
+};
+document.getElementById('tabs').onclick = e => {
+  const btn = e.target.closest('.tab-btn');
+  if (!btn) return;
+  state.activeTab = btn.dataset.tab;
+  renderTabs();
+  renderPanel();
+};
+
+document.getElementById('exportBtn').onclick = async () => {
+  try { await document.fonts.ready; } catch (e) {}
+  const r = curRatio();
+  const page = curPage();
+  const cv = document.createElement('canvas');
+  cv.width = r.w; cv.height = r.h;
+  const ctx = cv.getContext('2d');
+
+  ctx.fillStyle = page.bgColor || '#101218';
+  ctx.fillRect(0, 0, r.w, r.h);
+
+  if (page.bgImage) {
+    const bg = await loadImg(page.bgImage);
+    const sc = Math.max(r.w / bg.width, r.h / bg.height);
+    const dw = bg.width * sc, dh = bg.height * sc;
+    ctx.drawImage(bg, (r.w - dw) / 2, (r.h - dh) / 2, dw, dh);
+    if ((page.bgDarken || 0) > 0) {
+      ctx.fillStyle = `rgba(0,0,0,${page.bgDarken / 100})`;
+      ctx.fillRect(0, 0, r.w, r.h);
+    }
+  }
+
+  for (const el of page.elements) {
+    if (el.type === 'image') {
+      const im = await loadImg(el.src);
+      const x = el.x - el.w / 2, y = el.y - el.h / 2;
+      ctx.save();
+      ctx.globalAlpha = (el.opacity ?? 100) / 100;
+      roundRect(ctx, x, y, el.w, el.h, el.radius || 0);
+      ctx.clip();
+      const sc = Math.max(el.w / im.width, el.h / im.height);
+      const dw = im.width * sc, dh = im.height * sc;
+      ctx.drawImage(im, x + (el.w - dw) / 2, y + (el.h - dh) / 2, dw, dh);
+      if ((el.darken || 0) > 0) {
+        ctx.fillStyle = `rgba(0,0,0,${el.darken / 100})`;
+        ctx.fillRect(x, y, el.w, el.h);
+      }
+      ctx.restore();
+    } else if (el.type === 'text') {
+      ctx.save();
+      ctx.font = `${el.bold ? '800' : '500'} ${el.fontSize}px ${fontStack(el.fontFamily)}`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const lines = (el.text || '').split('\n');
+      const lh = el.fontSize * 1.28;
+      const totalH = lines.length * lh;
+      const maxW = Math.max(...lines.map(l => ctx.measureText(l).width));
+      if (el.bgColor) {
+        ctx.fillStyle = el.bgColor;
+        roundRect(ctx, el.x - maxW / 2 - 20, el.y - totalH / 2 - 10, maxW + 40, totalH + 20, 14);
+        ctx.fill();
+      }
+      if (el.stroke) {
+        ctx.shadowColor = 'rgba(0,0,0,0.9)';
+        ctx.shadowBlur = 12;
+        ctx.shadowOffsetY = 3;
+      }
+      ctx.fillStyle = el.color;
+      lines.forEach((line, i) => {
+        const ly = el.y - totalH / 2 + lh * (i + 0.5);
+        ctx.fillText(line, el.x, ly);
+      });
+      ctx.restore();
+    }
+  }
+
+  cv.toBlob(blob => {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `winnie-canvas-${state.activePage + 1}.png`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 3000);
+    showToast('이미지를 저장했어요!');
+  }, 'image/png');
+};
+
+function loadImg(src) {
+  return new Promise((res, rej) => {
+    const i = new Image();
+    i.onload = () => res(i);
+    i.onerror = rej;
+    i.src = src;
+  });
+}
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function renderAll() {
+  if (state.ratioIdx >= RATIOS.length) state.ratioIdx = 0;
+  document.getElementById('reelsBtn').classList.toggle('active', state.ratioIdx === 0);
+  document.getElementById('postBtn').classList.toggle('active', state.ratioIdx === 1);
+  const gBtn = document.getElementById('guideBtn');
+  gBtn.style.display = state.ratioIdx === 0 ? '' : 'none';
+  gBtn.classList.toggle('active', state.showGuide);
+  renderPages();
+  renderCanvas();
+  renderTabs();
+  renderPanel();
+}
+
+window.addEventListener('resize', renderCanvas);
+loadState();
+renderAll();
+
+// 홈 화면 앱(독립 실행)에서도 열리도록 서비스 워커 등록
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
