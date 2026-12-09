@@ -239,6 +239,31 @@
   }
   .quick.undo button[data-armed]{background:#FFF0F5;color:#D6336C;}
 
+  /* ── 인스타 듀얼 카드 (릴스 + 게시물) ── */
+  .item.insta-item{padding-bottom:11px;}
+  .insta-rows{display:flex;flex-direction:column;gap:6px;margin:9px 2px 0 8px;}
+  .insta-row{display:flex;align-items:center;gap:5px;background:var(--it-soft,#FFF7FA);border-radius:13px;padding:4px 6px 4px 4px;}
+  .insta-lbl{
+    flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:6px;padding:5px 4px;
+    font-size:12.5px;font-weight:800;color:#6D5D6D;letter-spacing:-.01em;text-align:left;
+  }
+  .insta-lbl .ico{font-size:14px;line-height:1;}
+  .insta-row.on .insta-lbl{color:var(--it-ink,#B34E7C);}
+  .insta-row .step.sm,.insta-row .plus.sm{
+    width:34px;height:34px;border-radius:50%;background:#fff;box-shadow:none;
+    font-size:17px;font-weight:800;color:#9A8D9C;display:grid;place-items:center;
+  }
+  .insta-row .step.sm:disabled{opacity:.28;}
+  .insta-row .plus.sm{color:var(--it-ink,#B34E7C);}
+  .insta-row .plus.sm.done{background:#F5EFF4;color:#D2C5D2;}
+  .insta-cnt{
+    flex:0 0 auto;min-width:46px;text-align:center;font-size:13.5px;font-weight:900;
+    color:var(--it-ink,#B34E7C);letter-spacing:-.02em;
+  }
+  .insta-cnt em{font-style:normal;font-size:11px;font-weight:800;color:#C6B4C2;}
+  .insta-cnt.over{color:#D4813C;}
+  .insta-none{font-size:11.5px;font-weight:700;color:#B0A0B4;padding:3px 2px 2px 6px;}
+
   .empty{
     background:#fff;border-radius:20px;padding:30px 18px;text-align:center;
     box-shadow:var(--shadow);color:var(--sub);font-size:13.5px;font-weight:600;
@@ -450,8 +475,8 @@
   }
   .emoji-grid button.on{background:#FFF0F6;border-color:#FFC0DC;}
 
-  .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#F8F2F8;padding:4px;border-radius:14px;}
-  .seg button{padding:10px 6px;border-radius:11px;font-size:13px;font-weight:800;color:#9A8D9E;}
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:#F8F2F8;padding:4px;border-radius:14px;}
+  .seg button{padding:10px 4px;border-radius:11px;font-size:12.5px;font-weight:800;color:#9A8D9E;white-space:nowrap;}
   .seg button.on{background:#fff;color:var(--p-ink);box-shadow:0 2px 8px rgba(180,110,160,.14);}
 
   .target-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
@@ -461,6 +486,12 @@
   }
   .target-row > button:disabled{opacity:.32;}
   #tVal{font-size:21px;font-weight:900;min-width:26px;text-align:center;letter-spacing:-.03em;}
+  #rVal,#pVal{font-size:19px;font-weight:900;min-width:22px;text-align:center;letter-spacing:-.03em;}
+  .iset{margin-bottom:12px;}
+  .iset:last-child{margin-bottom:2px;}
+  .iset-lbl{display:block;font-size:11.5px;font-weight:800;color:#8E7F93;margin:0 0 6px 2px;letter-spacing:.01em;}
+  .iset .target-row > button{width:38px;height:38px;border-radius:12px;font-size:18px;}
+  .iset .target-row > span{margin-left:-4px;font-size:12px;}
   .target-row > span{font-size:13px;font-weight:800;color:#9A8D9E;margin-left:-5px;}
   .chips{display:flex;gap:5px;margin-left:2px;flex-wrap:wrap;}
   .chips button{
@@ -638,6 +669,7 @@
       <div class="seg" id="seg">
         <button type="button" data-type="check">1회 체크</button>
         <button type="button" data-type="count">수량 카운트</button>
+        <button type="button" data-type="insta">인스타</button>
       </div>
     </div>
 
@@ -656,6 +688,40 @@
           <button type="button" data-t="20">20</button>
           <button type="button" data-t="40">40</button>
           <button type="button" data-t="100">100</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="field" id="instaField" hidden>
+      <span>인스타 (릴스 + 게시물)</span>
+      <div class="iset">
+        <span class="iset-lbl">🎬 릴스 목표</span>
+        <div class="target-row">
+          <button type="button" id="rMinus" aria-label="릴스 목표 줄이기">−</button>
+          <b id="rVal">1</b><span>개</span>
+          <button type="button" id="rPlus" aria-label="릴스 목표 늘리기">+</button>
+          <div class="chips" id="rChips">
+            <button type="button" data-r="0">0</button>
+            <button type="button" data-r="1">1</button>
+            <button type="button" data-r="2">2</button>
+            <button type="button" data-r="3">3</button>
+            <button type="button" data-r="5">5</button>
+          </div>
+        </div>
+      </div>
+      <div class="iset">
+        <span class="iset-lbl">🖼️ 게시물 목표</span>
+        <div class="target-row">
+          <button type="button" id="pMinus" aria-label="게시물 목표 줄이기">−</button>
+          <b id="pVal">1</b><span>개</span>
+          <button type="button" id="pPlus" aria-label="게시물 목표 늘리기">+</button>
+          <div class="chips" id="pChips">
+            <button type="button" data-p="0">0</button>
+            <button type="button" data-p="1">1</button>
+            <button type="button" data-p="2">2</button>
+            <button type="button" data-p="3">3</button>
+            <button type="button" data-p="5">5</button>
+          </div>
         </div>
       </div>
     </div>
@@ -687,16 +753,14 @@
   /* ─────────── 저장소 ─────────── */
   var KEY = 'daye_check_v1';
 
-  var APP_VERSION = 9;
+  var APP_VERSION = 10;
 
   var DEFAULT_ITEMS = [
     { id: 'knit',        emoji: '📦', name: '니트레터링 오늘 보낼 거 확인', desc: '주문·발송 건 유무 확인하기', type: 'check', target: 1, color: 1 },
     { id: 'thread',      emoji: '🧵', name: '스레드 글 올리기',             type: 'count', target: 5, color: 4 },
-    { id: 'insta_reels', emoji: '🎬', name: '인스타 릴스 올리기',           type: 'count', target: 2, unit: '개', color: 8 },
-    { id: 'insta_post',  emoji: '🖼️', name: '인스타 게시물 올리기',         type: 'count', target: 1, unit: '개', color: 9 },
-    { id: 'winnie',    emoji: '📱', name: '인스타 @winnie__zip 업로드',   type: 'check', target: 1, color: 0 },
-    { id: 'sekai',     emoji: '🇯🇵', name: '인스타 @sekai__clip 업로드',  type: 'check', target: 1, color: 3 },
-    { id: 'simsim',    emoji: '🎲', name: '인스타 심심집 (@simsim_zip) 업로드', desc: '퀴즈·테스트 한 편 올리기', type: 'check', target: 1, color: 6 },
+    { id: 'winnie',    emoji: '📱', name: '인스타 @winnie__zip 업로드',   type: 'insta', target: 1, reelsTarget: 1, postTarget: 1, color: 0 },
+    { id: 'sekai',     emoji: '🇯🇵', name: '인스타 @sekai__clip 업로드',  type: 'insta', target: 1, reelsTarget: 1, postTarget: 1, color: 3 },
+    { id: 'simsim',    emoji: '🎲', name: '인스타 심심집 (@simsim_zip) 업로드', desc: '퀴즈·테스트 한 편 올리기', type: 'insta', target: 1, reelsTarget: 2, postTarget: 1, color: 6 },
     { id: 'pinterest', emoji: '📌', name: '핀터레스트 업로드',            type: 'count', target: 40, color: 5 },
     { id: 'inflearn',  emoji: '🎓', name: '인피디 4기 강의·숙제',          type: 'check', target: 1, color: 2, startDate: '2026-12-02' }
   ];
@@ -720,7 +784,9 @@
       items: DEFAULT_ITEMS.map(function (i) {
         return {
           id: i.id, emoji: i.emoji, name: i.name, desc: i.desc || '',
-          type: i.type, target: i.target, unit: i.unit || '', color: i.color, startDate: i.startDate || null
+          type: i.type, target: i.target, unit: i.unit || '', color: i.color, startDate: i.startDate || null,
+          reelsTarget: i.type === 'insta' ? (i.reelsTarget || 0) : null,
+          postTarget: i.type === 'insta' ? (i.postTarget || 0) : null
         };
       }),
       days: {},
@@ -749,8 +815,10 @@
         emoji: it.emoji || '✅',
         name: it.name,
         desc: (typeof it.desc === 'string' ? it.desc : '').slice(0, 40),
-        type: it.type === 'count' ? 'count' : 'check',
+        type: (it.type === 'count' || it.type === 'insta') ? it.type : 'check',
         target: Math.max(1, Math.min(100, parseInt(it.target, 10) || 1)),
+        reelsTarget: it.type === 'insta' ? Math.max(0, Math.min(20, num(it.reelsTarget, 1))) : null,
+        postTarget: it.type === 'insta' ? Math.max(0, Math.min(20, num(it.postTarget, 1))) : null,
         unit: (it.unit === '개' || it.unit === '회') ? it.unit : '',
         color: parseInt(it.color, 10),
         startDate: validStartDate(it.startDate)
@@ -854,6 +922,64 @@
       state.v = 9;
     }
 
+    if (!(state.v >= 10)) {
+      // v10: '인스타 릴스/게시물' 따로 카드를 없애고, 인스타 계정 카드 한 장에서 릴스·게시물을 함께 센다.
+      // 지난 날짜 기록은 그날 보이던 그대로(1회 체크) 남기고, 오늘 기록만 새 방식으로 옮겨 담는다.
+      var dropIds = { insta_reels: 1, insta_post: 1 };
+      state.items = state.items.filter(function (i) { return !dropIds[i.id]; });
+
+      var instaDef = { winnie: 1, sekai: 1, simsim: 2 };
+      var tk10 = todayKey();
+
+      for (var i10 = 0; i10 < state.items.length; i10++) {
+        var it10 = state.items[i10];
+        if (!instaDef[it10.id]) continue;
+        it10.type = 'insta';
+        it10.reelsTarget = instaDef[it10.id];
+        it10.postTarget = 1;
+        it10.target = 1;
+        it10.unit = '';
+      }
+
+      Object.keys(state.days).forEach(function (k) {
+        var d = state.days[k];
+        if (!d || typeof d !== 'object') return;
+        if (d.values) { delete d.values.insta_reels; delete d.values.insta_post; }
+        if (d.notes) { delete d.notes.insta_reels; delete d.notes.insta_post; }
+        if (!Array.isArray(d.snapshot)) return;
+        d.snapshot = d.snapshot.filter(function (s) { return s && !dropIds[s.id]; });
+        for (var s10 = 0; s10 < d.snapshot.length; s10++) {
+          var e10 = d.snapshot[s10];
+          if (!instaDef[e10.id]) continue;
+          if (k !== tk10) {
+            // 지난 날짜는 그날 화면 그대로 (기록·달성률을 건드리지 않는다)
+            e10.type = 'check';
+            e10.target = 1;
+            continue;
+          }
+          e10.type = 'insta';
+          e10.target = 1;
+          e10.reelsTarget = instaDef[e10.id];
+          e10.postTarget = 1;
+          if (!d.values) d.values = {};
+          var raw10 = d.values[e10.id];
+          if (raw10 === undefined) continue;
+          if (raw10 && typeof raw10 === 'object') {
+            d.values[e10.id] = {
+              reels: Math.max(0, parseInt(raw10.reels, 10) || 0),
+              post: Math.max(0, parseInt(raw10.post, 10) || 0)
+            };
+          } else if (raw10 === true || (typeof raw10 === 'number' && raw10 > 0)) {
+            // v9까지 '인스타 업로드' 체크 1건 → 게시물 1개로 옮겨 담는다
+            d.values[e10.id] = { reels: 0, post: Math.max(1, Math.min(20, parseInt(raw10, 10) || 1)) };
+          } else {
+            d.values[e10.id] = { reels: 0, post: 0 };
+          }
+        }
+      });
+      state.v = 10;
+    }
+
     // 저장된 날짜 형태 보정 (값·스냅샷·메모). 기록은 지우지 않는다.
     Object.keys(state.days).forEach(function (k) {
       var d = state.days[k];
@@ -869,7 +995,11 @@
         var t = parseInt(s.target, 10);
         s.target = Math.max(1, Math.min(100, t > 0 ? t : 1));
         if (s.startDate != null && !validStartDate(s.startDate)) s.startDate = null;
-        if (s.type && s.type !== 'count') s.type = 'check';
+        if (s.type && s.type !== 'count' && s.type !== 'insta') s.type = 'check';
+        if (s.reelsTarget != null) s.reelsTarget = Math.max(0, Math.min(20, num(s.reelsTarget, 0)));
+        else s.reelsTarget = null;
+        if (s.postTarget != null) s.postTarget = Math.max(0, Math.min(20, num(s.postTarget, 0)));
+        else s.postTarget = null;
         return s;
       });
     });
@@ -895,6 +1025,66 @@
     for (var i = 0; i < state.items.length; i++) used[state.items[i].color] = true;
     for (var c = 0; c < COLORS.length; c++) if (!used[c]) return c;
     return state.items.length % COLORS.length;
+  }
+
+  /* ─────────── 인스타 듀얼 카운트 (릴스 + 게시물) ─────────── */
+  function num(v, d) { var n = parseInt(v, 10); return isNaN(n) ? d : n; }
+
+  // 저장된 값을 { reels, post } 로 읽는다. v9까지의 체크(true)·숫자 기록은 legacy로 표시.
+  function instaVal(raw) {
+    if (raw && typeof raw === 'object') {
+      return { reels: Math.max(0, num(raw.reels, 0)), post: Math.max(0, num(raw.post, 0)), legacy: false };
+    }
+    if (raw === true || (typeof raw === 'number' && raw > 0)) {
+      return { reels: 0, post: 0, legacy: true };
+    }
+    return { reels: 0, post: 0, legacy: false };
+  }
+
+  // 카드/스냅샷 항목의 릴스·게시물 목표 (스냅샷에 적힌 값 우선, 없으면 지금 설정)
+  function instaTargets(e) {
+    var g = (e && e.id) ? findItem(e.id) : null;
+    var r = (e && e.reelsTarget != null) ? e.reelsTarget : (g ? g.reelsTarget : 0);
+    var p = (e && e.postTarget != null) ? e.postTarget : (g ? g.postTarget : 0);
+    return { reels: Math.max(0, Math.min(20, num(r, 0))), post: Math.max(0, Math.min(20, num(p, 0))) };
+  }
+
+  function instaAllDone(ic, tg) {
+    if (tg.reels + tg.post === 0) return false; // 목표가 없으면 완료로 보지 않는다
+    return (tg.reels === 0 || ic.reels >= tg.reels) && (tg.post === 0 || ic.post >= tg.post);
+  }
+
+  function instaSummary(ic, tg) {
+    var parts = [];
+    if (tg.reels > 0 || ic.reels > 0) parts.push('릴스 ' + ic.reels + '/' + tg.reels);
+    if (tg.post > 0 || ic.post > 0) parts.push('게시물 ' + ic.post + '/' + tg.post);
+    return parts.join(' · ');
+  }
+
+  function instaGoalText(tg) {
+    var parts = [];
+    if (tg.reels > 0) parts.push('릴스 ' + tg.reels);
+    if (tg.post > 0) parts.push('게시물 ' + tg.post);
+    return parts.join(' · ');
+  }
+
+  function instaRowHTML(ico, label, pre, val, target) {
+    var oneDone = target === 0 || val >= target;
+    var over = target > 0 && val > target;
+    return '<div class="insta-row' + (oneDone ? ' on' : '') + '">' +
+             '<button type="button" class="insta-lbl" data-act="' + pre + 'inc" aria-label="' + label + ' 하나 늘리기">' +
+               '<span class="ico">' + ico + '</span>' + label +
+             '</button>' +
+             '<button type="button" class="step sm" data-act="' + pre + 'dec" aria-label="' + label + ' 하나 줄이기"' + (val <= 0 ? ' disabled' : '') + '>−</button>' +
+             '<span class="insta-cnt' + (over ? ' over' : '') + '">' + val + '<em>/' + target + '</em></span>' +
+             '<button type="button" class="plus sm' + (oneDone ? ' done' : '') + '" data-act="' + pre + 'inc" aria-label="' + label + ' 하나 늘리기">+</button>' +
+           '</div>';
+  }
+
+  function entryType(s) {
+    if (s.type === 'count' || s.type === 'insta' || s.type === 'check') return s.type;
+    var g = findItem(s.id);
+    return g ? g.type : 'check';
   }
 
   /* ─────────── 날짜 (한국 시간 기준) ─────────── */
@@ -961,7 +1151,11 @@
     if (!state.days[k]) {
       // 미래 날짜에는 루틴을 미리 채우지 않는다(미리 적은 '그날만' 항목만 담는다)
       var snap = (seed && !isFuture(k)) ? state.items.filter(function (it) { return isActiveOn(it, k); }).map(function (it) {
-        return { id: it.id, target: it.target, startDate: it.startDate || null };
+        return {
+          id: it.id, type: it.type, target: it.target, startDate: it.startDate || null,
+          reelsTarget: it.type === 'insta' ? Math.max(0, Math.min(20, num(it.reelsTarget, 0))) : null,
+          postTarget: it.type === 'insta' ? Math.max(0, Math.min(20, num(it.postTarget, 0))) : null
+        };
       }) : [];
       state.days[k] = { values: {}, snapshot: snap };
     }
@@ -986,11 +1180,20 @@
         if (day.snapshot[j].id === it.id) { found = day.snapshot[j]; break; }
       }
       if (!found) {
-        day.snapshot.push({ id: it.id, target: it.target, startDate: it.startDate || null });
+        day.snapshot.push({
+          id: it.id, type: it.type, target: it.target, startDate: it.startDate || null,
+          reelsTarget: it.type === 'insta' ? Math.max(0, Math.min(20, num(it.reelsTarget, 0))) : null,
+          postTarget: it.type === 'insta' ? Math.max(0, Math.min(20, num(it.postTarget, 0))) : null
+        });
         changed = true;
       } else {
+        if ((found.type || '') !== (it.type || 'check')) { found.type = it.type || 'check'; changed = true; }
         if (found.target !== it.target) { found.target = it.target; changed = true; }
         if ((found.startDate || null) !== (it.startDate || null)) { found.startDate = it.startDate || null; changed = true; }
+        var sRT = it.type === 'insta' ? Math.max(0, Math.min(20, num(it.reelsTarget, 0))) : null;
+        var sPT = it.type === 'insta' ? Math.max(0, Math.min(20, num(it.postTarget, 0))) : null;
+        if ((found.reelsTarget == null ? null : found.reelsTarget) !== sRT) { found.reelsTarget = sRT; changed = true; }
+        if ((found.postTarget == null ? null : found.postTarget) !== sPT) { found.postTarget = sPT; changed = true; }
       }
     }
     var kept = day.snapshot.filter(function (s) {
@@ -1007,8 +1210,27 @@
     for (var i = 0; i < snap.length; i++) {
       var s = snap[i];
       if (s.startDate && s.startDate > k) continue; // 시작 전 항목은 달성률에서 제외
+      var ty = entryType(s);
+      var raw = values ? values[s.id] : 0;
+
+      if (ty === 'insta') {
+        var tg = instaTargets(s);
+        var tt = tg.reels + tg.post;
+        if (tt === 0) continue; // 목표를 0으로 둔 항목은 달성률에서 뺐다
+        var ic = instaVal(raw);
+        counted++; total += tt;
+        if (ic.legacy) { done += tt; itemsDone++; continue; } // v9까지의 체크 기록은 완료로 본다
+        var dr = Math.min(ic.reels, tg.reels), dp = Math.min(ic.post, tg.post);
+        done += dr + dp;
+        if (dr >= tg.reels && dp >= tg.post) itemsDone++;
+        continue;
+      }
+
       var t = Math.max(1, s.target || 1);
-      var v = values ? (values[s.id] || 0) : 0;
+      var v = raw;
+      if (v === true) v = t;
+      else if (v === false || v == null) v = 0;
+      else v = num(v, 0);
       if (v < 0) v = 0; if (v > t) v = t;
       done += v; total += t; counted++;
       if (v >= t) itemsDone++;
@@ -1067,11 +1289,13 @@
           emoji: s.emoji || (g ? g.emoji : '✅'),
           name: s.name || (g ? g.name : ''),
           desc: (typeof s.desc === 'string') ? s.desc : (g ? g.desc : ''),
-          type: (s.type || (g ? g.type : 'check')) === 'count' ? 'count' : 'check',
+          type: entryType(s),
           target: Math.max(1, Math.min(100, parseInt(s.target, 10) || (g ? g.target : 1))),
           unit: (typeof s.unit === 'string' && s.unit) ? s.unit : (g ? (g.unit || '') : ''),
           color: (s.color != null && s.color !== '') ? parseInt(s.color, 10) : (g ? g.color : 0),
           startDate: s.startDate || null,
+          reelsTarget: instaTargets(s).reels,
+          postTarget: instaTargets(s).post,
           oneOff: !g
         });
       }
@@ -1082,7 +1306,9 @@
         out.push({
           id: g.id, emoji: g.emoji, name: g.name, desc: g.desc || '',
           type: g.type, target: g.target, unit: g.unit || '', color: g.color,
-          startDate: g.startDate || null, oneOff: false
+          startDate: g.startDate || null, oneOff: false,
+          reelsTarget: Math.max(0, Math.min(20, num(g.reelsTarget, 0))),
+          postTarget: Math.max(0, Math.min(20, num(g.postTarget, 0)))
         });
       }
     }
@@ -1148,6 +1374,9 @@
     sheetWrap: $('sheetWrap'), sheetTitle: $('sheetTitle'), emojiGrid: $('emojiGrid'),
     emojiPreview: $('emojiPreview'), nameInput: $('nameInput'), seg: $('seg'),
     targetField: $('targetField'), tVal: $('tVal'), tUnit: $('tUnit'), tMinus: $('tMinus'), tPlus: $('tPlus'), tChips: $('tChips'),
+    instaField: $('instaField'),
+    rVal: $('rVal'), rMinus: $('rMinus'), rPlus: $('rPlus'), rChips: $('rChips'),
+    pVal: $('pVal'), pMinus: $('pMinus'), pPlus: $('pPlus'), pChips: $('pChips'),
     memoField: $('memoField'), memoInput: $('memoInput'),
     saveBtn: $('saveBtn'), delBtn: $('delBtn'), sheetClose: $('sheetClose'),
     toast: $('toast'), party: $('party'), partyMsg: $('partyMsg'),
@@ -1175,6 +1404,8 @@
     if (isFuture(k)) {
       var psub = it.type === 'count'
         ? '하루 ' + it.target + unitOf(it) + ' 예정'
+        : it.type === 'insta'
+        ? '릴스 ' + (it.reelsTarget || 0) + ' · 게시물 ' + (it.postTarget || 0) + ' 예정'
         : (it.desc || '한 번 체크');
       return '<div class="item plan-item" data-id="' + esc(it.id) + '"' + style + '>' +
                '<span class="emoji" data-act="edit">' + esc(it.emoji) + '</span>' +
@@ -1185,6 +1416,33 @@
                '</div>' +
                '<span class="plan-badge">예정</span>' +
                '<button class="more" data-act="edit" aria-label="' + esc(it.name) + ' 수정">⋯</button>' +
+             '</div>';
+    }
+
+    if (it.type === 'insta') {
+      var itg = { reels: Math.max(0, Math.min(20, num(it.reelsTarget, 0))), post: Math.max(0, Math.min(20, num(it.postTarget, 0))) };
+      var ic = instaVal(v);
+      var allDone = instaAllDone(ic, itg);
+      var hasGoal = (itg.reels + itg.post) > 0;
+      var isum = instaSummary(ic, itg);
+      var ihead = '<span class="emoji" data-act="main">' + esc(it.emoji) + '</span>' +
+                  '<div class="item-txt" data-act="main">' +
+                    '<span class="name">' + esc(it.name) + '</span>' +
+                    '<span class="sub">' + (ic.legacy
+                      ? '이전 기록 · 완료'
+                      : hasGoal ? (allDone ? '완료! · ' + isum : '목표 ' + instaGoalText(itg)) : '목표를 ⋯ 에서 정할 수 있어요') + '</span>' +
+                    (note ? '<span class="memo">📝 ' + esc(note) + '</span>' : '') +
+                  '</div>';
+      var rows = '';
+      if (itg.reels > 0 || ic.reels > 0) rows += instaRowHTML('🎬', '릴스', 'r', ic.reels, itg.reels);
+      if (itg.post > 0 || ic.post > 0) rows += instaRowHTML('🖼️', '게시물', 'p', ic.post, itg.post);
+      if (!rows) rows = '<div class="insta-none">목표가 0이에요 · ⋯ 에서 정할 수 있어요</div>';
+
+      return '<div class="item count-item insta-item' + (allDone ? ' done' : '') + '" data-id="' + esc(it.id) + '"' + style + '>' +
+               '<div class="item-top">' + ihead +
+                 '<button class="more" data-act="edit" aria-label="' + esc(it.name) + ' 수정">⋯</button>' +
+               '</div>' +
+               '<div class="insta-rows">' + rows + '</div>' +
              '</div>';
     }
 
@@ -1337,7 +1595,7 @@
         ? html
         : '<div class="empty"><b>📌</b>' + esc(shortDate(k)) + '에 할 일을 미리 적어 둘 수 있어요.<br>' +
           '생각날 때 아래 버튼으로 저장해 두세요.</div>';
-    } else if (isToday && st.itemsTotal === 0) {
+    } else if (isToday && st.itemsTotal === 0 && entries.length === 0) {
       el.list.innerHTML = upcoming.length
         ? '<div class="empty"><b>🗓</b>오늘 할 일은 아직 없어요.<br>예정된 루틴이 시작되면 자동으로 나타나요.</div>'
         : '<div class="empty"><b>🌱</b>아직 할 일이 없어요.<br>아래 버튼으로 첫 할 일을 추가해 보세요.</div>';
@@ -1496,6 +1754,7 @@
 
   function actMain(it) {
     var k = viewDay;
+    if (it.type === 'insta') { actInsta(it, 'reels', 1); return; }
     var v = getVal(k, it.id);
     var wasDone = v >= it.target;
     var nv;
@@ -1508,12 +1767,41 @@
 
   function actDec(it) {
     var k = viewDay;
+    if (it.type === 'insta') { actInsta(it, 'reels', -1); return; }
     var v = getVal(k, it.id);
     var wasDone = v >= it.target;
     if (v <= 0) return;
     var nv = Math.max(0, v - 1);
     setVal(k, it.id, nv);
     afterChange(it, wasDone, nv >= it.target);
+  }
+
+  /* 인스타 카드: 릴스/게시물을 따로 올리고 내린다 (목표를 넘겨도 그대로 쌓인다) */
+  function actInsta(it, which, delta) {
+    var k = viewDay;
+    var tg = instaTargets(it);
+    var ic = instaVal(getVal(k, it.id));
+    if (ic.legacy) {
+      if (delta < 0) { buzz(6); return; }
+      ic = { reels: 0, post: 0 };
+    }
+    var wasDone = instaAllDone(ic, tg);
+    var before = which === 'post' ? ic.post : ic.reels;
+    var nv = Math.max(0, Math.min(99, before + delta));
+    if (nv === before) { buzz(5); return; }
+    var next = { reels: ic.reels, post: ic.post };
+    if (which === 'post') next.post = nv; else next.reels = nv;
+    setVal(k, it.id, next);
+    save();
+    renderDay();
+    renderCalendar();
+    var nowDone = instaAllDone(next, tg);
+    if (nowDone && !wasDone) {
+      buzz(16);
+      if (viewDay === TODAY) maybeCelebrate();
+    } else {
+      buzz(6);
+    }
   }
 
   /* +5 ~ +10 같은 빠른 누적 */
@@ -1578,6 +1866,10 @@
     var act = actEl ? actEl.getAttribute('data-act') : 'main';
     if (act === 'edit') { openSheet(it); return; }
     if (act === 'dec') { actDec(it); return; }
+    if (act === 'rinc') { actInsta(it, 'reels', 1); return; }
+    if (act === 'rdec') { actInsta(it, 'reels', -1); return; }
+    if (act === 'pinc') { actInsta(it, 'post', 1); return; }
+    if (act === 'pdec') { actInsta(it, 'post', -1); return; }
     if (act === 'add') { addVal(it, parseInt(actEl.getAttribute('data-n'), 10) || 0); return; }
     if (act === 'reset') { actReset(it, actEl); return; }
     actMain(it);
@@ -1617,6 +1909,8 @@
   var sheetEmoji = '✅';
   var sheetType = 'check';
   var sheetTarget = 3;
+  var sheetReels = 1;
+  var sheetPost = 1;
   var delArmed = false;
   var delTimer = null;
 
@@ -1640,12 +1934,24 @@
     var segs = el.seg.querySelectorAll('button');
     for (var j = 0; j < segs.length; j++) segs[j].classList.toggle('on', segs[j].getAttribute('data-type') === sheetType);
     el.targetField.style.display = sheetType === 'count' ? '' : 'none';
+    el.instaField.style.display = sheetType === 'insta' ? '' : 'none';
     el.tVal.textContent = sheetTarget;
     el.tUnit.textContent = sheetTarget >= 10 ? '개' : '회';
     el.tMinus.disabled = sheetTarget <= 1;
     el.tPlus.disabled = sheetTarget >= 100;
     var chips = el.tChips.querySelectorAll('button');
     for (var c = 0; c < chips.length; c++) chips[c].classList.toggle('on', +chips[c].getAttribute('data-t') === sheetTarget);
+
+    el.rVal.textContent = sheetReels;
+    el.pVal.textContent = sheetPost;
+    el.rMinus.disabled = sheetReels <= 0;
+    el.rPlus.disabled = sheetReels >= 20;
+    el.pMinus.disabled = sheetPost <= 0;
+    el.pPlus.disabled = sheetPost >= 20;
+    var rch = el.rChips.querySelectorAll('button');
+    for (var rc = 0; rc < rch.length; rc++) rch[rc].classList.toggle('on', +rch[rc].getAttribute('data-r') === sheetReels);
+    var pch = el.pChips.querySelectorAll('button');
+    for (var pc = 0; pc < pch.length; pc++) pch[pc].classList.toggle('on', +pch[pc].getAttribute('data-p') === sheetPost);
     el.delBtn.hidden = !editingId || (viewDay !== TODAY && !editingOneOff);
     el.delBtn.classList.remove('armed');
     el.delBtn.textContent = delLabel();
@@ -1660,6 +1966,8 @@
     sheetEmoji = it ? it.emoji : (fut ? '📌' : '✅');
     sheetType = it ? it.type : 'check';
     sheetTarget = it ? it.target : 3;
+    sheetReels = (it && it.type === 'insta') ? num(it.reelsTarget, 0) : 1;
+    sheetPost = (it && it.type === 'insta') ? num(it.postTarget, 0) : 1;
     el.sheetTitle.textContent = it
       ? (isToday ? '할 일 수정' : shortDate(k) + (fut ? ' 할 일 수정' : ' 기록 수정'))
       : (isToday ? '새 할 일 추가' : shortDate(k) + (fut ? ' 할 일 미리 추가' : ' 기록 추가'));
@@ -1729,6 +2037,23 @@
     paintSheet();
   });
 
+  el.rMinus.addEventListener('click', function () { if (sheetReels > 0) { sheetReels--; paintSheet(); } });
+  el.rPlus.addEventListener('click', function () { if (sheetReels < 20) { sheetReels++; paintSheet(); } });
+  el.rChips.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-r]');
+    if (!b) return;
+    sheetReels = +b.getAttribute('data-r');
+    paintSheet();
+  });
+  el.pMinus.addEventListener('click', function () { if (sheetPost > 0) { sheetPost--; paintSheet(); } });
+  el.pPlus.addEventListener('click', function () { if (sheetPost < 20) { sheetPost++; paintSheet(); } });
+  el.pChips.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-p]');
+    if (!b) return;
+    sheetPost = +b.getAttribute('data-p');
+    paintSheet();
+  });
+
   el.saveBtn.addEventListener('click', function () {
     var name = el.nameInput.value.trim().replace(/\s+/g, ' ');
     if (!name) {
@@ -1739,6 +2064,8 @@
       return;
     }
     var target = sheetType === 'count' ? Math.max(1, Math.min(100, sheetTarget)) : 1;
+    var reelsTarget = sheetType === 'insta' ? Math.max(0, Math.min(20, sheetReels)) : null;
+    var postTarget = sheetType === 'insta' ? Math.max(0, Math.min(20, sheetPost)) : null;
     var k = viewDay;
     var memo = el.memoInput.value.trim().replace(/\s+/g, ' ').slice(0, 60);
 
@@ -1747,11 +2074,12 @@
         var it = findItem(editingId);
         if (it) {
           it.emoji = sheetEmoji; it.name = name; it.type = sheetType; it.target = target;
+          it.reelsTarget = reelsTarget; it.postTarget = postTarget;
         } else {
           // 미리 적어 뒀던 '그날만' 항목이 오늘로 넘어온 경우
           var td = ensureDay(TODAY, false), ts = null;
           for (var ti = 0; ti < td.snapshot.length; ti++) if (td.snapshot[ti].id === editingId) { ts = td.snapshot[ti]; break; }
-          if (ts) { ts.emoji = sheetEmoji; ts.name = name; ts.type = sheetType; ts.target = target; }
+          if (ts) { ts.emoji = sheetEmoji; ts.name = name; ts.type = sheetType; ts.target = target; ts.reelsTarget = reelsTarget; ts.postTarget = postTarget; }
         }
         setNote(k, editingId, memo);
         save(); renderAll(); closeSheet();
@@ -1763,6 +2091,7 @@
         for (var i = 0; i < day.snapshot.length; i++) if (day.snapshot[i].id === editingId) { s = day.snapshot[i]; break; }
         if (!s) { s = { id: editingId, target: target, startDate: null }; day.snapshot.push(s); }
         s.emoji = sheetEmoji; s.name = name; s.type = sheetType; s.target = target;
+        s.reelsTarget = reelsTarget; s.postTarget = postTarget;
         if (!findItem(editingId) && (s.color == null || s.color === '')) s.color = nextColor();
         if (memo) { day.notes = day.notes || {}; day.notes[editingId] = memo; }
         else if (day.notes) delete day.notes[editingId];
@@ -1770,7 +2099,7 @@
         showToast(shortDate(k) + (isFuture(k) ? ' 할 일을 수정했어요' : ' 기록을 수정했어요'));
       }
     } else {
-      var item = { id: uid(), emoji: sheetEmoji, name: name, desc: '', type: sheetType, target: target, color: nextColor(), startDate: null };
+      var item = { id: uid(), emoji: sheetEmoji, name: name, desc: '', type: sheetType, target: target, color: nextColor(), startDate: null, reelsTarget: reelsTarget, postTarget: postTarget };
       if (k === TODAY) {
         state.items.push(item);
         save(); renderAll(); closeSheet();
@@ -1779,7 +2108,8 @@
         var d2 = ensureDay(k, true);
         d2.snapshot.push({
           id: item.id, emoji: item.emoji, name: item.name, desc: '',
-          type: item.type, target: item.target, color: item.color, startDate: null
+          type: item.type, target: item.target, color: item.color, startDate: null,
+          reelsTarget: item.reelsTarget, postTarget: item.postTarget
         });
         if (memo) { d2.notes = d2.notes || {}; d2.notes[item.id] = memo; }
         save(); renderAll(); closeSheet();
