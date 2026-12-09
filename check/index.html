@@ -636,19 +636,21 @@
     <div class="field">
       <span>방식</span>
       <div class="seg" id="seg">
-        <button type="button" data-type="check">한 번 체크</button>
-        <button type="button" data-type="count">횟수 세기</button>
+        <button type="button" data-type="check">1회 체크</button>
+        <button type="button" data-type="count">수량 카운트</button>
       </div>
     </div>
 
     <div class="field" id="targetField">
-      <span>목표 횟수</span>
+      <span>목표 수량</span>
       <div class="target-row">
-        <button type="button" id="tMinus" aria-label="횟수 줄이기">−</button>
-        <b id="tVal">3</b><span>회</span>
-        <button type="button" id="tPlus" aria-label="횟수 늘리기">+</button>
+        <button type="button" id="tMinus" aria-label="수량 줄이기">−</button>
+        <b id="tVal">3</b><span id="tUnit">회</span>
+        <button type="button" id="tPlus" aria-label="수량 늘리기">+</button>
         <div class="chips" id="tChips">
+          <button type="button" data-t="1">1</button>
           <button type="button" data-t="2">2</button>
+          <button type="button" data-t="3">3</button>
           <button type="button" data-t="5">5</button>
           <button type="button" data-t="10">10</button>
           <button type="button" data-t="20">20</button>
@@ -685,11 +687,13 @@
   /* ─────────── 저장소 ─────────── */
   var KEY = 'daye_check_v1';
 
-  var APP_VERSION = 8;
+  var APP_VERSION = 9;
 
   var DEFAULT_ITEMS = [
-    { id: 'knit',      emoji: '📦', name: '니트레터링 오늘 보낼 거 확인', desc: '주문·발송 건 유무 확인하기', type: 'check', target: 1, color: 1 },
-    { id: 'thread',    emoji: '🧵', name: '스레드 글 올리기',             type: 'count', target: 5, color: 4 },
+    { id: 'knit',        emoji: '📦', name: '니트레터링 오늘 보낼 거 확인', desc: '주문·발송 건 유무 확인하기', type: 'check', target: 1, color: 1 },
+    { id: 'thread',      emoji: '🧵', name: '스레드 글 올리기',             type: 'count', target: 5, color: 4 },
+    { id: 'insta_reels', emoji: '🎬', name: '인스타 릴스 올리기',           type: 'count', target: 2, unit: '개', color: 8 },
+    { id: 'insta_post',  emoji: '🖼️', name: '인스타 게시물 올리기',         type: 'count', target: 1, unit: '개', color: 9 },
     { id: 'winnie',    emoji: '📱', name: '인스타 @winnie__zip 업로드',   type: 'check', target: 1, color: 0 },
     { id: 'sekai',     emoji: '🇯🇵', name: '인스타 @sekai__clip 업로드',  type: 'check', target: 1, color: 3 },
     { id: 'simsim',    emoji: '🎲', name: '인스타 심심집 (@simsim_zip) 업로드', desc: '퀴즈·테스트 한 편 올리기', type: 'check', target: 1, color: 6 },
@@ -705,7 +709,9 @@
     { bg: '#E4DCFF', ink: '#6544C4', soft: '#F6F2FF' }, // 4 라벤더
     { bg: '#FFDFCF', ink: '#B34F22', soft: '#FFF5EF' }, // 5 피치
     { bg: '#E7F3C4', ink: '#557A12', soft: '#F8FDEE' }, // 6 라임
-    { bg: '#D0F1F6', ink: '#1B7F8E', soft: '#F0FCFD' }  // 7 아쿠아
+    { bg: '#D0F1F6', ink: '#1B7F8E', soft: '#F0FCFD' }, // 7 아쿠아
+    { bg: '#F0DCFB', ink: '#7C3799', soft: '#FBF5FF' }, // 8 오키드 (인스타 릴스)
+    { bg: '#FFE7D1', ink: '#A65A12', soft: '#FFF8F2' }  // 9 아프리콧 (인스타 게시물)
   ];
 
   function defaults() {
@@ -714,7 +720,7 @@
       items: DEFAULT_ITEMS.map(function (i) {
         return {
           id: i.id, emoji: i.emoji, name: i.name, desc: i.desc || '',
-          type: i.type, target: i.target, color: i.color, startDate: i.startDate || null
+          type: i.type, target: i.target, unit: i.unit || '', color: i.color, startDate: i.startDate || null
         };
       }),
       days: {},
@@ -745,6 +751,7 @@
         desc: (typeof it.desc === 'string' ? it.desc : '').slice(0, 40),
         type: it.type === 'count' ? 'count' : 'check',
         target: Math.max(1, Math.min(100, parseInt(it.target, 10) || 1)),
+        unit: (it.unit === '개' || it.unit === '회') ? it.unit : '',
         color: parseInt(it.color, 10),
         startDate: validStartDate(it.startDate)
       };
@@ -823,6 +830,30 @@
       state.v = 8;
     }
 
+    if (!(state.v >= 9)) {
+      // v9: 인스타 릴스(하루 2개)·게시물(하루 1개) 수량 루틴 추가.
+      // 이미 있으면 건드리지 않고, 저장된 날짜별 기록·다른 항목은 그대로 둔다.
+      var addAfter = function (afterIds, item) {
+        if (state.items.some(function (i) { return i.id === item.id; })) return;
+        var pos = state.items.length, hit = false;
+        for (var a = 0; a < afterIds.length && !hit; a++) {
+          for (var b = 0; b < state.items.length; b++) {
+            if (state.items[b].id === afterIds[a]) { pos = b + 1; hit = true; break; }
+          }
+        }
+        state.items.splice(pos, 0, item);
+      };
+      addAfter(['thread'], {
+        id: 'insta_reels', emoji: '🎬', name: '인스타 릴스 올리기', desc: '',
+        type: 'count', target: 2, unit: '개', color: 8, startDate: null
+      });
+      addAfter(['insta_reels', 'thread'], {
+        id: 'insta_post', emoji: '🖼️', name: '인스타 게시물 올리기', desc: '',
+        type: 'count', target: 1, unit: '개', color: 9, startDate: null
+      });
+      state.v = 9;
+    }
+
     // 저장된 날짜 형태 보정 (값·스냅샷·메모). 기록은 지우지 않는다.
     Object.keys(state.days).forEach(function (k) {
       var d = state.days[k];
@@ -846,6 +877,12 @@
 
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* 저장 불가(사생활 모드 등) */ }
+  }
+
+  // 수량 단위: 항목이 정한 단위가 있으면 그대로, 없으면 10개 이상은 '개', 그 아래는 '회'
+  function unitOf(it) {
+    if (it && (it.unit === '개' || it.unit === '회')) return it.unit;
+    return (it && it.target >= 10) ? '개' : '회';
   }
 
   function colorOf(it) {
@@ -1032,6 +1069,7 @@
           desc: (typeof s.desc === 'string') ? s.desc : (g ? g.desc : ''),
           type: (s.type || (g ? g.type : 'check')) === 'count' ? 'count' : 'check',
           target: Math.max(1, Math.min(100, parseInt(s.target, 10) || (g ? g.target : 1))),
+          unit: (typeof s.unit === 'string' && s.unit) ? s.unit : (g ? (g.unit || '') : ''),
           color: (s.color != null && s.color !== '') ? parseInt(s.color, 10) : (g ? g.color : 0),
           startDate: s.startDate || null,
           oneOff: !g
@@ -1043,7 +1081,7 @@
         g = act[i];
         out.push({
           id: g.id, emoji: g.emoji, name: g.name, desc: g.desc || '',
-          type: g.type, target: g.target, color: g.color,
+          type: g.type, target: g.target, unit: g.unit || '', color: g.color,
           startDate: g.startDate || null, oneOff: false
         });
       }
@@ -1109,7 +1147,7 @@
     prevM: $('prevM'), nextM: $('nextM'),
     sheetWrap: $('sheetWrap'), sheetTitle: $('sheetTitle'), emojiGrid: $('emojiGrid'),
     emojiPreview: $('emojiPreview'), nameInput: $('nameInput'), seg: $('seg'),
-    targetField: $('targetField'), tVal: $('tVal'), tMinus: $('tMinus'), tPlus: $('tPlus'), tChips: $('tChips'),
+    targetField: $('targetField'), tVal: $('tVal'), tUnit: $('tUnit'), tMinus: $('tMinus'), tPlus: $('tPlus'), tChips: $('tChips'),
     memoField: $('memoField'), memoInput: $('memoInput'),
     saveBtn: $('saveBtn'), delBtn: $('delBtn'), sheetClose: $('sheetClose'),
     toast: $('toast'), party: $('party'), partyMsg: $('partyMsg'),
@@ -1136,7 +1174,7 @@
     // 미래 날짜는 '미리 적기' 모드 — 체크 대신 적어 둔 내용을 보고 고칠 수 있다
     if (isFuture(k)) {
       var psub = it.type === 'count'
-        ? '하루 ' + it.target + (it.target >= 10 ? '개' : '회') + ' 예정'
+        ? '하루 ' + it.target + unitOf(it) + ' 예정'
         : (it.desc || '한 번 체크');
       return '<div class="item plan-item" data-id="' + esc(it.id) + '"' + style + '>' +
                '<span class="emoji" data-act="edit">' + esc(it.emoji) + '</span>' +
@@ -1154,7 +1192,7 @@
                '<div class="item-txt" data-act="main">' +
                  '<span class="name">' + esc(it.name) + '</span>' +
                  '<span class="sub">' + (it.type === 'count'
-                    ? (done ? '완료! · ' + v + '개 누적' : '하루 ' + it.target + (it.target >= 10 ? '개' : '회'))
+                    ? (done ? '완료! · ' + v + unitOf(it) + ' 누적' : '하루 ' + it.target + unitOf(it))
                     : (it.desc || (done ? '완료!' : '한 번 체크'))) + '</span>' +
                  (note ? '<span class="memo">📝 ' + esc(note) + '</span>' : '') +
                '</div>';
@@ -1167,7 +1205,7 @@
       if (big) {
         midHtml = '<div class="counter-mid big" data-act="main" aria-label="' + esc(it.name) + ' ' + v + '개, 목표 ' + it.target + '개">' +
                     '<b class="cnum">' + v + '</b>' +
-                    '<span class="cof">/ ' + it.target + '개 ' + (done ? (over ? '· 초과!' : '완료!') : '누적') + '</span>' +
+                    '<span class="cof">/ ' + it.target + unitOf(it) + ' ' + (done ? (over ? '· 초과!' : '완료!') : '누적') + '</span>' +
                   '</div>';
         var qn = [5, 6, 7, 8, 9, 10], qi;
         quickHtml = '<div class="quick">';
@@ -1196,7 +1234,7 @@
                '<div class="counter">' +
                  '<button class="step" data-act="dec" aria-label="하나 줄이기"' + (v <= 0 ? ' disabled' : '') + '>−</button>' +
                  midHtml +
-                 '<button class="plus' + (!big && done ? ' done' : '') + '" data-act="inc" aria-label="하나 늘리기"' + (!big && done ? ' disabled' : '') + '>+</button>' +
+                 '<button class="plus' + (!big && done ? ' done' : '') + '" data-act="inc" aria-label="하나 늘리기">+</button>' +
                '</div>' +
                (big ? '<div class="cbar"><i style="width:' + Math.min(100, Math.round(v / it.target * 100)) + '%"></i></div>' : '') +
                quickHtml +
@@ -1488,7 +1526,7 @@
     if (nv === v) { buzz(5); return; }
     setVal(k, it.id, nv);
     afterChange(it, wasDone, nv >= it.target);
-    var unit = it.target >= 10 ? '개' : '회';
+    var unit = unitOf(it);
     if (n > 0) {
       showToast(it.emoji + ' ' + nv + unit + ' 누적' + (nv >= it.target ? ' · 목표 달성!' : ' / ' + it.target + unit));
     } else {
@@ -1570,7 +1608,7 @@
   });
 
   /* ─────────── 시트 ─────────── */
-  var EMOJIS = ['✅','🔥','💪','🎯','📦','🧵','📱','🇯🇵','🎓','📚','✍️','🎬','📸','💌','🛒','🧺',
+  var EMOJIS = ['✅','🔥','💪','🎯','📦','🧵','📱','🇯🇵','🎓','📚','✍️','🎬','📸','🖼️','💌','🛒','🧺',
                 '🧹','🍳','🥗','💧','☕','🚶','🏃','🧘','💊','🛏️','🌙','🦷','🧴','🐶','🐕','💰',
                 '📈','💻','🎨','🎧','🌸','⭐️','🙏','⏰','🧶','📮','🚿','🍎','🌿','🪴','🎁','💗'];
 
@@ -1603,7 +1641,8 @@
     for (var j = 0; j < segs.length; j++) segs[j].classList.toggle('on', segs[j].getAttribute('data-type') === sheetType);
     el.targetField.style.display = sheetType === 'count' ? '' : 'none';
     el.tVal.textContent = sheetTarget;
-    el.tMinus.disabled = sheetTarget <= 2;
+    el.tUnit.textContent = sheetTarget >= 10 ? '개' : '회';
+    el.tMinus.disabled = sheetTarget <= 1;
     el.tPlus.disabled = sheetTarget >= 100;
     var chips = el.tChips.querySelectorAll('button');
     for (var c = 0; c < chips.length; c++) chips[c].classList.toggle('on', +chips[c].getAttribute('data-t') === sheetTarget);
@@ -1677,11 +1716,11 @@
     var b = e.target.closest('button[data-type]');
     if (!b) return;
     sheetType = b.getAttribute('data-type');
-    if (sheetType === 'count' && sheetTarget < 2) sheetTarget = 3;
+    if (sheetType === 'count' && sheetTarget < 1) sheetTarget = 3;
     paintSheet();
   });
 
-  el.tMinus.addEventListener('click', function () { if (sheetTarget > 2) { sheetTarget--; paintSheet(); } });
+  el.tMinus.addEventListener('click', function () { if (sheetTarget > 1) { sheetTarget--; paintSheet(); } });
   el.tPlus.addEventListener('click', function () { if (sheetTarget < 100) { sheetTarget++; paintSheet(); } });
   el.tChips.addEventListener('click', function (e) {
     var b = e.target.closest('button[data-t]');
@@ -1699,7 +1738,7 @@
       el.nameInput.focus();
       return;
     }
-    var target = sheetType === 'count' ? Math.max(2, Math.min(100, sheetTarget)) : 1;
+    var target = sheetType === 'count' ? Math.max(1, Math.min(100, sheetTarget)) : 1;
     var k = viewDay;
     var memo = el.memoInput.value.trim().replace(/\s+/g, ' ').slice(0, 60);
 
