@@ -333,12 +333,15 @@
   .quick button{flex:1;padding:7px 4px;border-radius:10px;background:#FBF4F9;border:1px solid #F2E7F1;font-size:11.5px;font-weight:800;color:#8A8090}
   .quick button.on{background:#fff;border-color:#FFB7D0;color:#C4507F;box-shadow:var(--shadow-sm)}
   .swatches{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:34px}
-  .sw{width:30px;height:30px;border-radius:50%;background:var(--c,#fff);border:2px solid #fff;box-shadow:0 0 0 1.5px #E3D3E2,0 2px 6px rgba(190,140,170,.18);transition:.12s}
+  .sw{width:34px;height:34px;border-radius:50%;background:var(--c,#fff);border:2px solid #fff;box-shadow:0 0 0 1.5px #E3D3E2,0 2px 6px rgba(190,140,170,.18);transition:.12s;position:relative}
   .sw.on{box-shadow:0 0 0 2.5px #FF8FB6,0 3px 9px rgba(255,150,190,.45)}
-  .sw.reset{width:auto;height:30px;padding:0 11px;border-radius:99px;background:#FBF4F9;box-shadow:none;border:1.5px solid #F0E6F0;font-size:11px;font-weight:800;color:#8A8090}
+  .sw.reset{width:auto;height:34px;padding:0 11px;border-radius:99px;background:#FBF4F9;box-shadow:none;border:1.5px solid #F0E6F0;font-size:11px;font-weight:800;color:#8A8090}
   .sw.reset.on{border-color:#FFB7D0;color:#C4507F;background:#fff;box-shadow:0 0 0 2px rgba(255,143,182,.35)}
-  .sw.custom{display:grid;place-items:center;overflow:hidden;background:conic-gradient(from 0deg,#FF9EC3,#FFE28A,#A9F0D1,#A9DAFF,#D9B6FF,#FF9EC3)}
-  .sw.custom input{width:46px;height:46px;border:0;padding:0;background:none;opacity:0;cursor:pointer}
+  .sw.custom{display:block;overflow:hidden;background:conic-gradient(from 0deg,#FF9EC3,#FFE28A,#A9F0D1,#A9DAFF,#D9B6FF,#FF9EC3)}
+  .sw.custom.picked{background:var(--c,#fff)}
+  .sw.custom input{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;margin:0;background:none;opacity:0;cursor:pointer}
+  #colorHint{margin-top:7px}
+  .posgrid{display:grid;gap:9px;margin-top:2px}
   .fonts{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
   .fonts button{padding:9px 4px;border-radius:11px;background:#FBF4F9;border:1.5px solid transparent;font-size:11.5px;font-weight:800;color:#8A8090;white-space:nowrap;transition:.12s}
   .fonts button.on{background:#fff;border-color:#FFB7D0;color:#C4507F;box-shadow:var(--shadow-sm)}
@@ -457,8 +460,6 @@
             <div class="slider"><input type="range" min="100" max="180" data-scale="100" data-k="winnie.zoom"><output>100%</output></div></div>
           <div class="row"><label>사진 위아래 (미리보기를 끌어도 돼요)</label>
             <div class="slider"><input type="range" min="0" max="100" data-scale="100" data-k="winnie.offset"><output>50%</output></div></div>
-          <div class="row"><label>제목 높이</label>
-            <div class="slider"><input type="range" min="-160" max="90" data-k="winnie.pos"><output>0</output></div></div>
           <div class="row"><label>아래 어둡게</label>
             <div class="slider"><input type="range" min="40" max="100" data-scale="100" data-k="winnie.fade"><output>100%</output></div></div>
           <label class="chk" style="margin-top:6px"><input type="checkbox" data-k="winnie.inset.on">작은 사진(인셋) 넣기</label>
@@ -553,7 +554,7 @@
         </details>
         <div class="row"><label>노란 줄 (제목)</label><input type="text" data-k="sekai.message.t1" placeholder="運気が大きく上がる直前"></div>
         <div class="row"><label>흰 줄 (제목)</label><input type="text" data-k="sekai.message.t2" placeholder="必ず現れる6つの前兆"></div>
-        <div class="row"><label>본문 (줄바꿈으로 줄 나누기)</label><textarea data-k="sekai.message.body" rows="6" placeholder="1行ずつ改行して入れると読みやすくなります"></textarea></div>
+        <div class="row"><label>본문 (줄바꿈으로 줄 나누기)</label><textarea data-k="sekai.message.body" rows="8" placeholder="1行ずつ改行して入れると読みやすくなります"></textarea><div class="note" id="msgFitNote"></div></div>
         <label class="chk"><input type="checkbox" data-k="sekai.message.numbering">1) 2) 3) 번호 붙이기</label>
       </div>
     </div>
@@ -579,7 +580,7 @@
       </div>
 
       <div class="row">
-        <label>글씨 색</label>
+        <label>글씨 색 <span class="sub" id="mainColorLab">흰 줄 · 본문</span></label>
         <div class="swatches" id="swMain">
           <button class="sw reset" type="button" data-color="" title="계정 기본 색">기본</button>
           <button class="sw" type="button" data-color="#FFFFFF" style="--c:#FFFFFF" title="흰색"></button>
@@ -587,12 +588,12 @@
           <button class="sw" type="button" data-color="#121317" style="--c:#121317" title="검정"></button>
           <button class="sw" type="button" data-color="#FF7FAE" style="--c:#FF7FAE" title="코랄"></button>
           <button class="sw" type="button" data-color="#7FCFB6" style="--c:#7FCFB6" title="민트"></button>
-          <label class="sw custom" title="직접 고르기"><input type="color" id="colorPickMain" value="#FFFFFF" aria-label="글씨 색 직접 고르기"></label>
+          <label class="sw custom" id="wrapPickMain" title="직접 고르기"><input type="color" id="colorPickMain" value="#FFFFFF" aria-label="글씨 색 직접 고르기"></label>
         </div>
       </div>
 
       <div class="row">
-        <label>노란 강조줄 색</label>
+        <label>노란 강조줄 색 <span class="sub" id="accentColorLab">노란 줄 · 제목</span></label>
         <div class="swatches" id="swAccent">
           <button class="sw reset" type="button" data-color="" title="계정 기본 색">기본</button>
           <button class="sw" type="button" data-color="#FFFFFF" style="--c:#FFFFFF" title="흰색"></button>
@@ -600,8 +601,10 @@
           <button class="sw" type="button" data-color="#121317" style="--c:#121317" title="검정"></button>
           <button class="sw" type="button" data-color="#FF7FAE" style="--c:#FF7FAE" title="코랄"></button>
           <button class="sw" type="button" data-color="#7FCFB6" style="--c:#7FCFB6" title="민트"></button>
-          <label class="sw custom" title="직접 고르기"><input type="color" id="colorPickAccent" value="#FFD43A" aria-label="강조줄 색 직접 고르기"></label>
+          <label class="sw custom" id="wrapPickAccent" title="직접 고르기"><input type="color" id="colorPickAccent" value="#FFD43A" aria-label="강조줄 색 직접 고르기"></label>
         </div>
+        <div class="note" id="colorHint"></div>
+        <label class="chk"><input type="checkbox" id="unifyColor">제목줄·본문 색을 한 번에 같이 바꾸기</label>
       </div>
 
       <div class="row">
@@ -615,6 +618,22 @@
           <button type="button" data-font="blackhan">검은고딕</button>
         </div>
         <div class="note">글씨체를 바꾸면 1초쯤 뒤에 미리보기에 적용돼요. 일본어 계정은 일본어 글씨체로 자동 대체돼요.</div>
+      </div>
+
+      <div class="row" style="border-top:1px solid #F7EEF5;padding-top:12px">
+        <label>제목·내용 위치 <span class="sub">위아래로 옮기기</span></label>
+        <div class="posgrid">
+          <div>
+            <div class="lab" style="margin:0 0 2px">제목 위치</div>
+            <div class="slider"><input type="range" min="-250" max="250" step="5" data-unit="px" data-k="pos.title"><output>0px</output></div>
+          </div>
+          <div>
+            <div class="lab" style="margin:0 0 2px">내용 위치</div>
+            <div class="slider"><input type="range" min="-250" max="250" step="5" data-unit="px" data-k="pos.body"><output>0px</output></div>
+          </div>
+        </div>
+        <button class="pillbtn wide" type="button" id="posReset" style="margin-top:9px">위치 초기화</button>
+        <div class="note">10줄처럼 글이 많아도 화면 안에 다 들어가게 자동으로 맞춰요. 위치만 내가 옮기면 돼요.</div>
       </div>
     </div>
 
@@ -664,6 +683,8 @@
           <li>사진은 눌러서 넣거나, 끌어놓거나, <b>Ctrl+V</b>로 붙여넣어요.</li>
           <li>글씨를 고치면 미리보기가 바로 바뀌어요. (사진은 미리보기를 끌어서 위아래로)</li>
           <li><b>4 글씨</b>에서 크기·자간·색·글씨체를 바꿀 수 있어요.</li>
+          <li><b>제목 위치·내용 위치</b> 슬라이더로 제목과 본문을 위아래로 옮길 수 있어요. 되돌릴 때는 <b>위치 초기화</b>.</li>
+          <li>본문은 몇 줄을 넣어도 화면 안에 다 들어가게 글씨가 자동으로 맞춰져요.</li>
           <li>미리보기를 누르거나 <b>🔎 확대</b>를 누르면 크게 볼 수 있어요.</li>
           <li><b>PNG 저장</b>을 누르면 1080px 원본으로 내려받아요.</li>
           <li>AI로 문구·캡션을 한 번에 채울 수도 있어요.</li>
@@ -728,6 +749,16 @@
       { id: 'line', emoji: '💬', name: 'LINE 톡방' },
       { id: 'message', emoji: '📇', name: '메시지 카드' }
     ]
+  };
+
+  /* 모드별로 ‘글씨 색’·‘노란 강조줄 색’이 실제로 바꾸는 줄 — 버튼을 눌러도 안 바뀌는 것처럼
+     느껴지지 않게 안내문과 토스트에 그대로 써요 */
+  const COLOR_WHERE = {
+    'winnie:photo': { m: '흰 줄·사진 출처', a: '노란 줄(후킹)' },
+    'simsim:card': { m: '첫 줄', a: '둘째 줄' },
+    'simsim:quiz': { m: '첫 줄·질문·선택지', a: '둘째 줄·아래 한 줄' },
+    'sekai:line': { m: '제목 1줄', a: '제목 2줄' },
+    'sekai:message': { m: '흰 줄·본문', a: '노란 줄(제목)' }
   };
 
   /* ── 1. 유틸 ───────────────────────────────────────────── */
@@ -897,6 +928,9 @@
   /* ── 글씨 색 ────────────────────────────────────────────── */
   function mainColor(def) { return state.font.color || def; }
   function accentColor(def) { return state.font.accent || def; }
+  /* 제목·내용 위치 (릴스 1080×1920 기준 px — 3:4에서는 비율대로 줄어요) */
+  function posTitle(S) { return (+((state.pos || {}).title) || 0) * S; }
+  function posBody(S) { return (+((state.pos || {}).body) || 0) * S; }
   function contrastInk(hex) {
     const h = String(hex || '').replace('#', '');
     if (h.length !== 6) return '#14161A';
@@ -915,7 +949,8 @@
       format: 'reels',
       scale: 1,
       safe: false,
-      font: { color: '', accent: '', spacing: 0, family: 'pretendard' },
+      pos: { title: 0, body: 0 },
+      font: { color: '', accent: '', spacing: 0, family: 'pretendard', unify: false },
       winnie: {
         photo: null, imgName: '',
         l1: '"드라마 찍더니 진짜 사귀네"',
@@ -999,6 +1034,12 @@
       out.font.spacing = clamp(+out.font.spacing || 0, -4, 10);
       out.font.color = /^#[0-9a-f]{6}$/i.test(out.font.color || '') ? out.font.color : '';
       out.font.accent = /^#[0-9a-f]{6}$/i.test(out.font.accent || '') ? out.font.accent : '';
+      /* 예전 ‘제목 높이’(winnie.pos) 값을 새 제목 위치로 옮겨요 */
+      if (!out.pos || typeof out.pos !== 'object') out.pos = { title: 0, body: 0 };
+      out.pos.title = clamp(num(out.pos.title, 0), -250, 250);
+      out.pos.body = clamp(num(out.pos.body, 0), -250, 250);
+      if (!out.pos.title && out.winnie.pos) out.pos.title = clamp(num(out.winnie.pos, 0), -250, 250);
+      out.winnie.pos = 0;
       out.scale = clamp(+out.scale || 1, 0.7, 1.5);
       return out;
     } catch (e) { return null; }
@@ -1013,7 +1054,7 @@
     try {
       localStorage.setItem(STORE_KEY, JSON.stringify({
         account: state.account, mode: state.mode, format: state.format,
-        scale: state.scale, safe: state.safe, font: state.font,
+        scale: state.scale, safe: state.safe, font: state.font, pos: state.pos,
         winnie: state.winnie, simsim: state.simsim, sekai: state.sekai,
         ai: { key: state.ai.key, model: state.ai.model, src: state.ai.src }
       }));
@@ -1071,13 +1112,14 @@
     ctx.fillStyle = g;
     ctx.fillRect(0, fy, W, H - fy);
 
-    const yOff = (st.pos || 0) * S;
+    const yTitle = posTitle(S);
+    const yBody = posBody(S);
     const maxW = 980 * S;
 
     const l1 = String(st.l1 || '').trim();
     if (l1) {
       const s1 = fitSize(l1, 900, 84 * S * sc, maxW, 'ko');
-      txt(ctx, l1, W / 2, 1233 * S + yOff + s1 * 0.78, {
+      txt(ctx, l1, W / 2, 1233 * S + yTitle + s1 * 0.78, {
         size: s1, weight: 900, align: 'center', color: accentColor('#FFD43A'),
         shadow: true, blur: 16, oy: 6, lang: 'ko'
       });
@@ -1095,7 +1137,7 @@
       lines = lines.slice(0, 2);
       const lh = s2 * 1.18;
       lines.forEach(function (t, i) {
-        txt(ctx, t, W / 2, 1331 * S + yOff + s2 * 0.78 + i * lh, {
+        txt(ctx, t, W / 2, 1331 * S + yBody + s2 * 0.78 + i * lh, {
           size: s2, weight: 900, align: 'center', color: mainColor('#FFFFFF'),
           shadow: true, blur: 16, oy: 6, lang: 'ko'
         });
@@ -1103,7 +1145,7 @@
     }
 
     /* 사진 출처 · 안내 */
-    const cy = 1584 * S;
+    const cy = 1584 * S + yBody;
     if (String(st.credit || '').trim()) {
       txt(ctx, st.credit, 55 * S, cy, { size: 22 * S, weight: 700, color: '#8C8C91', lang: 'ko' });
     }
@@ -1121,7 +1163,7 @@
       const maxH = 470 * S;
       if (h > maxH) { h = maxH; w = h * iw / ih; }
       const x = ins.side === 'right' ? W - 45 * S - w : 45 * S;
-      const bottom = 1233 * S + yOff - 112 * S;
+      const bottom = 1233 * S + yTitle - 112 * S;
       const y = bottom - h;
 
       ctx.save();
@@ -1157,6 +1199,7 @@
   function drawSimsimCard(ctx, o) {
     const d = dims(), W = d.W, H = d.H, S = d.S;
     const st = state.simsim.card, sc = state.scale;
+    const yTitle = posTitle(S), yBody = posBody(S);
 
     ctx.fillStyle = '#0A0A0C';
     ctx.fillRect(0, 0, W, H);
@@ -1166,14 +1209,14 @@
     const t2 = String(st.t2 || '').trim();
     if (t1) {
       const s = fitSize(t1, 900, 86 * S * sc, maxW, 'ko');
-      txt(ctx, t1, W / 2, 282 * S + s * 0.80, { size: s, weight: 900, align: 'center', color: mainColor('#FFFFFF'), lang: 'ko' });
+      txt(ctx, t1, W / 2, 282 * S + yTitle + s * 0.80, { size: s, weight: 900, align: 'center', color: mainColor('#FFFFFF'), lang: 'ko' });
     }
     if (t2) {
       const s = fitSize(t2, 900, 94 * S * sc, maxW, 'ko');
-      txt(ctx, t2, W / 2, 389 * S + s * 0.80, { size: s, weight: 900, align: 'center', color: accentColor('#FFD43A'), lang: 'ko' });
+      txt(ctx, t2, W / 2, 389 * S + yTitle + s * 0.80, { size: s, weight: 900, align: 'center', color: accentColor('#FFD43A'), lang: 'ko' });
     }
 
-    const card = { x: 40 * S, y: 505 * S, w: 1000 * S, h: 980 * S, r: 36 * S };
+    const card = { x: 40 * S, y: 505 * S + yBody, w: 1000 * S, h: 980 * S, r: 36 * S };
     ctx.fillStyle = '#FCFCFD';
     rrect(ctx, card.x, card.y, card.w, card.h, card.r);
     ctx.fill();
@@ -1209,6 +1252,7 @@
   function drawSimsimQuiz(ctx, o) {
     const d = dims(), W = d.W, H = d.H, S = d.S;
     const st = state.simsim.quiz, sc = state.scale;
+    const yTitle = posTitle(S), yBody = posBody(S);
 
     ctx.fillStyle = '#0A0A0C';
     ctx.fillRect(0, 0, W, H);
@@ -1218,16 +1262,16 @@
     const t2 = String(st.t2 || '').trim();
     if (t1) {
       const s = fitSize(t1, 900, 86 * S * sc, maxW, 'ko');
-      txt(ctx, t1, W / 2, 282 * S + s * 0.80, { size: s, weight: 900, align: 'center', color: mainColor('#FFFFFF'), lang: 'ko' });
+      txt(ctx, t1, W / 2, 282 * S + yTitle + s * 0.80, { size: s, weight: 900, align: 'center', color: mainColor('#FFFFFF'), lang: 'ko' });
     }
     if (t2) {
       const s = fitSize(t2, 900, 94 * S * sc, maxW, 'ko');
-      txt(ctx, t2, W / 2, 389 * S + s * 0.80, { size: s, weight: 900, align: 'center', color: accentColor('#FFD43A'), lang: 'ko' });
+      txt(ctx, t2, W / 2, 389 * S + yTitle + s * 0.80, { size: s, weight: 900, align: 'center', color: accentColor('#FFD43A'), lang: 'ko' });
     }
 
     /* 질문 */
     const q = String(st.q || '').trim();
-    let y = 626 * S;
+    let y = 626 * S + yBody;
     if (q) {
       const qs = 62 * S * sc;
       const lines = wrapText(q, 800, qs, 900 * S, 'ko');
@@ -1237,7 +1281,7 @@
       });
       y += lines.length * lh + 26 * S;
     }
-    y = Math.max(y, 760 * S);
+    y = Math.max(y, 760 * S + yBody);
 
     /* 선택지 */
     const n = clamp(+st.n || 4, 2, 4);
@@ -1341,7 +1385,8 @@
     const d = dims(), S = d.S;
     const st = state.sekai.line;
     const maxW = 650 * S;
-    const top = 545 * S, bottom = 1490 * S;
+    const shift = posBody(S);
+    const top = clamp(545 * S + shift, 330 * S, 1200 * S), bottom = 1490 * S + (top - 545 * S);
     let fs = 40 * S, out = null;
     for (let i = 0; i < 24; i++) {
       const padX = 26 * S, padY = 18 * S, gap = 26 * S, lh = fs * 1.34;
@@ -1372,9 +1417,10 @@
 
     /* 위쪽 제목(선택) */
     if (st.titleOn) {
+      const yTitle = posTitle(S);
       const t1 = String(st.t1 || '').trim(), t2 = String(st.t2 || '').trim();
-      if (t1) txt(ctx, t1, W / 2, 108 * S, { size: 56 * S * sc, weight: 900, align: 'center', color: mainColor('#FFFFFF'), lang: 'jp' });
-      if (t2) txt(ctx, t2, W / 2, 196 * S, { size: 56 * S * sc, weight: 900, align: 'center', color: accentColor('#FFE600'), lang: 'jp' });
+      if (t1) txt(ctx, t1, W / 2, 108 * S + yTitle, { size: 56 * S * sc, weight: 900, align: 'center', color: mainColor('#FFFFFF'), lang: 'jp' });
+      if (t2) txt(ctx, t2, W / 2, 196 * S + yTitle, { size: 56 * S * sc, weight: 900, align: 'center', color: accentColor('#FFE600'), lang: 'jp' });
     }
 
     /* 상태바 */
@@ -1458,8 +1504,7 @@
     ctx.fillStyle = '#0A0A0C';
     ctx.fillRect(0, 0, W, H);
 
-    const hasPhoto = !!st.photo;
-    if (hasPhoto) {
+    if (st.photo) {
       /* 배경 사진은 캔버스 전체를 꽉 채우고, 그 위에 어둡기 오버레이 → 글씨 순서 */
       drawCover(ctx, st.photo, 0, 0, W, H, Math.max(1, +st.zoom || 1), st.offY, st.offX);
       const dim = clamp(st.dim == null ? 0.5 : +st.dim, 0, 0.9);
@@ -1468,65 +1513,113 @@
     }
 
     const t1 = String(st.t1 || '').trim(), t2 = String(st.t2 || '').trim();
-    const body = String(st.body || '').trim();
-    const base = 84 * S * sc;
-    const limit = 1540 * S;
+    const body = String(st.body || '').replace(/\r/g, '');
+    const titleX = 72 * S;
+    const titleMaxW = W - 144 * S;
+    const bodyX = 120 * S;
+    const bodyMaxW = 840 * S;
+    const topLimit = 170 * S;
+    const bottomLimit = 1560 * S;      /* 워터마크(1636) 위까지만 */
+    const yTitle = posTitle(S), yBody = posBody(S);
 
-    function parcelsAt(fs) {
-      const out = [];
+    /* 제목 — 줄 높이를 재서 둘째 줄이 밀리지 않게 잡아요 */
+    const baseT = 84 * S * sc;
+    const s1 = t1 ? fitSize(t1, 900, baseT, titleMaxW, 'jp', 32 * S) : 0;
+    const s2 = t2 ? fitSize(t2, 900, baseT, titleMaxW, 'jp', 32 * S) : 0;
+    const maxT = Math.max(s1, s2);
+    const tLH = maxT * 1.18;
+    const titleLines = [];
+    if (t1) titleLines.push({ text: t1, size: s1, color: accentColor('#FFE600') });
+    if (t2) titleLines.push({ text: t2, size: s2, color: mainColor('#FFFFFF') });
+    const titleH = titleLines.length ? (titleLines.length - 1) * tLH + maxT : 0;
+    const divGap = 46 * S;
+    const divGap2 = 62 * S;
+    const titleBlockH = titleLines.length ? titleH + divGap + divGap2 + 2 * S : 0;
+
+    /* 본문 — 줄 수 제한 없이 들어온 만큼 다 그리고, 넘칠 때만 글씨를 줄여요 */
+    function bodyLayout(fs) {
+      const lh = fs * 1.62;
+      const gap = fs * 0.74;
+      const items = [];
       let n = 1;
       body.split('\n').forEach(function (p) {
         const t = p.trim();
         if (!t) return;
-        const prefix = st.numbering ? (n++) + ') ' : '';
-        const s = fitSize(prefix + t, 600, fs, 840 * S, 'jp', 24 * S);
-        out.push({ text: prefix + t, size: Math.min(fs, s) });
+        const pre = st.numbering ? (n++) + ') ' : '';
+        const preW = pre ? tw(pre, 600, fs, 'jp') : 0;
+        items.push({ pre: pre, preW: preW, lines: wrapText(t, 600, fs, Math.max(90 * S, bodyMaxW - preW), 'jp') });
       });
-      return out;
+      let h = 0;
+      items.forEach(function (it) { h += it.lines.length * lh + gap; });
+      if (items.length) h -= gap;
+      return { items: items, fs: fs, lh: lh, gap: gap, h: h };
     }
 
-    let fsB = 36 * S * sc;
-    if (hasPhoto) {
-      const bodyStart = 900 * S + (t2 ? 168 : 96) * S + 78 * S;
-      for (let i = 0; i < 14; i++) {
-        const p = parcelsAt(fsB);
-        const need = p.length * fsB * 1.95 + p.length * 12 * S;
-        if (need <= limit - bodyStart || fsB <= 24 * S) break;
-        fsB -= 2 * S;
-      }
+    const avail = bottomLimit - topLimit;
+    const fsMax = 40 * S * sc, fsMin = 20 * S;
+    let fsB = fsMax;
+    let L = bodyLayout(fsB);
+    let guard = 0;
+    while (L.h + titleBlockH > avail && fsB - S > fsMin && guard++ < 120) {
+      fsB -= S;
+      L = bodyLayout(fsB);
     }
-    const parcels = parcelsAt(fsB);
-    const lhB = fsB * 1.95;
-    const blockH = (t2 ? 112 * S : 0) + 168 * S + 78 * S + parcels.length * (lhB + 12 * S);
+    if (L.h + titleBlockH > avail) { fsB = fsMin; L = bodyLayout(fsMin); }
 
-    const y1 = hasPhoto ? 900 * S : clamp((1700 * S - blockH) / 2, 240 * S, 760 * S);
+    const blockH = Math.min(avail, titleBlockH + L.h);
+    let yTop = (topLimit + bottomLimit - blockH) / 2;
+    if (!isFinite(yTop)) yTop = topLimit;
+    yTop = Math.max(topLimit, yTop);
 
-    if (t1) {
-      const s = fitSize(t1, 900, base, 940 * S, 'jp');
-      txt(ctx, t1, 72 * S, y1, { size: s, weight: 900, color: accentColor('#FFE600'), lang: 'jp' });
+    if (titleLines.length) {
+      const gTop = yTop + yTitle;
+      titleLines.forEach(function (ln, i) {
+        txt(ctx, ln.text, titleX, gTop + i * tLH + maxT * 0.80, {
+          size: ln.size, weight: 900, color: ln.color, lang: 'jp'
+        });
+      });
+      const divY = gTop + titleH + divGap;
+      ctx.strokeStyle = '#3A3A3C';
+      ctx.lineWidth = 2 * S;
+      ctx.beginPath();
+      ctx.moveTo(160 * S, divY);
+      ctx.lineTo(920 * S, divY);
+      ctx.stroke();
     }
-    if (t2) {
-      const s = fitSize(t2, 900, base, 940 * S, 'jp');
-      txt(ctx, t2, 72 * S, y1 + 112 * S, { size: s, weight: 900, color: mainColor('#FFFFFF'), lang: 'jp' });
-    }
 
-    const divY = y1 + (t2 ? 168 : 96) * S;
-    ctx.strokeStyle = '#3A3A3C';
-    ctx.lineWidth = 2 * S;
-    ctx.beginPath();
-    ctx.moveTo(160 * S, divY);
-    ctx.lineTo(920 * S, divY);
-    ctx.stroke();
-
-    let y = divY + 78 * S;
-    parcels.forEach(function (p) {
-      if (y <= limit) txt(ctx, p.text, 120 * S, y, { size: p.size, weight: 600, color: mainColor('#F2F2F3'), lang: 'jp' });
-      y += lhB + 12 * S;
+    let y = yTop + titleBlockH + yBody;
+    L.items.forEach(function (it) {
+      it.lines.forEach(function (line, i) {
+        const base = y + i * L.lh + L.fs * 0.84;
+        txt(ctx, i === 0 ? (it.pre + line) : line, i === 0 ? bodyX : bodyX + it.preW, base, {
+          size: L.fs, weight: 600, color: mainColor('#F2F2F3'), lang: 'jp'
+        });
+      });
+      y += it.lines.length * L.lh + L.gap;
     });
 
     txt(ctx, ACC.sekai.handle, W - 55 * S, 1636 * S, {
       size: 28 * S, weight: 700, align: 'right', color: '#8C8C91', lang: 'jp'
     });
+
+    /* 자동 검사용 — 마지막으로 그린 위치 값을 남겨 둬요 */
+    if (window.WinnieStudio) {
+      window.WinnieStudio.lastMessage = {
+        yTop: yTop, titleTop: yTop + yTitle, titleH: titleH, titleBlockH: titleBlockH,
+        bodyTop: yTop + titleBlockH + yBody, bodyBottom: y, fs: fsB, items: L.items.length
+      };
+    }
+
+    /* 미리보기에서 “몇 줄이 다 들어갔는지” 알려 줘요 */
+    if (o.preview) {
+      const note = document.getElementById('msgFitNote');
+      if (note) {
+        const n = L.items.length;
+        const shrunk = fsB < fsMax - 3 * S;
+        const msg = !n ? '' : n + '줄 · ' + (shrunk ? '화면에 맞춰 글씨를 조금 줄였어요' : '다 들어갔어요');
+        if (note.textContent !== msg) note.textContent = msg;
+      }
+    }
   }
 
   /* ── 렌더 ─────────────────────────────────────────────── */
@@ -1644,8 +1737,13 @@
     $$('#swAccent [data-color]').forEach(function (b) { b.classList.toggle('on', (b.dataset.color || '') === (f.accent || '')); });
     $$('#fontChips [data-font]').forEach(function (b) { b.classList.toggle('on', b.dataset.font === f.family); });
     const pm = $('#colorPickMain'), pa = $('#colorPickAccent');
+    const wm = $('#wrapPickMain'), wa = $('#wrapPickAccent');
     if (pm) pm.value = f.color || '#FFFFFF';
     if (pa) pa.value = f.accent || ACC[state.account].accent;
+    if (wm) { wm.classList.toggle('picked', !!f.color); wm.style.setProperty('--c', f.color || '#fff'); }
+    if (wa) { wa.classList.toggle('picked', !!f.accent); wa.style.setProperty('--c', f.accent || '#fff'); }
+    const uf = $('#unifyColor');
+    if (uf) uf.checked = !!f.unify;
     const fd = FONTS[f.family] || FONTS.pretendard;
     const sp = +f.spacing || 0;
     $('#fontNameEm').textContent = fd.label + (sp ? ' · 자간 ' + (sp > 0 ? '+' : '') + sp : '');
@@ -1698,6 +1796,13 @@
     $$('.acc').forEach(function (b) { b.classList.toggle('on', b.dataset.acc === state.account); });
     $$('[data-fmt]').forEach(function (b) { b.classList.toggle('on', b.dataset.fmt === state.format); });
     const mName = (MODES[state.account].filter(function (m) { return m.id === state.mode[state.account]; })[0] || {}).name || '';
+    /* 이 모드에서 어느 색이 어느 줄을 바꾸는지 — ‘색이 안 바뀐다’를 막아 줘요 */
+    const where = COLOR_WHERE[cur] || { m: '본문', a: '노란 줄' };
+    const ch = $('#colorHint');
+    if (ch) {
+      ch.textContent = '글씨 색 → ' + where.m + ' · 노란 강조줄 색 → ' + where.a +
+        (cur === 'sekai:line' ? ' (제목은 ‘위쪽에 제목 넣기’를 켜야 나와요)' : '');
+    }
     $('#brandSub').textContent = ACC[state.account].handle + ' · ' + mName;
     $('#aiModeName').textContent = ACC[state.account].handle + ' · ' + mName;
     $('#pngSize').textContent = state.format === 'feed' ? '1080×1440' : '1080×1920';
@@ -2230,21 +2335,54 @@
     });
   });
 
-  /* 글씨 도구 — 색 · 크기 · 글씨체 */
+  /* 글씨 도구 — 색 · 크기 · 글씨체 · 위치 */
   function applyFont(partial) {
+    /* ‘같이 바꾸기’를 켜 두면 제목줄·본문 색이 함께 바뀌어요 */
+    if (state.font.unify) {
+      if ('color' in partial) partial.accent = partial.color;
+      if ('accent' in partial) partial.color = partial.accent;
+    }
     Object.keys(partial).forEach(function (k) { state.font[k] = partial[k]; });
     syncFontUI();
     render();
     saveSoon();
   }
   $$('#swMain [data-color]').forEach(function (b) {
-    b.addEventListener('click', function () { applyFont({ color: b.dataset.color || '' }); });
+    b.addEventListener('click', function () {
+      applyFont({ color: b.dataset.color || '' });
+      const w = COLOR_WHERE[state.account + ':' + state.mode[state.account]] || { m: '본문' };
+      toast('글씨 색 → ' + w.m + '에 넣었어요');
+    });
   });
   $$('#swAccent [data-color]').forEach(function (b) {
-    b.addEventListener('click', function () { applyFont({ accent: b.dataset.color || '' }); });
+    b.addEventListener('click', function () {
+      applyFont({ accent: b.dataset.color || '' });
+      const w = COLOR_WHERE[state.account + ':' + state.mode[state.account]] || { a: '노란 줄' };
+      toast('노란 강조줄 색 → ' + w.a + '에 넣었어요');
+    });
   });
-  $('#colorPickMain').addEventListener('input', function () { applyFont({ color: this.value }); });
-  $('#colorPickAccent').addEventListener('input', function () { applyFont({ accent: this.value }); });
+  ['input', 'change'].forEach(function (ev) {
+    $('#colorPickMain').addEventListener(ev, function () { applyFont({ color: this.value }); });
+    $('#colorPickAccent').addEventListener(ev, function () { applyFont({ accent: this.value }); });
+  });
+  $('#unifyColor').addEventListener('change', function () {
+    state.font.unify = this.checked;
+    if (this.checked && state.font.color !== state.font.accent) {
+      applyFont({ color: state.font.color || '#FFFFFF' });
+      toast('제목줄·본문 색을 같이 바꿀게요');
+    } else {
+      saveSoon();
+    }
+    syncFontUI();
+  });
+  $('#posReset').addEventListener('click', function () {
+    state.pos.title = 0;
+    state.pos.body = 0;
+    syncFields();
+    render();
+    saveSoon();
+    toast('위치를 처음으로 돌렸어요');
+  });
   $$('#sizeQuick button').forEach(function (b) {
     b.addEventListener('click', function () {
       state.scale = clamp(+b.dataset.size / 100, 0.7, 1.5);
