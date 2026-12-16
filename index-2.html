@@ -113,6 +113,7 @@
     cursor:grab;
   }
   #board.dragging{cursor:grabbing}
+  body.sekai-photo-on #board{touch-action:none}
   .stage-actions{display:flex;gap:8px;width:100%;max-width:560px;margin-top:10px}
   .btn-save{
     flex:1;min-height:54px;border-radius:16px;
@@ -533,10 +534,23 @@
       <!-- 🇯🇵 sekai · 메시지 카드 -->
       <div data-show="sekai:message">
         <div class="drop" data-photo="sekai.message.photo">
-          <div class="drop-inner"><b>사진 넣기 (선택)</b><span>없으면 글씨만으로 카드가 만들어져요</span></div>
+          <div class="drop-inner"><b>배경 사진 넣기 (선택)</b><span>눌러서 선택 · 끌어놓기 · 붙여넣기 · 없으면 검은 배경</span></div>
           <img class="thumb" alt="">
           <button class="mini" type="button" data-clear="sekai.message.photo">지우기</button>
         </div>
+        <div class="row">
+          <label>사진 어둡게 <span class="sub">사진 위에 어둡게 덮어 글씨가 잘 보이게</span></label>
+          <div class="slider"><input type="range" min="0" max="90" step="1" data-scale="100" data-k="sekai.message.dim"><output>50%</output></div>
+        </div>
+        <details class="sub">
+          <summary>사진 위치 · 확대 (미리보기를 끌어도 돼요)</summary>
+          <div class="row"><label>사진 확대</label>
+            <div class="slider"><input type="range" min="100" max="220" step="1" data-scale="100" data-k="sekai.message.zoom"><output>100%</output></div></div>
+          <div class="row"><label>사진 위아래</label>
+            <div class="slider"><input type="range" min="0" max="100" step="1" data-scale="100" data-k="sekai.message.offY"><output>50%</output></div></div>
+          <div class="row"><label>사진 좌우</label>
+            <div class="slider"><input type="range" min="0" max="100" step="1" data-scale="100" data-k="sekai.message.offX"><output>50%</output></div></div>
+        </details>
         <div class="row"><label>노란 줄 (제목)</label><input type="text" data-k="sekai.message.t1" placeholder="運気が大きく上がる直前"></div>
         <div class="row"><label>흰 줄 (제목)</label><input type="text" data-k="sekai.message.t2" placeholder="必ず現れる6つの前兆"></div>
         <div class="row"><label>본문 (줄바꿈으로 줄 나누기)</label><textarea data-k="sekai.message.body" rows="6" placeholder="1行ずつ改行して入れると読みやすくなります"></textarea></div>
@@ -861,14 +875,14 @@
     while (s > min && tw(String(text), weight, s, lang) > maxW) s -= 2;
     return s;
   }
-  function drawCover(ctx, img, x, y, w, h, zoom, off) {
+  function drawCover(ctx, img, x, y, w, h, zoom, off, offX) {
     const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
     if (!iw || !ih) return;
     const ir = iw / ih, cr = w / h;
     let dw, dh;
     if (ir > cr) { dh = h; dw = h * ir; } else { dw = w; dh = w / ir; }
     dw *= (zoom || 1); dh *= (zoom || 1);
-    const dx = x + (w - dw) / 2;
+    const dx = x + (w - dw) * clamp(offX == null ? 0.5 : offX, 0, 1);
     const dy = y + (h - dh) * clamp(off == null ? 0.5 : off, 0, 1);
     ctx.drawImage(img, dx, dy, dw, dh);
   }
@@ -932,7 +946,7 @@
           ]
         },
         message: {
-          photo: null,
+          photo: null, dim: 0.5, zoom: 1, offX: 0.5, offY: 0.5,
           t1: '運気が大きく上がる直前', t2: '必ず現れる6つの前兆',
           body: '理由もなく一日中だるく、異常に眠くなる\n自信をなくし、何をしても空回りする気がする\n病気ではないのに、原因不明の不調が続く\n親しかった人と急に疎遠になる・別れが来る\n「これからどう生きよう」と深く悩み始める',
           numbering: true
@@ -975,6 +989,11 @@
       out.winnie.inset.side = out.winnie.inset.side === 'right' ? 'right' : 'left';
       out.simsim.quiz.n = clamp(+out.simsim.quiz.n || 4, 2, 4);
       out.sekai.line.bubbles = (out.sekai.line.bubbles || []).slice(0, 6);
+      const num = function (v, d) { const n = +v; return (v === null || v === '' || v === undefined || !isFinite(n)) ? d : n; };
+      out.sekai.message.dim = clamp(num(out.sekai.message.dim, 0.5), 0, 0.9);
+      out.sekai.message.zoom = clamp(num(out.sekai.message.zoom, 1), 1, 2.2);
+      out.sekai.message.offX = clamp(num(out.sekai.message.offX, 0.5), 0, 1);
+      out.sekai.message.offY = clamp(num(out.sekai.message.offY, 0.5), 0, 1);
       out.font = out.font || {};
       if (!FONTS[out.font.family]) out.font.family = 'pretendard';
       out.font.spacing = clamp(+out.font.spacing || 0, -4, 10);
@@ -1440,14 +1459,12 @@
     ctx.fillRect(0, 0, W, H);
 
     const hasPhoto = !!st.photo;
-    const photoH = 780 * S;
     if (hasPhoto) {
-      drawCover(ctx, st.photo, 0, 0, W, photoH, 1, 0.35);
-      const g = ctx.createLinearGradient(0, 440 * S, 0, 800 * S);
-      g.addColorStop(0, 'rgba(10,10,12,0)');
-      g.addColorStop(1, 'rgba(10,10,12,1)');
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 440 * S, W, 360 * S);
+      /* 배경 사진은 캔버스 전체를 꽉 채우고, 그 위에 어둡기 오버레이 → 글씨 순서 */
+      drawCover(ctx, st.photo, 0, 0, W, H, Math.max(1, +st.zoom || 1), st.offY, st.offX);
+      const dim = clamp(st.dim == null ? 0.5 : +st.dim, 0, 0.9);
+      ctx.fillStyle = 'rgba(0,0,0,' + dim.toFixed(3) + ')';
+      ctx.fillRect(0, 0, W, H);
     }
 
     const t1 = String(st.t1 || '').trim(), t2 = String(st.t2 || '').trim();
@@ -1654,6 +1671,12 @@
     });
   }
 
+  function syncBodyState() {
+    document.body.classList.toggle('inset-on', !!state.winnie.inset.on);
+    document.body.classList.toggle('sekai-photo-on',
+      state.account === 'sekai' && state.mode.sekai === 'message' && !!state.sekai.message.photo);
+  }
+
   function updateVisibility() {
     const cur = state.account + ':' + state.mode[state.account];
     $$('[data-show]').forEach(function (el) {
@@ -1661,7 +1684,7 @@
     });
     $('#titleBlock').hidden = !state.sekai.line.titleOn;
     $('#guideWrap').hidden = state.format !== 'reels';
-    document.body.classList.toggle('inset-on', !!state.winnie.inset.on);
+    syncBodyState();
     $$('.choice').forEach(function (el) {
       const i = +el.dataset.choice;
       el.hidden = i > clamp(+state.simsim.quiz.n || 4, 2, 4);
@@ -1767,6 +1790,7 @@
       if (path === 'winnie.photo') state.winnie.imgName = file.name || '';
       lastPhotoPath = path;
       refreshThumbs();
+      syncBodyState();
       render();
       saveSoon();
       toast('사진을 넣었어요');
@@ -1778,6 +1802,7 @@
   function clearPhoto(path) {
     setPath(path, null);
     refreshThumbs();
+    syncBodyState();
     render();
     saveSoon();
     toast('사진을 지웠어요');
@@ -2275,7 +2300,12 @@
       if (items[i].type && items[i].type.indexOf('image') === 0) {
         const f = items[i].getAsFile();
         if (!f) continue;
-        const path = lastPhotoPath || primaryPhotoPath() ||
+        let path = lastPhotoPath;
+        if (path) {
+          const dp = document.querySelector('.drop[data-photo="' + path + '"]');
+          if (!dp || dp.offsetParent === null) path = null;
+        }
+        path = path || primaryPhotoPath() ||
           (state.account === 'winnie' ? 'winnie.photo' : null);
         if (path) { setPhoto(path, f); e.preventDefault(); }
         return;
@@ -2283,24 +2313,40 @@
     }
   });
 
-  /* 미리보기 드래그로 사진 위아래 */
+  /* 미리보기 드래그로 사진 위치 조정 (winnie: 위아래 · sekai 배경: 좌우·위아래) */
   let drag = null;
+  function setSliderValue(path, val) {
+    const sl = $('[data-k="' + path + '"]');
+    if (!sl) return;
+    sl.value = String(Math.round(val * (+sl.dataset.scale || 1)));
+    const o = sl.closest('.slider') ? sl.closest('.slider').querySelector('output') : null;
+    if (o) o.textContent = outText(sl, val);
+  }
   board.addEventListener('pointerdown', function (e) {
-    if (state.account !== 'winnie' || !state.winnie.photo) return;
-    drag = { y: e.clientY, off: state.winnie.offset };
+    if (state.account === 'winnie' && state.winnie.photo) {
+      drag = { kind: 'winnie', y: e.clientY, off: state.winnie.offset };
+    } else if (state.account === 'sekai' && state.mode.sekai === 'message' && state.sekai.message.photo) {
+      drag = { kind: 'sekai', x: e.clientX, y: e.clientY,
+        offX: state.sekai.message.offX, offY: state.sekai.message.offY };
+    } else return;
     board.classList.add('dragging');
     try { board.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
   });
   board.addEventListener('pointermove', function (e) {
     if (!drag) return;
     const rect = board.getBoundingClientRect();
-    const dy = (e.clientY - drag.y) / Math.max(1, rect.height);
-    state.winnie.offset = clamp(drag.off + dy, 0, 1);
-    const sl = $('[data-k="winnie.offset"]');
-    if (sl) {
-      sl.value = String(Math.round(state.winnie.offset * 100));
-      const o = sl.closest('.slider').querySelector('output');
-      if (o) o.textContent = Math.round(state.winnie.offset * 100) + '%';
+    if (drag.kind === 'winnie') {
+      const dy = (e.clientY - drag.y) / Math.max(1, rect.height);
+      state.winnie.offset = clamp(drag.off + dy, 0, 1);
+      setSliderValue('winnie.offset', state.winnie.offset);
+    } else {
+      const dx = (e.clientX - drag.x) / Math.max(1, rect.width);
+      const dy = (e.clientY - drag.y) / Math.max(1, rect.height);
+      const st = state.sekai.message;
+      st.offX = clamp(drag.offX - dx, 0, 1);
+      st.offY = clamp(drag.offY - dy, 0, 1);
+      setSliderValue('sekai.message.offX', st.offX);
+      setSliderValue('sekai.message.offY', st.offY);
     }
     render();
   });
