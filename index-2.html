@@ -443,11 +443,11 @@
           <button class="mini" type="button" data-clear="winnie.photo">지우기</button>
         </div>
         <div class="row">
-          <label>노란 줄 (후킹 · 큰따옴표)</label>
+          <label>제목 첫줄 (후킹 · 큰따옴표)</label>
           <input type="text" data-k="winnie.l1" placeholder="&quot;드라마 찍더니 진짜 사귀네&quot;">
         </div>
         <div class="row">
-          <label>흰 줄 (설명 · 2줄까지)</label>
+          <label>제목 둘째줄 (설명 · 2줄까지)</label>
           <textarea data-k="winnie.l2" rows="2" placeholder="김종현♥이현주, 열애 인정"></textarea>
         </div>
         <div class="row2">
@@ -465,7 +465,7 @@
           <label class="chk" style="margin-top:6px"><input type="checkbox" data-k="winnie.inset.on">작은 사진(인셋) 넣기</label>
           <div class="inset-body">
             <div class="drop small" data-photo="winnie.inset.img">
-              <div class="drop-inner"><b>작은 사진 넣기</b><span>노란 테두리 박스로 들어가요</span></div>
+              <div class="drop-inner"><b>작은 사진 넣기</b><span>제목 첫줄 색 테두리 박스로 들어가요</span></div>
               <img class="thumb" alt="">
               <button class="mini" type="button" data-clear="winnie.inset.img">지우기</button>
             </div>
@@ -485,15 +485,15 @@
           <img class="thumb" alt="">
           <button class="mini" type="button" data-clear="simsim.card.photo">지우기</button>
         </div>
-        <div class="row"><label>첫 줄 (흰색)</label><input type="text" data-k="simsim.card.t1" placeholder="나도 모르게 쥐는 주먹"></div>
-        <div class="row"><label>둘째 줄 (노란색)</label><input type="text" data-k="simsim.card.t2" placeholder="무의식에 드러나는 '진짜 성격'"></div>
+        <div class="row"><label>제목 첫줄 (노란색)</label><input type="text" data-k="simsim.card.t1" placeholder="나도 모르게 쥐는 주먹"></div>
+        <div class="row"><label>제목 둘째줄 (흰색)</label><input type="text" data-k="simsim.card.t2" placeholder="무의식에 드러나는 '진짜 성격'"></div>
         <div class="note">흰 카드 안에 이미지가 잘리지 않고 다 들어가요.</div>
       </div>
 
       <!-- 🎲 simsim · 텍스트 퀴즈 -->
       <div data-show="simsim:quiz">
-        <div class="row"><label>첫 줄 (흰색)</label><input type="text" data-k="simsim.quiz.t1" placeholder="성인 10명 중 7명 틀리는"></div>
-        <div class="row"><label>둘째 줄 (노란색)</label><input type="text" data-k="simsim.quiz.t2" placeholder="초등 어휘 문제"></div>
+        <div class="row"><label>제목 첫줄 (노란색)</label><input type="text" data-k="simsim.quiz.t1" placeholder="성인 10명 중 7명 틀리는"></div>
+        <div class="row"><label>제목 둘째줄 (흰색)</label><input type="text" data-k="simsim.quiz.t2" placeholder="초등 어휘 문제"></div>
         <div class="row"><label>질문</label><input type="text" data-k="simsim.quiz.q" placeholder="‘무디다’의 반대말은?"></div>
         <div class="row">
           <label>선택지 개수</label>
@@ -510,15 +510,15 @@
           <div class="choice" data-choice="3"><div class="choice-row"><span>③</span><input type="text" data-k="simsim.quiz.c3"></div></div>
           <div class="choice" data-choice="4"><div class="choice-row"><span>④</span><input type="text" data-k="simsim.quiz.c4"></div></div>
         </div>
-        <div class="row"><label>아래 노란 한 줄 (정답 유도)</label><input type="text" data-k="simsim.quiz.footer" placeholder="1초 만에 맞힌 사람 손!"></div>
+        <div class="row"><label>아래 한 줄 (정답 유도)</label><input type="text" data-k="simsim.quiz.footer" placeholder="1초 만에 맞힌 사람 손!"></div>
       </div>
 
       <!-- 🇯🇵 sekai · LINE 톡방 -->
       <div data-show="sekai:line">
         <label class="chk"><input type="checkbox" data-k="sekai.line.titleOn">위쪽에 제목 넣기</label>
         <div id="titleBlock">
-          <div class="row"><label>제목 1줄 (흰색)</label><input type="text" data-k="sekai.line.t1" placeholder="このLINE、既読無視された？"></div>
-          <div class="row"><label>제목 2줄 (노란색)</label><input type="text" data-k="sekai.line.t2" placeholder="本音が漏れた瞬間"></div>
+          <div class="row"><label>제목 첫줄 (노란색)</label><input type="text" data-k="sekai.line.t1" placeholder="このLINE、既読無視された？"></div>
+          <div class="row"><label>제목 둘째줄 (흰색)</label><input type="text" data-k="sekai.line.t2" placeholder="本音が漏れた瞬間"></div>
         </div>
         <div class="row2">
           <div><label>상대 이름</label><input type="text" data-k="sekai.line.name" placeholder="ハルト"></div>
@@ -552,8 +552,8 @@
           <div class="row"><label>사진 좌우</label>
             <div class="slider"><input type="range" min="0" max="100" step="1" data-scale="100" data-k="sekai.message.offX"><output>50%</output></div></div>
         </details>
-        <div class="row"><label>노란 줄 (제목)</label><input type="text" data-k="sekai.message.t1" placeholder="運気が大きく上がる直前"></div>
-        <div class="row"><label>흰 줄 (제목)</label><input type="text" data-k="sekai.message.t2" placeholder="必ず現れる6つの前兆"></div>
+        <div class="row"><label>제목 첫줄 (노란색)</label><input type="text" data-k="sekai.message.t1" placeholder="運気が大きく上がる直前"></div>
+        <div class="row"><label>제목 둘째줄 (흰색)</label><input type="text" data-k="sekai.message.t2" placeholder="必ず現れる6つの前兆"></div>
         <div class="row"><label>본문 (줄바꿈으로 줄 나누기)</label><textarea data-k="sekai.message.body" rows="8" placeholder="1行ずつ改行して入れると読みやすくなります"></textarea><div class="note" id="msgFitNote"></div></div>
         <label class="chk"><input type="checkbox" data-k="sekai.message.numbering">1) 2) 3) 번호 붙이기</label>
       </div>
@@ -564,13 +564,24 @@
       <h2><span class="num">4</span> 글씨 <em id="fontNameEm">프리텐다드</em></h2>
 
       <div class="row">
-        <label>글씨 크기 <span class="sub">제목·본문이 같이 커져요</span></label>
-        <div class="slider"><input type="range" min="70" max="150" step="1" data-scale="100" data-k="scale"><output>100%</output></div>
-        <div class="quick" id="sizeQuick">
-          <button type="button" data-size="90">90%</button>
+        <label>제목 크기 <span class="sub">제목 첫줄·둘째줄만 커져요</span></label>
+        <div class="slider"><input type="range" min="60" max="160" step="1" data-scale="100" data-k="titleScale"><output>100%</output></div>
+        <div class="quick" id="titleSizeQuick">
+          <button type="button" data-size="80">80%</button>
           <button type="button" data-size="100">100%</button>
-          <button type="button" data-size="115">115%</button>
-          <button type="button" data-size="130">130%</button>
+          <button type="button" data-size="120">120%</button>
+          <button type="button" data-size="140">140%</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <label>내용 크기 <span class="sub">본문·선택지·출처만 커져요</span></label>
+        <div class="slider"><input type="range" min="60" max="160" step="1" data-scale="100" data-k="bodyScale"><output>100%</output></div>
+        <div class="quick" id="bodySizeQuick">
+          <button type="button" data-size="80">80%</button>
+          <button type="button" data-size="100">100%</button>
+          <button type="button" data-size="120">120%</button>
+          <button type="button" data-size="140">140%</button>
         </div>
       </div>
 
@@ -580,31 +591,28 @@
       </div>
 
       <div class="row">
-        <label>글씨 색 <span class="sub" id="mainColorLab">흰 줄 · 본문</span></label>
-        <div class="swatches" id="swMain">
-          <button class="sw reset" type="button" data-color="" title="계정 기본 색">기본</button>
+        <label>제목 첫줄 색 <span class="sub">제목 첫 번째 줄</span></label>
+        <div class="swatches" id="swTitle1">
+          <button class="sw" type="button" data-color="#FFD43A" style="--c:#FFD43A" title="노랑 (기본)"></button>
           <button class="sw" type="button" data-color="#FFFFFF" style="--c:#FFFFFF" title="흰색"></button>
-          <button class="sw" type="button" data-color="#FFD43A" style="--c:#FFD43A" title="노랑"></button>
           <button class="sw" type="button" data-color="#121317" style="--c:#121317" title="검정"></button>
           <button class="sw" type="button" data-color="#FF7FAE" style="--c:#FF7FAE" title="코랄"></button>
           <button class="sw" type="button" data-color="#7FCFB6" style="--c:#7FCFB6" title="민트"></button>
-          <label class="sw custom" id="wrapPickMain" title="직접 고르기"><input type="color" id="colorPickMain" value="#FFFFFF" aria-label="글씨 색 직접 고르기"></label>
+          <label class="sw custom" id="wrapPickTitle1" title="직접 고르기"><input type="color" id="colorPickTitle1" value="#FFD43A" aria-label="제목 첫줄 색 직접 고르기"></label>
         </div>
       </div>
 
       <div class="row">
-        <label>노란 강조줄 색 <span class="sub" id="accentColorLab">노란 줄 · 제목</span></label>
-        <div class="swatches" id="swAccent">
-          <button class="sw reset" type="button" data-color="" title="계정 기본 색">기본</button>
-          <button class="sw" type="button" data-color="#FFFFFF" style="--c:#FFFFFF" title="흰색"></button>
+        <label>제목 둘째줄 · 본문 색 <span class="sub">제목 두 번째 줄과 본문</span></label>
+        <div class="swatches" id="swTitle2">
+          <button class="sw" type="button" data-color="#FFFFFF" style="--c:#FFFFFF" title="흰색 (기본)"></button>
           <button class="sw" type="button" data-color="#FFD43A" style="--c:#FFD43A" title="노랑"></button>
           <button class="sw" type="button" data-color="#121317" style="--c:#121317" title="검정"></button>
           <button class="sw" type="button" data-color="#FF7FAE" style="--c:#FF7FAE" title="코랄"></button>
           <button class="sw" type="button" data-color="#7FCFB6" style="--c:#7FCFB6" title="민트"></button>
-          <label class="sw custom" id="wrapPickAccent" title="직접 고르기"><input type="color" id="colorPickAccent" value="#FFD43A" aria-label="강조줄 색 직접 고르기"></label>
+          <label class="sw custom" id="wrapPickTitle2" title="직접 고르기"><input type="color" id="colorPickTitle2" value="#FFFFFF" aria-label="제목 둘째줄·본문 색 직접 고르기"></label>
         </div>
         <div class="note" id="colorHint"></div>
-        <label class="chk"><input type="checkbox" id="unifyColor">제목줄·본문 색을 한 번에 같이 바꾸기</label>
       </div>
 
       <div class="row">
@@ -682,7 +690,7 @@
           <li><b>계정</b>을 고르고 <b>모드</b>를 선택해요.</li>
           <li>사진은 눌러서 넣거나, 끌어놓거나, <b>Ctrl+V</b>로 붙여넣어요.</li>
           <li>글씨를 고치면 미리보기가 바로 바뀌어요. (사진은 미리보기를 끌어서 위아래로)</li>
-          <li><b>4 글씨</b>에서 크기·자간·색·글씨체를 바꿀 수 있어요.</li>
+          <li><b>4 글씨</b>에서 <b>제목 크기</b>·<b>내용 크기</b>·자간·색·글씨체를 바꿀 수 있어요. 제목 첫줄은 기본 노란색, 제목 둘째줄·본문은 흰색이에요.</li>
           <li><b>제목 위치·내용 위치</b> 슬라이더로 제목과 본문을 위아래로 옮길 수 있어요. 되돌릴 때는 <b>위치 초기화</b>.</li>
           <li>본문은 몇 줄을 넣어도 화면 안에 다 들어가게 글씨가 자동으로 맞춰져요.</li>
           <li>미리보기를 누르거나 <b>🔎 확대</b>를 누르면 크게 볼 수 있어요.</li>
@@ -751,15 +759,9 @@
     ]
   };
 
-  /* 모드별로 ‘글씨 색’·‘노란 강조줄 색’이 실제로 바꾸는 줄 — 버튼을 눌러도 안 바뀌는 것처럼
-     느껴지지 않게 안내문과 토스트에 그대로 써요 */
-  const COLOR_WHERE = {
-    'winnie:photo': { m: '흰 줄·사진 출처', a: '노란 줄(후킹)' },
-    'simsim:card': { m: '첫 줄', a: '둘째 줄' },
-    'simsim:quiz': { m: '첫 줄·질문·선택지', a: '둘째 줄·아래 한 줄' },
-    'sekai:line': { m: '제목 1줄', a: '제목 2줄' },
-    'sekai:message': { m: '흰 줄·본문', a: '노란 줄(제목)' }
-  };
+  /* 기본 글씨 색 — 모든 모드에서 제목 첫줄은 노랑, 제목 둘째줄·본문은 흰색 */
+  const DEF_TITLE1 = '#FFD43A';
+  const DEF_TITLE2 = '#FFFFFF';
 
   /* ── 1. 유틸 ───────────────────────────────────────────── */
   const $ = function (s) { return document.querySelector(s); };
@@ -906,6 +908,22 @@
     while (s > min && tw(String(text), weight, s, lang) > maxW) s -= 2;
     return s;
   }
+  /** 제목 줄 맞춤 — size에 1줄로 들어가면 그대로, 넘치면 1줄로 줄인 크기가 90% 이상이면 1줄 유지(기본 모양 보존).
+      그보다 더 작아지면 maxLines줄까지 접어 큰 글씨를 살려요. */
+  function fitTitle(text, weight, size, maxW, lang, maxLines, min) {
+    const txt0 = String(text == null ? '' : text);
+    const one = fitSize(txt0, weight, size, maxW, lang, min || 20);
+    if (one >= size - 0.5) return { lines: [txt0], size: one };
+    if (maxLines <= 1 || one >= size * 0.9) return { lines: [txt0], size: one };
+    let s = size, guard = 0;
+    let lines = wrapText(txt0, weight, s, maxW, lang);
+    while (lines.length > maxLines && s > (min || 20) && guard++ < 100) {
+      s -= 2;
+      lines = wrapText(txt0, weight, s, maxW, lang);
+    }
+    if (lines.length > maxLines) return { lines: [txt0], size: one };
+    return { lines: lines, size: s };
+  }
   function drawCover(ctx, img, x, y, w, h, zoom, off, offX) {
     const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
     if (!iw || !ih) return;
@@ -925,9 +943,15 @@
     ctx.restore();
   }
 
-  /* ── 글씨 색 ────────────────────────────────────────────── */
-  function mainColor(def) { return state.font.color || def; }
-  function accentColor(def) { return state.font.accent || def; }
+  /* ── 글씨 색 · 크기 ────────────────────────────────────────
+     · 제목 첫줄 색(title1) → 모든 모드에서 제목 첫 번째 줄
+     · 제목 둘째줄 · 본문 색(title2) → 모든 모드에서 제목 두 번째 줄과 본문
+     · 제목 크기(titleScale)는 제목 줄만, 내용 크기(bodyScale)는 본문·선택지·출처만 */
+  function title1Color() { return state.font.title1 || DEF_TITLE1; }
+  function title2Color() { return state.font.title2 || DEF_TITLE2; }
+  function bodyColor() { return state.font.title2 || DEF_TITLE2; }
+  function titleScale() { return clamp(+state.titleScale || 1, 0.6, 1.6); }
+  function bodyScale() { return clamp(+state.bodyScale || 1, 0.6, 1.6); }
   /* 제목·내용 위치 (릴스 1080×1920 기준 px — 3:4에서는 비율대로 줄어요) */
   function posTitle(S) { return (+((state.pos || {}).title) || 0) * S; }
   function posBody(S) { return (+((state.pos || {}).body) || 0) * S; }
@@ -948,9 +972,11 @@
       mode: { winnie: 'photo', simsim: 'card', sekai: 'line' },
       format: 'reels',
       scale: 1,
+      titleScale: 1,
+      bodyScale: 1,
       safe: false,
       pos: { title: 0, body: 0 },
-      font: { color: '', accent: '', spacing: 0, family: 'pretendard', unify: false },
+      font: { title1: '', title2: '', spacing: 0, family: 'pretendard' },
       winnie: {
         photo: null, imgName: '',
         l1: '"드라마 찍더니 진짜 사귀네"',
@@ -1032,8 +1058,15 @@
       out.font = out.font || {};
       if (!FONTS[out.font.family]) out.font.family = 'pretendard';
       out.font.spacing = clamp(+out.font.spacing || 0, -4, 10);
-      out.font.color = /^#[0-9a-f]{6}$/i.test(out.font.color || '') ? out.font.color : '';
-      out.font.accent = /^#[0-9a-f]{6}$/i.test(out.font.accent || '') ? out.font.accent : '';
+      /* 예전 ‘글씨 색’·‘노란 강조줄 색’은 헷갈려서 없앴어요 → 항상 새 기본 색(첫줄 노랑·둘째줄 흰색)에서 시작 */
+      out.font.title1 = /^#[0-9a-f]{6}$/i.test(out.font.title1 || '') ? out.font.title1 : '';
+      out.font.title2 = /^#[0-9a-f]{6}$/i.test(out.font.title2 || '') ? out.font.title2 : '';
+      delete out.font.color; delete out.font.accent; delete out.font.unify;
+      /* 예전 단일 ‘글씨 크기’(scale)만 있으면 제목·내용 크기 둘 다에 그대로 이어 받아요 */
+      if (!s || s.titleScale === undefined) out.titleScale = (s && s.scale != null) ? s.scale : 1;
+      if (!s || s.bodyScale === undefined) out.bodyScale = (s && s.scale != null) ? s.scale : 1;
+      out.titleScale = clamp(num(out.titleScale, 1), 0.6, 1.6);
+      out.bodyScale = clamp(num(out.bodyScale, 1), 0.6, 1.6);
       /* 예전 ‘제목 높이’(winnie.pos) 값을 새 제목 위치로 옮겨요 */
       if (!out.pos || typeof out.pos !== 'object') out.pos = { title: 0, body: 0 };
       out.pos.title = clamp(num(out.pos.title, 0), -250, 250);
@@ -1054,7 +1087,8 @@
     try {
       localStorage.setItem(STORE_KEY, JSON.stringify({
         account: state.account, mode: state.mode, format: state.format,
-        scale: state.scale, safe: state.safe, font: state.font, pos: state.pos,
+        titleScale: state.titleScale, bodyScale: state.bodyScale,
+        safe: state.safe, font: state.font, pos: state.pos,
         winnie: state.winnie, simsim: state.simsim, sekai: state.sekai,
         ai: { key: state.ai.key, model: state.ai.model, src: state.ai.src }
       }));
@@ -1090,7 +1124,7 @@
   /* ── 🎬 @winnie__zip — 사진 + 제목 ── */
   function drawWinnie(ctx, o) {
     const d = dims(), W = d.W, H = d.H, S = d.S;
-    const st = state.winnie, sc = state.scale;
+    const st = state.winnie, tsc = titleScale(), bsc = bodyScale();
 
     ctx.fillStyle = '#0A0A0C';
     ctx.fillRect(0, 0, W, H);
@@ -1117,28 +1151,33 @@
     const maxW = 980 * S;
 
     const l1 = String(st.l1 || '').trim();
-    if (l1) {
-      const s1 = fitSize(l1, 900, 84 * S * sc, maxW, 'ko');
-      txt(ctx, l1, W / 2, 1233 * S + yTitle + s1 * 0.78, {
-        size: s1, weight: 900, align: 'center', color: accentColor('#FFD43A'),
-        shadow: true, blur: 16, oy: 6, lang: 'ko'
+    const l2 = String(st.l2 || '').trim();
+    /* 제목 두 줄 — 100%에서는 기존처럼 1줄에 맞추고, 키우면 넘치는 제목은 2줄로 접어 크기를 살려요 */
+    const r1 = l1 ? fitTitle(l1, 900, 84 * S * tsc, maxW, 'ko', 2) : null;
+    const r2 = l2 ? fitTitle(l2, 900, 78 * S * tsc, maxW, 'ko', 2) : null;
+    const n1 = r1 ? r1.lines.length : 0, n2 = r2 ? r2.lines.length : 0;
+    const s1 = r1 ? r1.size : 0, s2 = r2 ? r2.size : 0;
+    const lh1 = s1 * 1.18, lh2 = s2 * 1.18;
+    let l1Last = n1 ? (1233 * S + yTitle + s1 * 0.78) : 0;
+    let l2First = n2 ? (1331 * S + yBody + s2 * 0.78) : 0;
+    if (n1 && n2) l2First = Math.max(l2First, l1Last + Math.max(93 * S, s1 * 1.11) + (yBody - yTitle));
+    /* 제목이 커져서 사진 출처 줄(1584)을 넘칠 것 같으면 제목 블록을 통째로 위로 올려요 */
+    const lastBaseline = n2 ? l2First + (n2 - 1) * lh2 : l1Last;
+    const shiftUp = Math.max(0, lastBaseline - (1530 * S + yBody));
+    l1Last -= shiftUp; l2First -= shiftUp;
+
+    if (n1) {
+      r1.lines.forEach(function (t, i) {
+        txt(ctx, t, W / 2, l1Last - (n1 - 1 - i) * lh1, {
+          size: s1, weight: 900, align: 'center', color: title1Color(),
+          shadow: true, blur: 16, oy: 6, lang: 'ko'
+        });
       });
     }
-
-    const l2 = String(st.l2 || '').trim();
-    if (l2) {
-      let s2 = 78 * S * sc;
-      let lines = wrapText(l2, 900, s2, maxW, 'ko');
-      let guard = 0;
-      while (lines.length > 2 && s2 > 40 * S && guard++ < 80) {
-        s2 -= 2;
-        lines = wrapText(l2, 900, s2, maxW, 'ko');
-      }
-      lines = lines.slice(0, 2);
-      const lh = s2 * 1.18;
-      lines.forEach(function (t, i) {
-        txt(ctx, t, W / 2, 1331 * S + yBody + s2 * 0.78 + i * lh, {
-          size: s2, weight: 900, align: 'center', color: mainColor('#FFFFFF'),
+    if (n2) {
+      r2.lines.forEach(function (t, i) {
+        txt(ctx, t, W / 2, l2First + i * lh2, {
+          size: s2, weight: 900, align: 'center', color: title2Color(),
           shadow: true, blur: 16, oy: 6, lang: 'ko'
         });
       });
@@ -1147,10 +1186,10 @@
     /* 사진 출처 · 안내 */
     const cy = 1584 * S + yBody;
     if (String(st.credit || '').trim()) {
-      txt(ctx, st.credit, 55 * S, cy, { size: 22 * S, weight: 700, color: '#8C8C91', lang: 'ko' });
+      txt(ctx, st.credit, 55 * S, cy, { size: 22 * S * bsc, weight: 700, color: bodyColor(), lang: 'ko' });
     }
     if (String(st.note || '').trim()) {
-      txt(ctx, st.note, W - 55 * S, cy, { size: 26 * S, weight: 700, align: 'right', color: '#D2D2D7', lang: 'ko' });
+      txt(ctx, st.note, W - 55 * S, cy, { size: 26 * S * bsc, weight: 700, align: 'right', color: bodyColor(), lang: 'ko' });
     }
 
     /* 작은 사진(인셋) */
@@ -1176,7 +1215,7 @@
       ctx.restore();
 
       drawCoverRounded(ctx, ins.img, x, y, w, h, 22 * S, 1, 0.5);
-      const insAccent = accentColor('#FFD43A');
+      const insAccent = title1Color();
       ctx.strokeStyle = insAccent;
       ctx.lineWidth = 4 * S;
       rrect(ctx, x, y, w, h, 22 * S);
@@ -1184,7 +1223,7 @@
 
       const bt = String(ins.badge || '').trim();
       if (bt) {
-        const fs = 24 * S, pad = 16 * S, bh = 50 * S;
+        const fs = 24 * S * bsc, pad = 16 * S, bh = Math.max(50 * S, fs * 2.05);
         const bw = tw(bt, 800, fs, 'ko') + pad * 2;
         const bx = x, by = y - bh - 12 * S;
         ctx.fillStyle = insAccent;
@@ -1198,7 +1237,7 @@
   /* ── 🎲 @simsim_zip — 이미지 카드 ── */
   function drawSimsimCard(ctx, o) {
     const d = dims(), W = d.W, H = d.H, S = d.S;
-    const st = state.simsim.card, sc = state.scale;
+    const st = state.simsim.card, tsc = titleScale();
     const yTitle = posTitle(S), yBody = posBody(S);
 
     ctx.fillStyle = '#0A0A0C';
@@ -1207,13 +1246,20 @@
     const maxW = 990 * S;
     const t1 = String(st.t1 || '').trim();
     const t2 = String(st.t2 || '').trim();
+    const s1c = t1 ? fitSize(t1, 900, 86 * S * tsc, maxW, 'ko') : 0;
+    const s2c = t2 ? fitSize(t2, 900, 94 * S * tsc, maxW, 'ko') : 0;
+    let t1y = t1 ? (282 * S + yTitle + s1c * 0.80) : 0;
+    let t2y = t2 ? (389 * S + yTitle + s2c * 0.80) : 0;
+    if (t1 && t2) t2y = Math.max(t2y, t1y + Math.max(107 * S, s1c * 1.12));
+    /* 제목이 커져 카드 위로 넘치면 제목 두 줄을 같이 위로 올려요 */
+    const tBottom = t2 ? (t2y + s2c * 0.22) : (t1y + s1c * 0.22);
+    const tShift = Math.max(0, tBottom - (492 * S + yTitle));
+    if (tShift) { t1y -= tShift; t2y -= tShift; }
     if (t1) {
-      const s = fitSize(t1, 900, 86 * S * sc, maxW, 'ko');
-      txt(ctx, t1, W / 2, 282 * S + yTitle + s * 0.80, { size: s, weight: 900, align: 'center', color: mainColor('#FFFFFF'), lang: 'ko' });
+      txt(ctx, t1, W / 2, t1y, { size: s1c, weight: 900, align: 'center', color: title1Color(), lang: 'ko' });
     }
     if (t2) {
-      const s = fitSize(t2, 900, 94 * S * sc, maxW, 'ko');
-      txt(ctx, t2, W / 2, 389 * S + yTitle + s * 0.80, { size: s, weight: 900, align: 'center', color: accentColor('#FFD43A'), lang: 'ko' });
+      txt(ctx, t2, W / 2, t2y, { size: s2c, weight: 900, align: 'center', color: title2Color(), lang: 'ko' });
     }
 
     const card = { x: 40 * S, y: 505 * S + yBody, w: 1000 * S, h: 980 * S, r: 36 * S };
@@ -1251,7 +1297,7 @@
   /* ── 🎲 @simsim_zip — 텍스트 퀴즈 ── */
   function drawSimsimQuiz(ctx, o) {
     const d = dims(), W = d.W, H = d.H, S = d.S;
-    const st = state.simsim.quiz, sc = state.scale;
+    const st = state.simsim.quiz, tsc = titleScale(), bsc = bodyScale();
     const yTitle = posTitle(S), yBody = posBody(S);
 
     ctx.fillStyle = '#0A0A0C';
@@ -1260,24 +1306,30 @@
     const maxW = 990 * S;
     const t1 = String(st.t1 || '').trim();
     const t2 = String(st.t2 || '').trim();
+    const s1c = t1 ? fitSize(t1, 900, 86 * S * tsc, maxW, 'ko') : 0;
+    const s2c = t2 ? fitSize(t2, 900, 94 * S * tsc, maxW, 'ko') : 0;
+    let t1y = t1 ? (282 * S + yTitle + s1c * 0.80) : 0;
+    let t2y = t2 ? (389 * S + yTitle + s2c * 0.80) : 0;
+    if (t1 && t2) t2y = Math.max(t2y, t1y + Math.max(107 * S, s1c * 1.12));
+    const tBottom = t2 ? (t2y + s2c * 0.22) : (t1y + s1c * 0.22);
+    const tShift = Math.max(0, tBottom - (492 * S + yTitle));
+    if (tShift) { t1y -= tShift; t2y -= tShift; }
     if (t1) {
-      const s = fitSize(t1, 900, 86 * S * sc, maxW, 'ko');
-      txt(ctx, t1, W / 2, 282 * S + yTitle + s * 0.80, { size: s, weight: 900, align: 'center', color: mainColor('#FFFFFF'), lang: 'ko' });
+      txt(ctx, t1, W / 2, t1y, { size: s1c, weight: 900, align: 'center', color: title1Color(), lang: 'ko' });
     }
     if (t2) {
-      const s = fitSize(t2, 900, 94 * S * sc, maxW, 'ko');
-      txt(ctx, t2, W / 2, 389 * S + yTitle + s * 0.80, { size: s, weight: 900, align: 'center', color: accentColor('#FFD43A'), lang: 'ko' });
+      txt(ctx, t2, W / 2, t2y, { size: s2c, weight: 900, align: 'center', color: title2Color(), lang: 'ko' });
     }
 
     /* 질문 */
     const q = String(st.q || '').trim();
     let y = 626 * S + yBody;
     if (q) {
-      const qs = 62 * S * sc;
+      const qs = 62 * S * bsc;
       const lines = wrapText(q, 800, qs, 900 * S, 'ko');
       const lh = qs * 1.3;
       lines.forEach(function (t, i) {
-        txt(ctx, t, W / 2, y + i * lh + qs * 0.8, { size: qs, weight: 800, align: 'center', color: mainColor('#FFFFFF'), lang: 'ko' });
+        txt(ctx, t, W / 2, y + i * lh + qs * 0.8, { size: qs, weight: 800, align: 'center', color: bodyColor(), lang: 'ko' });
       });
       y += lines.length * lh + 26 * S;
     }
@@ -1299,23 +1351,23 @@
       ctx.stroke();
 
       const cxc = bx + 56 * S, cyc = by + bh / 2;
-      ctx.strokeStyle = '#FFFFFF';
+      ctx.strokeStyle = bodyColor();
       ctx.lineWidth = 2.5 * S;
       ctx.beginPath();
       ctx.arc(cxc, cyc, 24 * S, 0, Math.PI * 2);
       ctx.stroke();
-      txt(ctx, String(i + 1), cxc, cyc, { size: 26 * S, weight: 800, align: 'center', baseline: 'middle', color: '#FFFFFF', lang: 'ko' });
+      txt(ctx, String(i + 1), cxc, cyc, { size: 26 * S, weight: 800, align: 'center', baseline: 'middle', color: bodyColor(), lang: 'ko' });
 
-      const ts = fitSize(label, 700, 48 * S * sc, bw - 130 * S, 'ko');
-      txt(ctx, label, bx + 96 * S, cyc, { size: ts, weight: 700, baseline: 'middle', color: mainColor('#FFFFFF'), lang: 'ko' });
+      const ts = fitSize(label, 700, 48 * S * bsc, bw - 130 * S, 'ko');
+      txt(ctx, label, bx + 96 * S, cyc, { size: ts, weight: 700, baseline: 'middle', color: bodyColor(), lang: 'ko' });
     }
     y += n * (bh + gap);
 
-    /* 아래 노란 한 줄 */
+    /* 아래 강조 한 줄 */
     const ft = String(st.footer || '').trim();
     if (ft) {
-      const fs = fitSize(ft, 900, 52 * S * sc, 900 * S, 'ko');
-      txt(ctx, ft, W / 2, y + 74 * S, { size: fs, weight: 900, align: 'center', color: accentColor('#FFD43A'), lang: 'ko' });
+      const fs = fitSize(ft, 900, 52 * S * bsc, 900 * S, 'ko');
+      txt(ctx, ft, W / 2, y + 74 * S, { size: fs, weight: 900, align: 'center', color: title1Color(), lang: 'ko' });
     }
 
     txt(ctx, ACC.simsim.handle, W - 55 * S, 1561 * S, {
@@ -1387,7 +1439,7 @@
     const maxW = 650 * S;
     const shift = posBody(S);
     const top = clamp(545 * S + shift, 330 * S, 1200 * S), bottom = 1490 * S + (top - 545 * S);
-    let fs = 40 * S, out = null;
+    let fs = 40 * S * bodyScale(), out = null;
     for (let i = 0; i < 24; i++) {
       const padX = 26 * S, padY = 18 * S, gap = 26 * S, lh = fs * 1.34;
       let y = top;
@@ -1410,7 +1462,7 @@
 
   function drawSekaiLine(ctx, o) {
     const d = dims(), W = d.W, H = d.H, S = d.S;
-    const st = state.sekai.line, sc = state.scale;
+    const st = state.sekai.line, tsc = titleScale();
 
     ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, W, H);
@@ -1419,8 +1471,12 @@
     if (st.titleOn) {
       const yTitle = posTitle(S);
       const t1 = String(st.t1 || '').trim(), t2 = String(st.t2 || '').trim();
-      if (t1) txt(ctx, t1, W / 2, 108 * S + yTitle, { size: 56 * S * sc, weight: 900, align: 'center', color: mainColor('#FFFFFF'), lang: 'jp' });
-      if (t2) txt(ctx, t2, W / 2, 196 * S + yTitle, { size: 56 * S * sc, weight: 900, align: 'center', color: accentColor('#FFE600'), lang: 'jp' });
+      const ts0 = 56 * S * tsc, maxTW = W - 100 * S;
+      const f1 = t1 ? fitSize(t1, 900, ts0, maxTW, 'jp', 24 * S) : ts0;
+      const f2 = t2 ? fitSize(t2, 900, ts0, maxTW, 'jp', 24 * S) : ts0;
+      const y2 = 108 * S + yTitle + Math.max(88 * S, ts0 * 1.15);
+      if (t1) txt(ctx, t1, W / 2, 108 * S + yTitle, { size: f1, weight: 900, align: 'center', color: title1Color(), lang: 'jp' });
+      if (t2) txt(ctx, t2, W / 2, y2, { size: f2, weight: 900, align: 'center', color: title2Color(), lang: 'jp' });
     }
 
     /* 상태바 */
@@ -1485,7 +1541,7 @@
         ctx.closePath();
         ctx.fill();
         it.lines.forEach(function (t, i) {
-          txt(ctx, t, x + L.padX, y + L.padY + L.fs * 1.02 + i * L.lh, { size: L.fs, weight: 600, color: '#F2F2F2', lang: 'jp' });
+          txt(ctx, t, x + L.padX, y + L.padY + L.fs * 1.02 + i * L.lh, { size: L.fs, weight: 600, color: bodyColor(), lang: 'jp' });
         });
         if (String(b.time || '').trim()) {
           txt(ctx, b.time, x + it.w + 16 * S, y + it.h - 6 * S, { size: 22 * S, weight: 600, color: '#8E8E93', lang: 'jp' });
@@ -1499,7 +1555,7 @@
   /* ── 🇯🇵 @sekai__clip — 메시지 카드 ── */
   function drawSekaiMessage(ctx, o) {
     const d = dims(), W = d.W, H = d.H, S = d.S;
-    const st = state.sekai.message, sc = state.scale;
+    const st = state.sekai.message, tsc = titleScale(), bsc = bodyScale();
 
     ctx.fillStyle = '#0A0A0C';
     ctx.fillRect(0, 0, W, H);
@@ -1522,15 +1578,20 @@
     const bottomLimit = 1560 * S;      /* 워터마크(1636) 위까지만 */
     const yTitle = posTitle(S), yBody = posBody(S);
 
-    /* 제목 — 줄 높이를 재서 둘째 줄이 밀리지 않게 잡아요 */
-    const baseT = 84 * S * sc;
-    const s1 = t1 ? fitSize(t1, 900, baseT, titleMaxW, 'jp', 32 * S) : 0;
-    const s2 = t2 ? fitSize(t2, 900, baseT, titleMaxW, 'jp', 32 * S) : 0;
-    const maxT = Math.max(s1, s2);
-    const tLH = maxT * 1.18;
+    /* 제목 — 줄 높이를 재서 둘째 줄이 밀리지 않게 잡아요.
+       제목 크기를 키우면(>100%) 폭을 넘치는 줄은 2줄로 접어서 큰 글씨를 살려요. */
+    const baseT = 84 * S * tsc;
     const titleLines = [];
-    if (t1) titleLines.push({ text: t1, size: s1, color: accentColor('#FFE600') });
-    if (t2) titleLines.push({ text: t2, size: s2, color: mainColor('#FFFFFF') });
+    if (t1) {
+      const r1 = fitTitle(t1, 900, baseT, titleMaxW, 'jp', 2, 32 * S);
+      r1.lines.forEach(function (l) { titleLines.push({ text: l, size: r1.size, color: title1Color() }); });
+    }
+    if (t2) {
+      const r2 = fitTitle(t2, 900, baseT, titleMaxW, 'jp', 2, 32 * S);
+      r2.lines.forEach(function (l) { titleLines.push({ text: l, size: r2.size, color: title2Color() }); });
+    }
+    const maxT = titleLines.reduce(function (m, ln) { return Math.max(m, ln.size); }, 0);
+    const tLH = maxT * 1.18;
     const titleH = titleLines.length ? (titleLines.length - 1) * tLH + maxT : 0;
     const divGap = 46 * S;
     const divGap2 = 62 * S;
@@ -1556,7 +1617,7 @@
     }
 
     const avail = bottomLimit - topLimit;
-    const fsMax = 40 * S * sc, fsMin = 16 * S;
+    const fsMax = 40 * S * bsc, fsMin = 16 * S;
     let fsB = fsMax;
     let L = bodyLayout(fsB);
     let guard = 0;
@@ -1592,7 +1653,7 @@
       it.lines.forEach(function (line, i) {
         const base = y + i * L.lh + L.fs * 0.84;
         txt(ctx, i === 0 ? (it.pre + line) : line, i === 0 ? bodyX : bodyX + it.preW, base, {
-          size: L.fs, weight: 600, color: mainColor('#F2F2F3'), lang: 'jp'
+          size: L.fs, weight: 600, color: bodyColor(), lang: 'jp'
         });
       });
       y += it.lines.length * L.lh + L.gap;
@@ -1733,22 +1794,28 @@
 
   function syncFontUI() {
     const f = state.font;
-    $$('#swMain [data-color]').forEach(function (b) { b.classList.toggle('on', (b.dataset.color || '') === (f.color || '')); });
-    $$('#swAccent [data-color]').forEach(function (b) { b.classList.toggle('on', (b.dataset.color || '') === (f.accent || '')); });
+    const c1 = title1Color().toUpperCase(), c2 = title2Color().toUpperCase();
+    $$('#swTitle1 [data-color]').forEach(function (b) {
+      b.classList.toggle('on', (b.dataset.color || '').toUpperCase() === c1);
+    });
+    $$('#swTitle2 [data-color]').forEach(function (b) {
+      b.classList.toggle('on', (b.dataset.color || '').toUpperCase() === c2);
+    });
     $$('#fontChips [data-font]').forEach(function (b) { b.classList.toggle('on', b.dataset.font === f.family); });
-    const pm = $('#colorPickMain'), pa = $('#colorPickAccent');
-    const wm = $('#wrapPickMain'), wa = $('#wrapPickAccent');
-    if (pm) pm.value = f.color || '#FFFFFF';
-    if (pa) pa.value = f.accent || ACC[state.account].accent;
-    if (wm) { wm.classList.toggle('picked', !!f.color); wm.style.setProperty('--c', f.color || '#fff'); }
-    if (wa) { wa.classList.toggle('picked', !!f.accent); wa.style.setProperty('--c', f.accent || '#fff'); }
-    const uf = $('#unifyColor');
-    if (uf) uf.checked = !!f.unify;
+    const p1 = $('#colorPickTitle1'), p2 = $('#colorPickTitle2');
+    const w1 = $('#wrapPickTitle1'), w2 = $('#wrapPickTitle2');
+    if (p1) p1.value = title1Color();
+    if (p2) p2.value = title2Color();
+    if (w1) { w1.classList.toggle('picked', !!f.title1); w1.style.setProperty('--c', title1Color()); }
+    if (w2) { w2.classList.toggle('picked', !!f.title2); w2.style.setProperty('--c', title2Color()); }
     const fd = FONTS[f.family] || FONTS.pretendard;
     const sp = +f.spacing || 0;
     $('#fontNameEm').textContent = fd.label + (sp ? ' · 자간 ' + (sp > 0 ? '+' : '') + sp : '');
-    $$('#sizeQuick button').forEach(function (b) {
-      b.classList.toggle('on', Math.round(state.scale * 100) === +b.dataset.size);
+    $$('#titleSizeQuick button').forEach(function (b) {
+      b.classList.toggle('on', Math.round(titleScale() * 100) === +b.dataset.size);
+    });
+    $$('#bodySizeQuick button').forEach(function (b) {
+      b.classList.toggle('on', Math.round(bodyScale() * 100) === +b.dataset.size);
     });
   }
 
@@ -1796,12 +1863,12 @@
     $$('.acc').forEach(function (b) { b.classList.toggle('on', b.dataset.acc === state.account); });
     $$('[data-fmt]').forEach(function (b) { b.classList.toggle('on', b.dataset.fmt === state.format); });
     const mName = (MODES[state.account].filter(function (m) { return m.id === state.mode[state.account]; })[0] || {}).name || '';
-    /* 이 모드에서 어느 색이 어느 줄을 바꾸는지 — ‘색이 안 바뀐다’를 막아 줘요 */
-    const where = COLOR_WHERE[cur] || { m: '본문', a: '노란 줄' };
+    /* 색 버튼이 어느 줄을 바꾸는지 항상 같은 말로 안내해요 */
     const ch = $('#colorHint');
     if (ch) {
-      ch.textContent = '글씨 색 → ' + where.m + ' · 노란 강조줄 색 → ' + where.a +
-        (cur === 'sekai:line' ? ' (제목은 ‘위쪽에 제목 넣기’를 켜야 나와요)' : '');
+      ch.textContent = cur === 'sekai:line'
+        ? '제목 첫줄 색은 위쪽 제목 첫줄, 제목 둘째줄·본문 색은 둘째줄과 말풍선(상대)에 들어가요. 색을 바꾸면 ‘위쪽에 제목 넣기’가 자동으로 켜져요.'
+        : '제목 첫줄 색 → 제목 첫 번째 줄 · 제목 둘째줄·본문 색 → 제목 두 번째 줄과 본문';
     }
     $('#brandSub').textContent = ACC[state.account].handle + ' · ' + mName;
     $('#aiModeName').textContent = ACC[state.account].handle + ' · ' + mName;
@@ -2032,14 +2099,14 @@
     } else if (key === 'simsim:card') {
       rules = [
         '[모드] @simsim_zip 이미지 카드(손금·주먹·의자 같은 그림 위에 제목 두 줄).',
-        't1: 첫 줄(흰색) 12~18자, 상황을 던지는 말.',
-        't2: 둘째 줄(노란색) 14~24자, 궁금증을 만드는 핵심. 작은따옴표 강조 허용.',
+        't1: 첫 줄(노란색) 12~18자, 상황을 던지는 말.',
+        't2: 둘째 줄(흰색) 14~24자, 궁금증을 만드는 핵심. 작은따옴표 강조 허용.',
         'caption: 450~600자. 첫 줄 후킹, 이미지에 없는 보너스 팁 1개, "몇 개 해당되나요" 같은 질문과 해석, 해시태그 6개.'
       ];
     } else if (key === 'simsim:quiz') {
       rules = [
         '[모드] @simsim_zip 텍스트 퀴즈(객관식 4개).',
-        't1: 첫 줄(흰색) 12~18자 도입. t2: 둘째 줄(노란색) 12~20자 주제.',
+        't1: 첫 줄(노란색) 12~18자 도입. t2: 둘째 줄(흰색) 12~20자 주제.',
         'q: 질문 한 줄, 24자 이내.',
         'c1~c4: 선택지 4개, 각 3~8자. 정답은 하나만, 나머지는 그럴듯한 오답.',
         'footer: 12~18자 노란 한 줄(예: 1초 만에 맞힌 사람 손!).',
@@ -2049,7 +2116,7 @@
     } else if (key === 'sekai:line') {
       rules = [
         '[モード] @sekai__clip のLINEトーク風リール。日本語100%（ハングル禁止）。',
-        't1: 白い1行目タイトル 12〜20文字。t2: 黄色い2行目 10〜18文字。',
+        't1: 黄色い1行目タイトル 12〜20文字。t2: 白い2行目 10〜18文字。',
         'name: 相手の名前（カタカナ3〜5文字）。',
         'bubbles: 4〜6通。speaker は other か me。text は日本語15〜28文字の自然な話し言葉。time は 21:36 のような時刻で、順番に1分ずつ進める。最後の1通で軽くゾクッとさせる。',
         'caption: 日本語キャプション300〜450文字（最初の1文で引き込み、最後にコメントを誘う問いかけ）＋日本語ハッシュタグ6〜8個。',
@@ -2290,7 +2357,7 @@
     if (el.type === 'range') {
       const o = el.closest('.slider') ? el.closest('.slider').querySelector('output') : null;
       if (o) o.textContent = outText(el, v);
-      if (el.dataset.k === 'font.spacing' || el.dataset.k === 'scale') syncFontUI();
+      if (el.dataset.k === 'font.spacing' || el.dataset.k === 'titleScale' || el.dataset.k === 'bodyScale') syncFontUI();
     }
     if (el.dataset.k === 'sekai.line.titleOn') $('#titleBlock').hidden = !v;
     if (el.dataset.k === 'winnie.inset.on') document.body.classList.toggle('inset-on', !!v);
@@ -2337,43 +2404,35 @@
 
   /* 글씨 도구 — 색 · 크기 · 글씨체 · 위치 */
   function applyFont(partial) {
-    /* ‘같이 바꾸기’를 켜 두면 제목줄·본문 색이 함께 바뀌어요 */
-    if (state.font.unify) {
-      if ('color' in partial) partial.accent = partial.color;
-      if ('accent' in partial) partial.color = partial.accent;
-    }
     Object.keys(partial).forEach(function (k) { state.font[k] = partial[k]; });
+    /* LINE 모드는 위쪽 제목이 꺼져 있으면 제목 색이 안 보여요 → 제목 색을 바꿀 때 함께 켜요 */
+    const lineTitle = state.account === 'sekai' && state.mode.sekai === 'line';
+    const titleColorKey = ('title1' in partial) || ('title2' in partial);
+    if (lineTitle && titleColorKey && !state.sekai.line.titleOn) {
+      state.sekai.line.titleOn = true;
+      const cb = $('[data-k="sekai.line.titleOn"]');
+      if (cb) cb.checked = true;
+      $('#titleBlock').hidden = false;
+    }
     syncFontUI();
     render();
     saveSoon();
   }
-  $$('#swMain [data-color]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      applyFont({ color: b.dataset.color || '' });
-      const w = COLOR_WHERE[state.account + ':' + state.mode[state.account]] || { m: '본문' };
-      toast('글씨 색 → ' + w.m + '에 넣었어요');
+  function bindColorSwatches(sel, key, label) {
+    $$(sel + ' [data-color]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        const partial = {};
+        partial[key] = b.dataset.color || '';
+        applyFont(partial);
+        toast(label + ' → ' + (b.title || b.dataset.color).replace(' (기본)', '') + '으로 바꿨어요');
+      });
     });
-  });
-  $$('#swAccent [data-color]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      applyFont({ accent: b.dataset.color || '' });
-      const w = COLOR_WHERE[state.account + ':' + state.mode[state.account]] || { a: '노란 줄' };
-      toast('노란 강조줄 색 → ' + w.a + '에 넣었어요');
-    });
-  });
+  }
+  bindColorSwatches('#swTitle1', 'title1', '제목 첫줄 색');
+  bindColorSwatches('#swTitle2', 'title2', '제목 둘째줄·본문 색');
   ['input', 'change'].forEach(function (ev) {
-    $('#colorPickMain').addEventListener(ev, function () { applyFont({ color: this.value }); });
-    $('#colorPickAccent').addEventListener(ev, function () { applyFont({ accent: this.value }); });
-  });
-  $('#unifyColor').addEventListener('change', function () {
-    state.font.unify = this.checked;
-    if (this.checked && state.font.color !== state.font.accent) {
-      applyFont({ color: state.font.color || '#FFFFFF' });
-      toast('제목줄·본문 색을 같이 바꿀게요');
-    } else {
-      saveSoon();
-    }
-    syncFontUI();
+    $('#colorPickTitle1').addEventListener(ev, function () { applyFont({ title1: this.value }); });
+    $('#colorPickTitle2').addEventListener(ev, function () { applyFont({ title2: this.value }); });
   });
   $('#posReset').addEventListener('click', function () {
     state.pos.title = 0;
@@ -2383,9 +2442,17 @@
     saveSoon();
     toast('위치를 처음으로 돌렸어요');
   });
-  $$('#sizeQuick button').forEach(function (b) {
+  $$('#titleSizeQuick button').forEach(function (b) {
     b.addEventListener('click', function () {
-      state.scale = clamp(+b.dataset.size / 100, 0.7, 1.5);
+      state.titleScale = clamp(+b.dataset.size / 100, 0.6, 1.6);
+      syncFields();
+      render();
+      saveSoon();
+    });
+  });
+  $$('#bodySizeQuick button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.bodyScale = clamp(+b.dataset.size / 100, 0.6, 1.6);
       syncFields();
       render();
       saveSoon();
