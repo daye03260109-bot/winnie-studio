@@ -586,6 +586,28 @@
       </div>
 
       <div class="row">
+        <label>제목 행간 <span class="sub">제목 줄 사이 간격</span></label>
+        <div class="slider"><input type="range" min="70" max="160" step="5" data-scale="100" data-k="titleLeading"><output>100%</output></div>
+        <div class="quick" id="titleLeadingQuick">
+          <button type="button" data-size="80">80%</button>
+          <button type="button" data-size="100">100%</button>
+          <button type="button" data-size="120">120%</button>
+          <button type="button" data-size="140">140%</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <label>내용 행간 <span class="sub">본문·선택지·말풍선 줄 사이 간격</span></label>
+        <div class="slider"><input type="range" min="70" max="160" step="5" data-scale="100" data-k="bodyLeading"><output>100%</output></div>
+        <div class="quick" id="bodyLeadingQuick">
+          <button type="button" data-size="80">80%</button>
+          <button type="button" data-size="100">100%</button>
+          <button type="button" data-size="120">120%</button>
+          <button type="button" data-size="140">140%</button>
+        </div>
+      </div>
+
+      <div class="row">
         <label>글씨 자간 <span class="sub">+ 넓게 · − 좁게</span></label>
         <div class="slider"><input type="range" min="-4" max="10" step="0.5" data-unit="px" data-k="font.spacing"><output>0px</output></div>
       </div>
@@ -690,7 +712,8 @@
           <li><b>계정</b>을 고르고 <b>모드</b>를 선택해요.</li>
           <li>사진은 눌러서 넣거나, 끌어놓거나, <b>Ctrl+V</b>로 붙여넣어요.</li>
           <li>글씨를 고치면 미리보기가 바로 바뀌어요. (사진은 미리보기를 끌어서 위아래로)</li>
-          <li><b>4 글씨</b>에서 <b>제목 크기</b>·<b>내용 크기</b>·자간·색·글씨체를 바꿀 수 있어요. 제목 첫줄은 기본 노란색, 제목 둘째줄·본문은 흰색이에요.</li>
+          <li><b>4 글씨</b>에서 <b>제목 크기</b>·<b>내용 크기</b>·<b>행간</b>·자간·색·글씨체를 바꿀 수 있어요. 제목 첫줄은 기본 노란색, 제목 둘째줄·본문은 흰색이에요.</li>
+          <li><b>제목 행간</b>·<b>내용 행간</b> 슬라이더로 제목 줄과 본문·선택지·말풍선 줄 사이 간격을 넓히거나 좁힐 수 있어요. (기본 100%)</li>
           <li><b>제목 위치·내용 위치</b> 슬라이더로 제목과 본문을 위아래로 옮길 수 있어요. 되돌릴 때는 <b>위치 초기화</b>.</li>
           <li>본문은 몇 줄을 넣어도 화면 안에 다 들어가게 글씨가 자동으로 맞춰져요.</li>
           <li>미리보기를 누르거나 <b>🔎 확대</b>를 누르면 크게 볼 수 있어요.</li>
@@ -952,6 +975,9 @@
   function bodyColor() { return state.font.title2 || DEF_TITLE2; }
   function titleScale() { return clamp(+state.titleScale || 1, 0.6, 1.6); }
   function bodyScale() { return clamp(+state.bodyScale || 1, 0.6, 1.6); }
+  /* 행간 — 100%(1)면 기존 줄 간격 그대로, 값만큼 줄 사이 간격을 넓히거나 좁혀요 */
+  function titleLeading() { return clamp(+state.titleLeading || 1, 0.7, 1.6); }
+  function bodyLeading() { return clamp(+state.bodyLeading || 1, 0.7, 1.6); }
   /* 제목·내용 위치 (릴스 1080×1920 기준 px — 3:4에서는 비율대로 줄어요) */
   function posTitle(S) { return (+((state.pos || {}).title) || 0) * S; }
   function posBody(S) { return (+((state.pos || {}).body) || 0) * S; }
@@ -974,6 +1000,8 @@
       scale: 1,
       titleScale: 1,
       bodyScale: 1,
+      titleLeading: 1,
+      bodyLeading: 1,
       safe: false,
       pos: { title: 0, body: 0 },
       font: { title1: '', title2: '', spacing: 0, family: 'pretendard' },
@@ -1067,6 +1095,8 @@
       if (!s || s.bodyScale === undefined) out.bodyScale = (s && s.scale != null) ? s.scale : 1;
       out.titleScale = clamp(num(out.titleScale, 1), 0.6, 1.6);
       out.bodyScale = clamp(num(out.bodyScale, 1), 0.6, 1.6);
+      out.titleLeading = clamp(Math.round(num(out.titleLeading, 1) * 20) / 20, 0.7, 1.6);
+      out.bodyLeading = clamp(Math.round(num(out.bodyLeading, 1) * 20) / 20, 0.7, 1.6);
       /* 예전 ‘제목 높이’(winnie.pos) 값을 새 제목 위치로 옮겨요 */
       if (!out.pos || typeof out.pos !== 'object') out.pos = { title: 0, body: 0 };
       out.pos.title = clamp(num(out.pos.title, 0), -250, 250);
@@ -1088,6 +1118,7 @@
       localStorage.setItem(STORE_KEY, JSON.stringify({
         account: state.account, mode: state.mode, format: state.format,
         titleScale: state.titleScale, bodyScale: state.bodyScale,
+        titleLeading: state.titleLeading, bodyLeading: state.bodyLeading,
         safe: state.safe, font: state.font, pos: state.pos,
         winnie: state.winnie, simsim: state.simsim, sekai: state.sekai,
         ai: { key: state.ai.key, model: state.ai.model, src: state.ai.src }
@@ -1124,7 +1155,7 @@
   /* ── 🎬 @winnie__zip — 사진 + 제목 ── */
   function drawWinnie(ctx, o) {
     const d = dims(), W = d.W, H = d.H, S = d.S;
-    const st = state.winnie, tsc = titleScale(), bsc = bodyScale();
+    const st = state.winnie, tsc = titleScale(), bsc = bodyScale(), tl = titleLeading(), bl = bodyLeading();
 
     ctx.fillStyle = '#0A0A0C';
     ctx.fillRect(0, 0, W, H);
@@ -1157,10 +1188,10 @@
     const r2 = l2 ? fitTitle(l2, 900, 78 * S * tsc, maxW, 'ko', 2) : null;
     const n1 = r1 ? r1.lines.length : 0, n2 = r2 ? r2.lines.length : 0;
     const s1 = r1 ? r1.size : 0, s2 = r2 ? r2.size : 0;
-    const lh1 = s1 * 1.18, lh2 = s2 * 1.18;
+    const lh1 = s1 * 1.18 * tl, lh2 = s2 * 1.18 * tl;
     let l1Last = n1 ? (1233 * S + yTitle + s1 * 0.78) : 0;
     let l2First = n2 ? (1331 * S + yBody + s2 * 0.78) : 0;
-    if (n1 && n2) l2First = Math.max(l2First, l1Last + Math.max(93 * S, s1 * 1.11) + (yBody - yTitle));
+    if (n1 && n2) l2First = Math.max(l2First, l1Last + Math.max(93 * S, s1 * 1.11) * tl + (yBody - yTitle));
     /* 제목이 커져서 사진 출처 줄(1584)을 넘칠 것 같으면 제목 블록을 통째로 위로 올려요 */
     const lastBaseline = n2 ? l2First + (n2 - 1) * lh2 : l1Last;
     const shiftUp = Math.max(0, lastBaseline - (1530 * S + yBody));
@@ -1183,13 +1214,39 @@
       });
     }
 
-    /* 사진 출처 · 안내 */
+    /* 사진 출처 · 안내 — 한 줄에 나란히 들어가면 기존 그대로, 길어서 접어야 하면
+       왼쪽(출처)·오른쪽(안내) 두 칸으로 줄바꿈하고 줄 간격에 내용 행간을 적용해요 */
     const cy = 1584 * S + yBody;
-    if (String(st.credit || '').trim()) {
-      txt(ctx, st.credit, 55 * S, cy, { size: 22 * S * bsc, weight: 700, color: bodyColor(), lang: 'ko' });
-    }
-    if (String(st.note || '').trim()) {
-      txt(ctx, st.note, W - 55 * S, cy, { size: 26 * S * bsc, weight: 700, align: 'right', color: bodyColor(), lang: 'ko' });
+    const creditTxt = String(st.credit || '').trim();
+    const noteTxt = String(st.note || '').trim();
+    const cSize = 22 * S * bsc, nSize = 26 * S * bsc;
+    const footW = W - 110 * S;
+    if (creditTxt || noteTxt) {
+      const cw = creditTxt ? tw(creditTxt, 700, cSize, 'ko') : 0;
+      const nw = noteTxt ? tw(noteTxt, 700, nSize, 'ko') : 0;
+      if (!creditTxt || !noteTxt || cw + nw + 30 * S <= footW) {
+        if (creditTxt) txt(ctx, creditTxt, 55 * S, cy, { size: cSize, weight: 700, color: bodyColor(), lang: 'ko' });
+        if (noteTxt) txt(ctx, noteTxt, W - 55 * S, cy, { size: nSize, weight: 700, align: 'right', color: bodyColor(), lang: 'ko' });
+      } else {
+        const colGap = 30 * S;
+        const cMax = Math.max(120 * S, Math.floor((footW - colGap) * 0.55));
+        const nMax = Math.max(120 * S, footW - colGap - cMax);
+        const cLines = creditTxt ? wrapText(creditTxt, 700, cSize, cMax, 'ko') : [];
+        const nLines = noteTxt ? wrapText(noteTxt, 700, nSize, nMax, 'ko') : [];
+        const cLH = cSize * 1.3 * bl, nLH = nSize * 1.3 * bl;
+        const totalH = Math.max(
+          cLines.length > 1 ? (cLines.length - 1) * cLH : 0,
+          nLines.length > 1 ? (nLines.length - 1) * nLH : 0
+        );
+        let fy = cy;
+        if (fy + totalH > 1710 * S) fy = 1710 * S - totalH;
+        cLines.forEach(function (t, i) {
+          txt(ctx, t, 55 * S, fy + i * cLH, { size: cSize, weight: 700, color: bodyColor(), lang: 'ko' });
+        });
+        nLines.forEach(function (t, i) {
+          txt(ctx, t, W - 55 * S, fy + i * nLH, { size: nSize, weight: 700, align: 'right', color: bodyColor(), lang: 'ko' });
+        });
+      }
     }
 
     /* 작은 사진(인셋) */
@@ -1237,7 +1294,7 @@
   /* ── 🎲 @simsim_zip — 이미지 카드 ── */
   function drawSimsimCard(ctx, o) {
     const d = dims(), W = d.W, H = d.H, S = d.S;
-    const st = state.simsim.card, tsc = titleScale();
+    const st = state.simsim.card, tsc = titleScale(), tl = titleLeading();
     const yTitle = posTitle(S), yBody = posBody(S);
 
     ctx.fillStyle = '#0A0A0C';
@@ -1250,7 +1307,7 @@
     const s2c = t2 ? fitSize(t2, 900, 94 * S * tsc, maxW, 'ko') : 0;
     let t1y = t1 ? (282 * S + yTitle + s1c * 0.80) : 0;
     let t2y = t2 ? (389 * S + yTitle + s2c * 0.80) : 0;
-    if (t1 && t2) t2y = Math.max(t2y, t1y + Math.max(107 * S, s1c * 1.12));
+    if (t1 && t2) t2y = Math.max(t2y, t1y + Math.max(107 * S, s1c * 1.12) * tl);
     /* 제목이 커져 카드 위로 넘치면 제목 두 줄을 같이 위로 올려요 */
     const tBottom = t2 ? (t2y + s2c * 0.22) : (t1y + s1c * 0.22);
     const tShift = Math.max(0, tBottom - (492 * S + yTitle));
@@ -1297,7 +1354,7 @@
   /* ── 🎲 @simsim_zip — 텍스트 퀴즈 ── */
   function drawSimsimQuiz(ctx, o) {
     const d = dims(), W = d.W, H = d.H, S = d.S;
-    const st = state.simsim.quiz, tsc = titleScale(), bsc = bodyScale();
+    const st = state.simsim.quiz, tsc = titleScale(), bsc = bodyScale(), tl = titleLeading(), bl = bodyLeading();
     const yTitle = posTitle(S), yBody = posBody(S);
 
     ctx.fillStyle = '#0A0A0C';
@@ -1310,7 +1367,7 @@
     const s2c = t2 ? fitSize(t2, 900, 94 * S * tsc, maxW, 'ko') : 0;
     let t1y = t1 ? (282 * S + yTitle + s1c * 0.80) : 0;
     let t2y = t2 ? (389 * S + yTitle + s2c * 0.80) : 0;
-    if (t1 && t2) t2y = Math.max(t2y, t1y + Math.max(107 * S, s1c * 1.12));
+    if (t1 && t2) t2y = Math.max(t2y, t1y + Math.max(107 * S, s1c * 1.12) * tl);
     const tBottom = t2 ? (t2y + s2c * 0.22) : (t1y + s1c * 0.22);
     const tShift = Math.max(0, tBottom - (492 * S + yTitle));
     if (tShift) { t1y -= tShift; t2y -= tShift; }
@@ -1327,7 +1384,7 @@
     if (q) {
       const qs = 62 * S * bsc;
       const lines = wrapText(q, 800, qs, 900 * S, 'ko');
-      const lh = qs * 1.3;
+      const lh = qs * 1.3 * bl;
       lines.forEach(function (t, i) {
         txt(ctx, t, W / 2, y + i * lh + qs * 0.8, { size: qs, weight: 800, align: 'center', color: bodyColor(), lang: 'ko' });
       });
@@ -1337,7 +1394,7 @@
 
     /* 선택지 */
     const n = clamp(+st.n || 4, 2, 4);
-    const bw = 720 * S, bh = 104 * S, gap = 22 * S;
+    const bw = 720 * S, bh = 104 * S, gap = 22 * S * bl;
     const bx = (W - bw) / 2;
     for (let i = 0; i < n; i++) {
       const label = st['c' + (i + 1)] || '';
@@ -1439,9 +1496,10 @@
     const maxW = 650 * S;
     const shift = posBody(S);
     const top = clamp(545 * S + shift, 330 * S, 1200 * S), bottom = 1490 * S + (top - 545 * S);
+    const bl = bodyLeading();
     let fs = 40 * S * bodyScale(), out = null;
     for (let i = 0; i < 24; i++) {
-      const padX = 26 * S, padY = 18 * S, gap = 26 * S, lh = fs * 1.34;
+      const padX = 26 * S, padY = 18 * S, gap = 26 * S * bl, lh = fs * 1.34 * bl;
       let y = top;
       const items = [];
       st.bubbles.forEach(function (b) {
@@ -1454,7 +1512,7 @@
         y += h + gap;
       });
       out = { items: items, fs: fs, lh: lh, padX: padX, padY: padY, gap: gap, end: y - gap };
-      if (y - gap <= bottom || fs <= 26 * S) break;
+      if (y - gap <= bottom || fs <= (bl > 1 ? 26 * S * 0.75 : 26 * S)) break;
       fs -= 1.5 * S;
     }
     return out;
@@ -1462,7 +1520,7 @@
 
   function drawSekaiLine(ctx, o) {
     const d = dims(), W = d.W, H = d.H, S = d.S;
-    const st = state.sekai.line, tsc = titleScale();
+    const st = state.sekai.line, tsc = titleScale(), tl = titleLeading();
 
     ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, W, H);
@@ -1474,9 +1532,12 @@
       const ts0 = 56 * S * tsc, maxTW = W - 100 * S;
       const f1 = t1 ? fitSize(t1, 900, ts0, maxTW, 'jp', 24 * S) : ts0;
       const f2 = t2 ? fitSize(t2, 900, ts0, maxTW, 'jp', 24 * S) : ts0;
-      const y2 = 108 * S + yTitle + Math.max(88 * S, ts0 * 1.15);
-      if (t1) txt(ctx, t1, W / 2, 108 * S + yTitle, { size: f1, weight: 900, align: 'center', color: title1Color(), lang: 'jp' });
-      if (t2) txt(ctx, t2, W / 2, y2, { size: f2, weight: 900, align: 'center', color: title2Color(), lang: 'jp' });
+      const y1 = 108 * S + yTitle;
+      const y2 = y1 + Math.max(88 * S, ts0 * 1.15) * tl;
+      /* 행간을 크게 올려도 상태바(시계·아이콘)를 침범하지 않게 두 줄을 같이 위로 올려요 */
+      const tOver = t2 ? Math.max(0, (y2 + f2 * 0.28) - 264 * S) : 0;
+      if (t1) txt(ctx, t1, W / 2, y1 - tOver, { size: f1, weight: 900, align: 'center', color: title1Color(), lang: 'jp' });
+      if (t2) txt(ctx, t2, W / 2, y2 - tOver, { size: f2, weight: 900, align: 'center', color: title2Color(), lang: 'jp' });
     }
 
     /* 상태바 */
@@ -1505,6 +1566,7 @@
 
     /* 말풍선 */
     const L = lineBubblesLayout();
+    const lhHalf = (L.lh - L.fs * 1.34) / 2;
     const r = 26 * S;
     ctx.lineJoin = 'round';
     L.items.forEach(function (it) {
@@ -1522,7 +1584,7 @@
         ctx.closePath();
         ctx.fill();
         it.lines.forEach(function (t, i) {
-          txt(ctx, t, x + L.padX, y + L.padY + L.fs * 1.02 + i * L.lh, { size: L.fs, weight: 600, color: '#0E140F', lang: 'jp' });
+          txt(ctx, t, x + L.padX, y + L.padY + L.fs * 1.02 + lhHalf + i * L.lh, { size: L.fs, weight: 600, color: '#0E140F', lang: 'jp' });
         });
         if (String(b.time || '').trim()) {
           txt(ctx, '既読', x - 18 * S, y + it.h - 30 * S, { size: 22 * S, weight: 600, align: 'right', color: '#8E8E93', lang: 'jp' });
@@ -1541,7 +1603,7 @@
         ctx.closePath();
         ctx.fill();
         it.lines.forEach(function (t, i) {
-          txt(ctx, t, x + L.padX, y + L.padY + L.fs * 1.02 + i * L.lh, { size: L.fs, weight: 600, color: bodyColor(), lang: 'jp' });
+          txt(ctx, t, x + L.padX, y + L.padY + L.fs * 1.02 + lhHalf + i * L.lh, { size: L.fs, weight: 600, color: bodyColor(), lang: 'jp' });
         });
         if (String(b.time || '').trim()) {
           txt(ctx, b.time, x + it.w + 16 * S, y + it.h - 6 * S, { size: 22 * S, weight: 600, color: '#8E8E93', lang: 'jp' });
@@ -1555,7 +1617,7 @@
   /* ── 🇯🇵 @sekai__clip — 메시지 카드 ── */
   function drawSekaiMessage(ctx, o) {
     const d = dims(), W = d.W, H = d.H, S = d.S;
-    const st = state.sekai.message, tsc = titleScale(), bsc = bodyScale();
+    const st = state.sekai.message, tsc = titleScale(), bsc = bodyScale(), tl = titleLeading(), bl = bodyLeading();
 
     ctx.fillStyle = '#0A0A0C';
     ctx.fillRect(0, 0, W, H);
@@ -1591,16 +1653,17 @@
       r2.lines.forEach(function (l) { titleLines.push({ text: l, size: r2.size, color: title2Color() }); });
     }
     const maxT = titleLines.reduce(function (m, ln) { return Math.max(m, ln.size); }, 0);
-    const tLH = maxT * 1.18;
+    const tLH = maxT * 1.18 * tl;
     const titleH = titleLines.length ? (titleLines.length - 1) * tLH + maxT : 0;
     const divGap = 46 * S;
     const divGap2 = 62 * S;
     const titleBlockH = titleLines.length ? titleH + divGap + divGap2 + 2 * S : 0;
 
     /* 본문 — 줄 수 제한 없이 들어온 만큼 다 그리고, 넘칠 때만 글씨를 줄여요 */
-    function bodyLayout(fs) {
-      const lh = fs * 1.62;
-      const gap = fs * 0.74;
+    function bodyLayout(fs, sq) {
+      sq = sq == null ? 1 : sq;
+      const lh = fs * 1.62 * bl * sq;
+      const gap = fs * 0.74 * bl * sq;
       const items = [];
       let n = 1;
       body.split('\n').forEach(function (p) {
@@ -1613,24 +1676,40 @@
       let h = 0;
       items.forEach(function (it) { h += it.lines.length * lh + gap; });
       if (items.length) h -= gap;
-      return { items: items, fs: fs, lh: lh, gap: gap, h: h };
+      return { items: items, fs: fs, lh: lh, gap: gap, h: h, sq: sq };
     }
 
     const avail = bottomLimit - topLimit;
+    const padB = Math.max(0, yBody);
     const fsMax = 40 * S * bsc, fsMin = 16 * S;
     let fsB = fsMax;
     let L = bodyLayout(fsB);
     let guard = 0;
-    while (L.h + titleBlockH > avail && fsB - S > fsMin && guard++ < 120) {
+    while (L.h + titleBlockH + padB > avail && fsB - S > fsMin && guard++ < 120) {
       fsB -= S;
       L = bodyLayout(fsB);
     }
-    if (L.h + titleBlockH > avail) { fsB = fsMin; L = bodyLayout(fsMin); }
+    if (L.h + titleBlockH + padB > avail) {
+      /* 가장 작은 글씨에서도 넘치면(행간을 크게 올린 경우 등) 줄 간격을 눌러서
+         워터마크 @sekai__clip(1636)을 절대 침범하지 않게 해요 */
+      fsB = fsMin;
+      L = bodyLayout(fsMin);
+      let sq = 1, g2 = 0;
+      while (L.h + titleBlockH + padB > avail && sq > 0.4 && g2++ < 60) {
+        sq = Math.max(0.4, sq - 0.05);
+        L = bodyLayout(fsMin, sq);
+      }
+    }
 
-    const blockH = Math.min(avail, titleBlockH + L.h);
-    let yTop = (topLimit + bottomLimit - blockH) / 2;
+    const blockH = Math.min(avail - padB, titleBlockH + L.h);
+    let yTop = padB > 0
+      ? topLimit + (avail - padB - blockH) / 2
+      : (topLimit + bottomLimit - blockH) / 2;
     if (!isFinite(yTop)) yTop = topLimit;
     yTop = Math.max(topLimit, yTop);
+    if (yTop + titleBlockH + yBody + L.h > bottomLimit) {
+      yTop = Math.max(topLimit, yTop - (yTop + titleBlockH + yBody + L.h - bottomLimit));
+    }
 
     if (titleLines.length) {
       const gTop = yTop + yTitle;
@@ -1667,7 +1746,8 @@
     if (window.WinnieStudio) {
       window.WinnieStudio.lastMessage = {
         yTop: yTop, titleTop: yTop + yTitle, titleH: titleH, titleBlockH: titleBlockH,
-        bodyTop: yTop + titleBlockH + yBody, bodyBottom: y - (L.items.length ? L.gap : 0), fs: fsB, items: L.items.length
+        bodyTop: yTop + titleBlockH + yBody, bodyBottom: y - (L.items.length ? L.gap : 0), fs: fsB, items: L.items.length,
+        titleLH: tLH, lh: L.lh, gap: L.gap, squeeze: L.sq
       };
     }
 
@@ -1816,6 +1896,12 @@
     });
     $$('#bodySizeQuick button').forEach(function (b) {
       b.classList.toggle('on', Math.round(bodyScale() * 100) === +b.dataset.size);
+    });
+    $$('#titleLeadingQuick button').forEach(function (b) {
+      b.classList.toggle('on', Math.round(titleLeading() * 100) === +b.dataset.size);
+    });
+    $$('#bodyLeadingQuick button').forEach(function (b) {
+      b.classList.toggle('on', Math.round(bodyLeading() * 100) === +b.dataset.size);
     });
   }
 
@@ -2340,6 +2426,9 @@
       state.sekai.message.photo = null;
       state.sekai.message.t1 = ''; state.sekai.message.t2 = ''; state.sekai.message.body = '';
     }
+    /* 새 글은 행간도 기본 100%에서 시작해요 */
+    state.titleLeading = 1;
+    state.bodyLeading = 1;
     syncAll();
     saveState();
     toast('비웠어요');
@@ -2357,7 +2446,7 @@
     if (el.type === 'range') {
       const o = el.closest('.slider') ? el.closest('.slider').querySelector('output') : null;
       if (o) o.textContent = outText(el, v);
-      if (el.dataset.k === 'font.spacing' || el.dataset.k === 'titleScale' || el.dataset.k === 'bodyScale') syncFontUI();
+      if (el.dataset.k === 'font.spacing' || el.dataset.k === 'titleScale' || el.dataset.k === 'bodyScale' || el.dataset.k === 'titleLeading' || el.dataset.k === 'bodyLeading') syncFontUI();
     }
     if (el.dataset.k === 'sekai.line.titleOn') $('#titleBlock').hidden = !v;
     if (el.dataset.k === 'winnie.inset.on') document.body.classList.toggle('inset-on', !!v);
@@ -2453,6 +2542,22 @@
   $$('#bodySizeQuick button').forEach(function (b) {
     b.addEventListener('click', function () {
       state.bodyScale = clamp(+b.dataset.size / 100, 0.6, 1.6);
+      syncFields();
+      render();
+      saveSoon();
+    });
+  });
+  $$('#titleLeadingQuick button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.titleLeading = clamp(+b.dataset.size / 100, 0.7, 1.6);
+      syncFields();
+      render();
+      saveSoon();
+    });
+  });
+  $$('#bodyLeadingQuick button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.bodyLeading = clamp(+b.dataset.size / 100, 0.7, 1.6);
       syncFields();
       render();
       saveSoon();
