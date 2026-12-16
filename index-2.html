@@ -1518,7 +1518,7 @@
     const titleMaxW = W - 144 * S;
     const bodyX = 120 * S;
     const bodyMaxW = 840 * S;
-    const topLimit = 170 * S;
+    const topLimit = 250 * S;         /* 3:4 그리드 안전영역(240) 안쪽부터 */
     const bottomLimit = 1560 * S;      /* 워터마크(1636) 위까지만 */
     const yTitle = posTitle(S), yBody = posBody(S);
 
@@ -1556,7 +1556,7 @@
     }
 
     const avail = bottomLimit - topLimit;
-    const fsMax = 40 * S * sc, fsMin = 20 * S;
+    const fsMax = 40 * S * sc, fsMin = 16 * S;
     let fsB = fsMax;
     let L = bodyLayout(fsB);
     let guard = 0;
@@ -1606,7 +1606,7 @@
     if (window.WinnieStudio) {
       window.WinnieStudio.lastMessage = {
         yTop: yTop, titleTop: yTop + yTitle, titleH: titleH, titleBlockH: titleBlockH,
-        bodyTop: yTop + titleBlockH + yBody, bodyBottom: y, fs: fsB, items: L.items.length
+        bodyTop: yTop + titleBlockH + yBody, bodyBottom: y - (L.items.length ? L.gap : 0), fs: fsB, items: L.items.length
       };
     }
 
