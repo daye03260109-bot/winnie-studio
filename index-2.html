@@ -490,15 +490,15 @@
           <img class="thumb" alt="">
           <button class="mini" type="button" data-clear="simsim.card.photo">지우기</button>
         </div>
-        <div class="row"><label>제목 첫줄 (노란색)</label><input type="text" data-k="simsim.card.t1" placeholder="나도 모르게 쥐는 주먹"></div>
-        <div class="row"><label>제목 둘째줄 (흰색)</label><input type="text" data-k="simsim.card.t2" placeholder="무의식에 드러나는 '진짜 성격'"></div>
+        <div class="row"><label>제목 첫줄</label><input type="text" data-k="simsim.card.t1" placeholder="나도 모르게 쥐는 주먹"></div>
+        <div class="row"><label>제목 둘째줄</label><input type="text" data-k="simsim.card.t2" placeholder="무의식에 드러나는 '진짜 성격'"></div>
         <div class="note">흰 카드 안에 이미지가 잘리지 않고 다 들어가요.</div>
       </div>
 
       <!-- 🎲 simsim · 텍스트 퀴즈 -->
       <div data-show="simsim:quiz">
-        <div class="row"><label>제목 첫줄 (노란색)</label><input type="text" data-k="simsim.quiz.t1" placeholder="성인 10명 중 7명 틀리는"></div>
-        <div class="row"><label>제목 둘째줄 (흰색)</label><input type="text" data-k="simsim.quiz.t2" placeholder="초등 어휘 문제"></div>
+        <div class="row"><label>제목 첫줄</label><input type="text" data-k="simsim.quiz.t1" placeholder="성인 10명 중 7명 틀리는"></div>
+        <div class="row"><label>제목 둘째줄</label><input type="text" data-k="simsim.quiz.t2" placeholder="초등 어휘 문제"></div>
         <div class="row"><label>질문</label><input type="text" data-k="simsim.quiz.q" placeholder="‘무디다’의 반대말은?"></div>
         <div class="row">
           <label>선택지 개수</label>
@@ -538,8 +538,8 @@
           <div class="row"><label>사진 좌우</label>
             <div class="slider"><input type="range" min="0" max="100" step="1" data-scale="100" data-k="simsim.text.offX"><output>50%</output></div></div>
         </details>
-        <div class="row"><label>제목 첫줄 (노란색)</label><input type="text" data-k="simsim.text.t1" placeholder="아무도 몰라주지만"></div>
-        <div class="row"><label>제목 둘째줄 (흰색)</label><input type="text" data-k="simsim.text.t2" placeholder="나를 지치게 하는 8가지 습관"></div>
+        <div class="row"><label>제목 첫줄</label><input type="text" data-k="simsim.text.t1" placeholder="아무도 몰라주지만"></div>
+        <div class="row"><label>제목 둘째줄</label><input type="text" data-k="simsim.text.t2" placeholder="나를 지치게 하는 8가지 습관"></div>
         <div class="row"><label>본문 (줄바꿈으로 줄 나누기)</label><textarea data-k="simsim.text.body" rows="8" placeholder="한 줄에 하나씩 넣으면 읽기 쉬워요"></textarea><div class="note" id="simsimTextFitNote"></div></div>
         <label class="chk"><input type="checkbox" data-k="simsim.text.numbering">1) 2) 3) 번호 붙이기</label>
       </div>
@@ -548,8 +548,8 @@
       <div data-show="sekai:line">
         <label class="chk"><input type="checkbox" data-k="sekai.line.titleOn">위쪽에 제목 넣기</label>
         <div id="titleBlock">
-          <div class="row"><label>제목 첫줄 (노란색)</label><input type="text" data-k="sekai.line.t1" placeholder="このLINE、既読無視された？"></div>
-          <div class="row"><label>제목 둘째줄 (흰색)</label><input type="text" data-k="sekai.line.t2" placeholder="本音が漏れた瞬間"></div>
+          <div class="row"><label>제목 첫줄</label><input type="text" data-k="sekai.line.t1" placeholder="このLINE、既読無視された？"></div>
+          <div class="row"><label>제목 둘째줄</label><input type="text" data-k="sekai.line.t2" placeholder="本音が漏れた瞬間"></div>
         </div>
         <div class="row2">
           <div><label>상대 이름</label><input type="text" data-k="sekai.line.name" placeholder="ハルト"></div>
@@ -583,8 +583,8 @@
           <div class="row"><label>사진 좌우</label>
             <div class="slider"><input type="range" min="0" max="100" step="1" data-scale="100" data-k="sekai.message.offX"><output>50%</output></div></div>
         </details>
-        <div class="row"><label>제목 첫줄 (노란색)</label><input type="text" data-k="sekai.message.t1" placeholder="運気が大きく上がる直前"></div>
-        <div class="row"><label>제목 둘째줄 (흰색)</label><input type="text" data-k="sekai.message.t2" placeholder="必ず現れる6つの前兆"></div>
+        <div class="row"><label>제목 첫줄</label><input type="text" data-k="sekai.message.t1" placeholder="運気が大きく上がる直前"></div>
+        <div class="row"><label>제목 둘째줄</label><input type="text" data-k="sekai.message.t2" placeholder="必ず現れる6つの前兆"></div>
         <div class="row"><label>본문 (줄바꿈으로 줄 나누기)</label><textarea data-k="sekai.message.body" rows="8" placeholder="1行ずつ改行して入れると読みやすくなります"></textarea><div class="note" id="msgFitNote"></div></div>
         <label class="chk"><input type="checkbox" data-k="sekai.message.numbering">1) 2) 3) 번호 붙이기</label>
       </div>
@@ -656,14 +656,26 @@
       </div>
 
       <div class="row">
-        <label>제목 둘째줄 · 본문 색 <span class="sub">제목 두 번째 줄과 본문</span></label>
+        <label>제목 둘째줄 색 <span class="sub">제목 두 번째 줄만</span></label>
         <div class="swatches" id="swTitle2">
           <button class="sw" type="button" data-color="#FFFFFF" style="--c:#FFFFFF" title="흰색 (기본)"></button>
           <button class="sw" type="button" data-color="#FFD43A" style="--c:#FFD43A" title="노랑"></button>
           <button class="sw" type="button" data-color="#121317" style="--c:#121317" title="검정"></button>
           <button class="sw" type="button" data-color="#FF7FAE" style="--c:#FF7FAE" title="코랄"></button>
           <button class="sw" type="button" data-color="#7FCFB6" style="--c:#7FCFB6" title="민트"></button>
-          <label class="sw custom" id="wrapPickTitle2" title="직접 고르기"><input type="color" id="colorPickTitle2" value="#FFFFFF" aria-label="제목 둘째줄·본문 색 직접 고르기"></label>
+          <label class="sw custom" id="wrapPickTitle2" title="직접 고르기"><input type="color" id="colorPickTitle2" value="#FFFFFF" aria-label="제목 둘째줄 색 직접 고르기"></label>
+        </div>
+      </div>
+
+      <div class="row">
+        <label>본문 내용 색 <span class="sub">본문·선택지·말풍선·출처</span></label>
+        <div class="swatches" id="swBody">
+          <button class="sw" type="button" data-color="#FFFFFF" style="--c:#FFFFFF" title="흰색 (기본)"></button>
+          <button class="sw" type="button" data-color="#FFD43A" style="--c:#FFD43A" title="노랑"></button>
+          <button class="sw" type="button" data-color="#121317" style="--c:#121317" title="검정"></button>
+          <button class="sw" type="button" data-color="#FF7FAE" style="--c:#FF7FAE" title="코랄"></button>
+          <button class="sw" type="button" data-color="#7FCFB6" style="--c:#7FCFB6" title="민트"></button>
+          <label class="sw custom" id="wrapPickBody" title="직접 고르기"><input type="color" id="colorPickBody" value="#FFFFFF" aria-label="본문 내용 색 직접 고르기"></label>
         </div>
         <div class="note" id="colorHint"></div>
       </div>
@@ -743,7 +755,7 @@
           <li><b>계정</b>을 고르고 <b>모드</b>를 선택해요.</li>
           <li>사진은 눌러서 넣거나, 끌어놓거나, <b>Ctrl+V</b>로 붙여넣어요.</li>
           <li>글씨를 고치면 미리보기가 바로 바뀌어요. (사진은 미리보기를 끌어서 위아래로)</li>
-          <li><b>4 글씨</b>에서 <b>제목 크기</b>·<b>내용 크기</b>·<b>행간</b>·자간·색·글씨체를 바꿀 수 있어요. 제목 첫줄은 기본 노란색, 제목 둘째줄·본문은 흰색이에요.</li>
+          <li><b>4 글씨</b>에서 <b>제목 크기</b>·<b>내용 크기</b>·<b>행간</b>·자간·색·글씨체를 바꿀 수 있어요. 색은 <b>제목 첫줄</b>·<b>제목 둘째줄</b>·<b>본문 내용</b> 세 가지를 각각 따로 바꿀 수 있어요(기본은 첫줄 노랑, 둘째줄·본문 흰색).</li>
           <li><b>제목 행간</b>·<b>내용 행간</b> 슬라이더로 제목 줄과 본문·선택지·말풍선 줄 사이 간격을 넓히거나 좁힐 수 있어요. (기본 100%)</li>
           <li><b>제목 위치·내용 위치</b> 슬라이더로 제목과 본문을 위아래로 옮길 수 있어요. 되돌릴 때는 <b>위치 초기화</b>.</li>
           <li>본문은 몇 줄을 넣어도 화면 안에 다 들어가게 글씨가 자동으로 맞춰져요.</li>
@@ -814,9 +826,11 @@
     ]
   };
 
-  /* 기본 글씨 색 — 모든 모드에서 제목 첫줄은 노랑, 제목 둘째줄·본문은 흰색 */
+  /* 기본 글씨 색 — 모든 모드에서 제목 첫줄은 노랑, 제목 둘째줄·본문은 흰색.
+     제목 둘째줄과 본문은 서로 다른 값으로 따로 저장해서 하나를 바꿔도 다른 쪽은 그대로예요. */
   const DEF_TITLE1 = '#FFD43A';
   const DEF_TITLE2 = '#FFFFFF';
+  const DEF_BODY = '#FFFFFF';
 
   /* ── 1. 유틸 ───────────────────────────────────────────── */
   const $ = function (s) { return document.querySelector(s); };
@@ -1000,11 +1014,12 @@
 
   /* ── 글씨 색 · 크기 ────────────────────────────────────────
      · 제목 첫줄 색(title1) → 모든 모드에서 제목 첫 번째 줄
-     · 제목 둘째줄 · 본문 색(title2) → 모든 모드에서 제목 두 번째 줄과 본문
+     · 제목 둘째줄 색(title2) → 모든 모드에서 제목 두 번째 줄만 (본문은 절대 안 바뀝니다)
+     · 본문 내용 색(body) → 본문·선택지·질문·말풍선·사진 출처/안내만 (제목 줄은 절대 안 바뀝니다)
      · 제목 크기(titleScale)는 제목 줄만, 내용 크기(bodyScale)는 본문·선택지·출처만 */
   function title1Color() { return state.font.title1 || DEF_TITLE1; }
   function title2Color() { return state.font.title2 || DEF_TITLE2; }
-  function bodyColor() { return state.font.title2 || DEF_TITLE2; }
+  function bodyColor() { return state.font.body || DEF_BODY; }
   function titleScale() { return clamp(+state.titleScale || 1, 0.6, 1.6); }
   function bodyScale() { return clamp(+state.bodyScale || 1, 0.6, 1.6); }
   /* 행간 — 100%(1)면 기존 줄 간격 그대로, 값만큼 줄 사이 간격을 넓히거나 좁혀요 */
@@ -1036,7 +1051,7 @@
       bodyLeading: 1,
       safe: false,
       pos: { title: 0, body: 0 },
-      font: { title1: '', title2: '', spacing: 0, family: 'pretendard' },
+      font: { title1: '', title2: '', body: '', spacing: 0, family: 'pretendard' },
       winnie: {
         photo: null, imgName: '',
         l1: '"드라마 찍더니 진짜 사귀네"',
@@ -1129,9 +1144,11 @@
       out.font = out.font || {};
       if (!FONTS[out.font.family]) out.font.family = 'pretendard';
       out.font.spacing = clamp(+out.font.spacing || 0, -4, 10);
-      /* 예전 ‘글씨 색’·‘노란 강조줄 색’은 헷갈려서 없앴어요 → 항상 새 기본 색(첫줄 노랑·둘째줄 흰색)에서 시작 */
+      /* 예전 ‘글씨 색’·‘노란 강조줄 색’은 헷갈려서 없앴어요 → 항상 새 기본 색(첫줄 노랑·둘째줄 흰색·본문 흰색)에서 시작 */
       out.font.title1 = /^#[0-9a-f]{6}$/i.test(out.font.title1 || '') ? out.font.title1 : '';
       out.font.title2 = /^#[0-9a-f]{6}$/i.test(out.font.title2 || '') ? out.font.title2 : '';
+      /* 본문 색은 v9에서 생겼어요 — 예전 저장값에는 없으니 기본 흰색부터 시작(제목 둘째줄 색과 분리) */
+      out.font.body = /^#[0-9a-f]{6}$/i.test(out.font.body || '') ? out.font.body : '';
       delete out.font.color; delete out.font.accent; delete out.font.unify;
       /* 예전 단일 ‘글씨 크기’(scale)만 있으면 제목·내용 크기 둘 다에 그대로 이어 받아요 */
       if (!s || s.titleScale === undefined) out.titleScale = (s && s.scale != null) ? s.scale : 1;
@@ -2070,20 +2087,25 @@
 
   function syncFontUI() {
     const f = state.font;
-    const c1 = title1Color().toUpperCase(), c2 = title2Color().toUpperCase();
+    const c1 = title1Color().toUpperCase(), c2 = title2Color().toUpperCase(), c3 = bodyColor().toUpperCase();
     $$('#swTitle1 [data-color]').forEach(function (b) {
       b.classList.toggle('on', (b.dataset.color || '').toUpperCase() === c1);
     });
     $$('#swTitle2 [data-color]').forEach(function (b) {
       b.classList.toggle('on', (b.dataset.color || '').toUpperCase() === c2);
     });
+    $$('#swBody [data-color]').forEach(function (b) {
+      b.classList.toggle('on', (b.dataset.color || '').toUpperCase() === c3);
+    });
     $$('#fontChips [data-font]').forEach(function (b) { b.classList.toggle('on', b.dataset.font === f.family); });
-    const p1 = $('#colorPickTitle1'), p2 = $('#colorPickTitle2');
-    const w1 = $('#wrapPickTitle1'), w2 = $('#wrapPickTitle2');
+    const p1 = $('#colorPickTitle1'), p2 = $('#colorPickTitle2'), p3 = $('#colorPickBody');
+    const w1 = $('#wrapPickTitle1'), w2 = $('#wrapPickTitle2'), w3 = $('#wrapPickBody');
     if (p1) p1.value = title1Color();
     if (p2) p2.value = title2Color();
+    if (p3) p3.value = bodyColor();
     if (w1) { w1.classList.toggle('picked', !!f.title1); w1.style.setProperty('--c', title1Color()); }
     if (w2) { w2.classList.toggle('picked', !!f.title2); w2.style.setProperty('--c', title2Color()); }
+    if (w3) { w3.classList.toggle('picked', !!f.body); w3.style.setProperty('--c', bodyColor()); }
     const fd = FONTS[f.family] || FONTS.pretendard;
     const sp = +f.spacing || 0;
     $('#fontNameEm').textContent = fd.label + (sp ? ' · 자간 ' + (sp > 0 ? '+' : '') + sp : '');
@@ -2152,8 +2174,10 @@
     const ch = $('#colorHint');
     if (ch) {
       ch.textContent = cur === 'sekai:line'
-        ? '제목 첫줄 색은 위쪽 제목 첫줄, 제목 둘째줄·본문 색은 둘째줄과 말풍선(상대)에 들어가요. 색을 바꾸면 ‘위쪽에 제목 넣기’가 자동으로 켜져요.'
-        : '제목 첫줄 색 → 제목 첫 번째 줄 · 제목 둘째줄·본문 색 → 제목 두 번째 줄과 본문';
+        ? '제목 첫줄·둘째줄 색은 위쪽 제목 줄에, 본문 내용 색은 상대 말풍선 글씨에 들어가요. 내 말풍선(초록)은 초록 바탕에 맞춘 어두운 글씨로 고정돼요. 제목 색을 바꾸면 ‘위쪽에 제목 넣기’가 자동으로 켜져요.'
+        : cur === 'simsim:card'
+          ? '제목 첫줄·둘째줄 색은 위쪽 제목 두 줄에 들어가요. 이 모드는 카드 안에 본문 글씨가 없어서 본문 내용 색이 바뀔 곳은 없어요.'
+          : '제목 첫줄 색 → 제목 첫 번째 줄 · 제목 둘째줄 색 → 제목 두 번째 줄 · 본문 내용 색 → 본문·선택지·출처. 세 가지가 서로 따로 바뀌어요.';
     }
     $('#brandSub').textContent = ACC[state.account].handle + ' · ' + mName;
     $('#aiModeName').textContent = ACC[state.account].handle + ' · ' + mName;
@@ -2662,6 +2686,10 @@
     /* 새 글은 행간도 기본 100%에서 시작해요 */
     state.titleLeading = 1;
     state.bodyLeading = 1;
+    /* 새 글은 글씨 색도 기본값(첫줄 노랑 · 둘째줄 흰색 · 본문 흰색)에서 시작해요 */
+    state.font.title1 = '';
+    state.font.title2 = '';
+    state.font.body = '';
     syncAll();
     saveState();
     toast('비웠어요');
@@ -2751,10 +2779,12 @@
     });
   }
   bindColorSwatches('#swTitle1', 'title1', '제목 첫줄 색');
-  bindColorSwatches('#swTitle2', 'title2', '제목 둘째줄·본문 색');
+  bindColorSwatches('#swTitle2', 'title2', '제목 둘째줄 색');
+  bindColorSwatches('#swBody', 'body', '본문 내용 색');
   ['input', 'change'].forEach(function (ev) {
     $('#colorPickTitle1').addEventListener(ev, function () { applyFont({ title1: this.value }); });
     $('#colorPickTitle2').addEventListener(ev, function () { applyFont({ title2: this.value }); });
+    $('#colorPickBody').addEventListener(ev, function () { applyFont({ body: this.value }); });
   });
   $('#posReset').addEventListener('click', function () {
     state.pos.title = 0;
