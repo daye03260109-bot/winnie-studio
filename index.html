@@ -20,8 +20,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@700;800;900&family=Noto+Sans+JP:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Noto+Serif+KR:wght@600;700;900&family=Jua&family=Black+Han+Sans&family=Noto+Serif+JP:wght@600;700&display=swap">
 
 <style>
+  @font-face{
+    font-family:"Gmarket Sans";font-style:normal;font-weight:500;font-display:swap;
+    src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff") format("woff");
+  }
+  @font-face{
+    font-family:"Gmarket Sans";font-style:normal;font-weight:700;font-display:swap;
+    src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff") format("woff");
+  }
   :root{
     --bg:#FFFAF7;
     --card:#FFFFFF;
@@ -316,6 +325,51 @@
     .accounts .acc b{font-size:11.5px}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+  /* ── 글씨 도구 ── */
+  .row > label .sub{font-weight:700;font-size:11px;color:var(--sub);margin-left:5px}
+  .quick{display:flex;gap:6px;margin-top:8px}
+  .quick button{flex:1;padding:7px 4px;border-radius:10px;background:#FBF4F9;border:1px solid #F2E7F1;font-size:11.5px;font-weight:800;color:#8A8090}
+  .quick button.on{background:#fff;border-color:#FFB7D0;color:#C4507F;box-shadow:var(--shadow-sm)}
+  .swatches{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:34px}
+  .sw{width:30px;height:30px;border-radius:50%;background:var(--c,#fff);border:2px solid #fff;box-shadow:0 0 0 1.5px #E3D3E2,0 2px 6px rgba(190,140,170,.18);transition:.12s}
+  .sw.on{box-shadow:0 0 0 2.5px #FF8FB6,0 3px 9px rgba(255,150,190,.45)}
+  .sw.reset{width:auto;height:30px;padding:0 11px;border-radius:99px;background:#FBF4F9;box-shadow:none;border:1.5px solid #F0E6F0;font-size:11px;font-weight:800;color:#8A8090}
+  .sw.reset.on{border-color:#FFB7D0;color:#C4507F;background:#fff;box-shadow:0 0 0 2px rgba(255,143,182,.35)}
+  .sw.custom{display:grid;place-items:center;overflow:hidden;background:conic-gradient(from 0deg,#FF9EC3,#FFE28A,#A9F0D1,#A9DAFF,#D9B6FF,#FF9EC3)}
+  .sw.custom input{width:46px;height:46px;border:0;padding:0;background:none;opacity:0;cursor:pointer}
+  .fonts{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+  .fonts button{padding:9px 4px;border-radius:11px;background:#FBF4F9;border:1.5px solid transparent;font-size:11.5px;font-weight:800;color:#8A8090;white-space:nowrap;transition:.12s}
+  .fonts button.on{background:#fff;border-color:#FFB7D0;color:#C4507F;box-shadow:var(--shadow-sm)}
+
+  /* ── 미리보기 확대 버튼 · 확대 창 ── */
+  .board-wrap{position:relative;display:flex;justify-content:center;max-width:100%;margin:0 auto}
+  .zoom-open{
+    position:absolute;right:8px;top:8px;z-index:5;
+    background:rgba(22,18,26,.62);color:#fff;border:1px solid rgba(255,255,255,.38);
+    border-radius:99px;padding:7px 12px;font-size:11.5px;font-weight:800;
+    backdrop-filter:blur(6px);box-shadow:0 4px 12px rgba(0,0,0,.25);
+  }
+  .zoom-open:active{transform:scale(.96)}
+  .zoom{
+    position:fixed;inset:0;z-index:120;background:#0B0910;
+    display:flex;flex-direction:column;gap:8px;
+    padding:calc(9px + env(safe-area-inset-top)) 10px calc(11px + env(safe-area-inset-bottom));
+  }
+  .zoom-bar{display:flex;align-items:center;gap:8px;color:#fff}
+  .zoom-info{font-size:12px;font-weight:800;color:rgba(255,255,255,.72);flex:1;font-variant-numeric:tabular-nums}
+  .zoom-btn{
+    background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.26);
+    border-radius:11px;padding:9px 14px;font-size:12.5px;font-weight:900;min-width:62px;
+  }
+  .zoom-btn:active{transform:scale(.96)}
+  .zoom-btn.x{padding:9px 13px;min-width:0}
+  .zoom-stage{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;border-radius:14px}
+  .zoom-stage img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;border-radius:10px;background:#0A0A0C;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+  .zoom-stage.actual{display:block;overflow:auto}
+  .zoom-stage.actual img{max-width:none;max-height:none;width:1080px;height:auto;border-radius:0;margin:0 auto}
+  .zoom-hint{font-size:11px;color:rgba(255,255,255,.55);text-align:center;line-height:1.4}
+  body.zooming{overflow:hidden}
 </style>
 </head>
 <body>
@@ -332,7 +386,10 @@
 
   <!-- ─────────── 미리보기 · 저장 ─────────── -->
   <section class="stage">
-    <canvas id="board" width="1080" height="1920"></canvas>
+    <div class="board-wrap">
+      <canvas id="board" width="1080" height="1920"></canvas>
+      <button class="zoom-open" type="button" id="btnZoom" aria-label="미리보기 크게 보기">🔎 확대</button>
+    </div>
     <div class="stage-actions">
       <button class="btn-save" type="button" id="btnPng">PNG 저장 <small id="pngSize">1080×1920</small></button>
       <button class="btn-ghost" type="button" id="btnCopyText">문구 복사</button>
@@ -489,9 +546,62 @@
 
     <!-- 4 글씨 -->
     <div class="card">
-      <h2><span class="num">4</span> 글씨 크기</h2>
-      <div class="slider"><input type="range" min="85" max="120" data-scale="100" data-k="scale"><output>100%</output></div>
-      <div class="note">제목·본문이 같이 커지고 작아져요.</div>
+      <h2><span class="num">4</span> 글씨 <em id="fontNameEm">프리텐다드</em></h2>
+
+      <div class="row">
+        <label>글씨 크기 <span class="sub">제목·본문이 같이 커져요</span></label>
+        <div class="slider"><input type="range" min="70" max="150" step="1" data-scale="100" data-k="scale"><output>100%</output></div>
+        <div class="quick" id="sizeQuick">
+          <button type="button" data-size="90">90%</button>
+          <button type="button" data-size="100">100%</button>
+          <button type="button" data-size="115">115%</button>
+          <button type="button" data-size="130">130%</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <label>글씨 자간 <span class="sub">+ 넓게 · − 좁게</span></label>
+        <div class="slider"><input type="range" min="-4" max="10" step="0.5" data-unit="px" data-k="font.spacing"><output>0px</output></div>
+      </div>
+
+      <div class="row">
+        <label>글씨 색</label>
+        <div class="swatches" id="swMain">
+          <button class="sw reset" type="button" data-color="" title="계정 기본 색">기본</button>
+          <button class="sw" type="button" data-color="#FFFFFF" style="--c:#FFFFFF" title="흰색"></button>
+          <button class="sw" type="button" data-color="#FFD43A" style="--c:#FFD43A" title="노랑"></button>
+          <button class="sw" type="button" data-color="#121317" style="--c:#121317" title="검정"></button>
+          <button class="sw" type="button" data-color="#FF7FAE" style="--c:#FF7FAE" title="코랄"></button>
+          <button class="sw" type="button" data-color="#7FCFB6" style="--c:#7FCFB6" title="민트"></button>
+          <label class="sw custom" title="직접 고르기"><input type="color" id="colorPickMain" value="#FFFFFF" aria-label="글씨 색 직접 고르기"></label>
+        </div>
+      </div>
+
+      <div class="row">
+        <label>노란 강조줄 색</label>
+        <div class="swatches" id="swAccent">
+          <button class="sw reset" type="button" data-color="" title="계정 기본 색">기본</button>
+          <button class="sw" type="button" data-color="#FFFFFF" style="--c:#FFFFFF" title="흰색"></button>
+          <button class="sw" type="button" data-color="#FFD43A" style="--c:#FFD43A" title="노랑"></button>
+          <button class="sw" type="button" data-color="#121317" style="--c:#121317" title="검정"></button>
+          <button class="sw" type="button" data-color="#FF7FAE" style="--c:#FF7FAE" title="코랄"></button>
+          <button class="sw" type="button" data-color="#7FCFB6" style="--c:#7FCFB6" title="민트"></button>
+          <label class="sw custom" title="직접 고르기"><input type="color" id="colorPickAccent" value="#FFD43A" aria-label="강조줄 색 직접 고르기"></label>
+        </div>
+      </div>
+
+      <div class="row">
+        <label>글씨체</label>
+        <div class="fonts" id="fontChips">
+          <button type="button" data-font="pretendard" class="on">프리텐다드</button>
+          <button type="button" data-font="notosans">본고딕</button>
+          <button type="button" data-font="gmarket">진고딕</button>
+          <button type="button" data-font="serif">본명조</button>
+          <button type="button" data-font="jua">주아</button>
+          <button type="button" data-font="blackhan">검은고딕</button>
+        </div>
+        <div class="note">글씨체를 바꾸면 1초쯤 뒤에 미리보기에 적용돼요. 일본어 계정은 일본어 글씨체로 자동 대체돼요.</div>
+      </div>
     </div>
 
     <!-- 5 AI -->
@@ -539,6 +649,8 @@
           <li><b>계정</b>을 고르고 <b>모드</b>를 선택해요.</li>
           <li>사진은 눌러서 넣거나, 끌어놓거나, <b>Ctrl+V</b>로 붙여넣어요.</li>
           <li>글씨를 고치면 미리보기가 바로 바뀌어요. (사진은 미리보기를 끌어서 위아래로)</li>
+          <li><b>4 글씨</b>에서 크기·자간·색·글씨체를 바꿀 수 있어요.</li>
+          <li>미리보기를 누르거나 <b>🔎 확대</b>를 누르면 크게 볼 수 있어요.</li>
           <li><b>PNG 저장</b>을 누르면 1080px 원본으로 내려받아요.</li>
           <li>AI로 문구·캡션을 한 번에 채울 수도 있어요.</li>
         </ol>
@@ -550,6 +662,17 @@
 </main>
 
 <div class="toast" id="toast"></div>
+
+<div class="zoom" id="zoomModal" hidden role="dialog" aria-modal="true" aria-label="미리보기 확대">
+  <div class="zoom-bar">
+    <span class="zoom-info" id="zoomInfo">1080 × 1920</span>
+    <button class="zoom-btn" type="button" id="zoomToggle">1:1</button>
+    <button class="zoom-btn x" type="button" id="zoomClose" aria-label="닫기">✕</button>
+  </div>
+  <div class="zoom-stage" id="zoomStage"><img id="zoomImg" alt="만든 이미지 미리보기"></div>
+  <div class="zoom-hint">‘1:1’을 누른 뒤 그림을 끌어서 옮겨 볼 수 있어요 · 바깥을 누르면 닫혀요</div>
+</div>
+
 <input type="file" id="filePick" accept="image/*" hidden>
 
 <script>
@@ -566,8 +689,15 @@
   const STORE_KEY = 'winnie_studio_v2';
   const AI_KEY = 'winnie_studio_ai_v2';
 
-  const FONT_KO = '"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
-  const FONT_JP = '"M PLUS 1p","Noto Sans JP","Pretendard","Malgun Gothic",sans-serif';
+  /* 글씨체 목록 — 한국어 글씨체 · 일본어 대체 글씨체 */
+  const FONTS = {
+    pretendard: { label: '프리텐다드', ko: 'Pretendard', jp: 'M PLUS 1p', weights: [700, 900] },
+    notosans:   { label: '본고딕',     ko: 'Noto Sans KR', jp: 'Noto Sans JP', weights: [700, 900] },
+    gmarket:    { label: '진고딕',     ko: 'Gmarket Sans', jp: 'M PLUS 1p', weights: [700] },
+    serif:      { label: '본명조',     ko: 'Noto Serif KR', jp: 'Noto Serif JP', weights: [700, 900] },
+    jua:        { label: '주아',        ko: 'Jua', jp: 'M PLUS 1p', weights: [400] },
+    blackhan:   { label: '검은고딕',    ko: 'Black Han Sans', jp: 'M PLUS 1p', weights: [400] }
+  };
 
   const ACC = {
     winnie: { handle: '@winnie__zip', file: 'winniezip', lang: 'ko', accent: '#FFD43A', sub: '연예·드라마 이슈' },
@@ -610,16 +740,53 @@
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
-  function setFont(ctx, weight, size, lang) {
-    const fam = (lang === 'jp') ? FONT_JP : FONT_KO;
-    ctx.font = weight + ' ' + Math.max(8, Math.round(size)) + 'px ' + fam;
-    if ('letterSpacing' in ctx) {
-      ctx.letterSpacing = ((lang === 'jp' ? -0.008 : -0.018) * size).toFixed(2) + 'px';
-    }
+  /* ── 글씨체 · 자간 렌더링 ─────────────────────────────────
+     · 자간을 건드리지 않았을 때는 기존 방식(ctx.letterSpacing) 그대로 그려요.
+     · 자간을 바꿨을 때나 letterSpacing 미지원 브라우저에서는 글자 하나씩
+       직접 그려서 미리보기와 저장 PNG가 똑같이 나오게 해요. */
+  const LS_OK = (function () { try { return 'letterSpacing' in mctx; } catch (e) { return false; } })();
+
+  function famOf(lang) {
+    const f = FONTS[state.font.family] || FONTS.pretendard;
+    if (lang === 'jp') return '"' + f.jp + '","Noto Sans JP","M PLUS 1p","Pretendard","Apple SD Gothic Neo",sans-serif';
+    return '"' + f.ko + '","Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
   }
+  function baseTrack(lang, size) { return (lang === 'jp' ? -0.008 : -0.018) * size; }
+  function userTrack(size) { return (+(state.font.spacing) || 0) * (size / 84); }
+  function needsManual(size) { return !LS_OK || (+state.font.spacing || 0) !== 0; }
+
+  function setFont(ctx, weight, size, lang, track) {
+    ctx.font = weight + ' ' + Math.max(8, Math.round(size)) + 'px ' + famOf(lang);
+    if (LS_OK) ctx.letterSpacing = (track == null ? baseTrack(lang, size) : track).toFixed(2) + 'px';
+  }
+
+  const mcCache = new Map();
   function tw(text, weight, size, lang) {
-    setFont(mctx, weight, size, lang);
-    return mctx.measureText(String(text == null ? '' : text)).width;
+    const s = String(text == null ? '' : text);
+    if (!s) return 0;
+    /* 글씨체가 아직 안 내려온 상태에서 잰 값은 버려야 해요 */
+    const canCache = !document.fonts || document.fonts.status === 'loaded';
+    const key = weight + '|' + Math.round(size) + '|' + lang + '|' + state.font.family + '|' + state.font.spacing + '|' + (LS_OK ? 1 : 0) + '|' + s;
+    if (canCache) {
+      const hit = mcCache.get(key);
+      if (hit != null) return hit;
+    }
+    let w = 0;
+    if (!needsManual(size)) {
+      setFont(mctx, weight, size, lang);
+      w = mctx.measureText(s).width;
+    } else {
+      setFont(mctx, weight, size, lang, 0);
+      const tr = baseTrack(lang, size) + userTrack(size);
+      let n = 0;
+      for (const ch of s) { w += mctx.measureText(ch).width; n++; }
+      w = Math.max(0, w + tr * Math.max(0, n - 1));
+    }
+    if (canCache) {
+      if (mcCache.size > 8000) mcCache.clear();
+      mcCache.set(key, w);
+    }
+    return w;
   }
   function rrect(ctx, x, y, w, h, r) {
     r = Math.max(0, Math.min(r, h / 2, w / 2));
@@ -635,9 +802,9 @@
   function txt(ctx, text, x, y, o) {
     o = o || {};
     if (text == null || text === '') return;
+    const s = String(text), size = o.size, lang = o.lang, weight = o.weight || 900;
+    const align = o.align || 'left';
     ctx.save();
-    setFont(ctx, o.weight || 900, o.size, o.lang);
-    ctx.textAlign = o.align || 'left';
     ctx.textBaseline = o.baseline || 'alphabetic';
     if (o.shadow) {
       ctx.shadowColor = 'rgba(0,0,0,' + (o.shadowAlpha == null ? 0.6 : o.shadowAlpha) + ')';
@@ -645,19 +812,35 @@
       ctx.shadowOffsetY = o.oy || 6;
     }
     ctx.fillStyle = o.color || '#fff';
-    ctx.fillText(String(text), x, y);
+    if (!needsManual(size)) {
+      setFont(ctx, weight, size, lang);
+      ctx.textAlign = align;
+      ctx.fillText(s, x, y);
+    } else {
+      const tr = baseTrack(lang, size) + userTrack(size);
+      setFont(ctx, weight, size, lang, 0);
+      ctx.textAlign = 'left';
+      const chars = Array.from(s);
+      const ws = new Array(chars.length);
+      let total = 0;
+      for (let i = 0; i < chars.length; i++) { ws[i] = ctx.measureText(chars[i]).width; total += ws[i]; }
+      total += tr * Math.max(0, chars.length - 1);
+      let cx = x;
+      if (align === 'center') cx -= total / 2;
+      else if (align === 'right' || align === 'end') cx -= total;
+      for (let i = 0; i < chars.length; i++) { ctx.fillText(chars[i], cx, y); cx += ws[i] + tr; }
+    }
     ctx.restore();
   }
   /** 글자 단위로 줄바꿈. 띄어쓰기가 있으면 그 자리에서 끊는다. */
   function wrapText(text, weight, size, maxW, lang) {
-    setFont(mctx, weight, size, lang);
     const out = [];
     String(text == null ? '' : text).replace(/\r/g, '').split('\n').forEach(function (par) {
       if (!par) { out.push(''); return; }
       let line = '';
       for (const ch of par) {
         const cand = line + ch;
-        if (!line || mctx.measureText(cand).width <= maxW) { line = cand; continue; }
+        if (!line || tw(cand, weight, size, lang) <= maxW) { line = cand; continue; }
         const sp = line.lastIndexOf(' ');
         if (sp > 0 && sp > line.length * 0.5 && ch !== ' ') {
           out.push(line.slice(0, sp).replace(/\s+$/, ''));
@@ -675,11 +858,7 @@
   function fitSize(text, weight, size, maxW, lang, min) {
     let s = size;
     min = min || 20;
-    setFont(mctx, weight, s, lang);
-    while (s > min && mctx.measureText(String(text)).width > maxW) {
-      s -= 2;
-      setFont(mctx, weight, s, lang);
-    }
+    while (s > min && tw(String(text), weight, s, lang) > maxW) s -= 2;
     return s;
   }
   function drawCover(ctx, img, x, y, w, h, zoom, off) {
@@ -701,6 +880,19 @@
     ctx.restore();
   }
 
+  /* ── 글씨 색 ────────────────────────────────────────────── */
+  function mainColor(def) { return state.font.color || def; }
+  function accentColor(def) { return state.font.accent || def; }
+  function contrastInk(hex) {
+    const h = String(hex || '').replace('#', '');
+    if (h.length !== 6) return '#14161A';
+    const r = parseInt(h.slice(0, 2), 16) / 255;
+    const g = parseInt(h.slice(2, 4), 16) / 255;
+    const b = parseInt(h.slice(4, 6), 16) / 255;
+    const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    return lum > 0.55 ? '#14161A' : '#FFFFFF';
+  }
+
   /* ── 2. 상태 ───────────────────────────────────────────── */
   function defaultState() {
     return {
@@ -709,6 +901,7 @@
       format: 'reels',
       scale: 1,
       safe: false,
+      font: { color: '', accent: '', spacing: 0, family: 'pretendard' },
       winnie: {
         photo: null, imgName: '',
         l1: '"드라마 찍더니 진짜 사귀네"',
@@ -782,6 +975,12 @@
       out.winnie.inset.side = out.winnie.inset.side === 'right' ? 'right' : 'left';
       out.simsim.quiz.n = clamp(+out.simsim.quiz.n || 4, 2, 4);
       out.sekai.line.bubbles = (out.sekai.line.bubbles || []).slice(0, 6);
+      out.font = out.font || {};
+      if (!FONTS[out.font.family]) out.font.family = 'pretendard';
+      out.font.spacing = clamp(+out.font.spacing || 0, -4, 10);
+      out.font.color = /^#[0-9a-f]{6}$/i.test(out.font.color || '') ? out.font.color : '';
+      out.font.accent = /^#[0-9a-f]{6}$/i.test(out.font.accent || '') ? out.font.accent : '';
+      out.scale = clamp(+out.scale || 1, 0.7, 1.5);
       return out;
     } catch (e) { return null; }
   }
@@ -795,7 +994,7 @@
     try {
       localStorage.setItem(STORE_KEY, JSON.stringify({
         account: state.account, mode: state.mode, format: state.format,
-        scale: state.scale, safe: state.safe,
+        scale: state.scale, safe: state.safe, font: state.font,
         winnie: state.winnie, simsim: state.simsim, sekai: state.sekai,
         ai: { key: state.ai.key, model: state.ai.model, src: state.ai.src }
       }));
@@ -860,7 +1059,7 @@
     if (l1) {
       const s1 = fitSize(l1, 900, 84 * S * sc, maxW, 'ko');
       txt(ctx, l1, W / 2, 1233 * S + yOff + s1 * 0.78, {
-        size: s1, weight: 900, align: 'center', color: '#FFD43A',
+        size: s1, weight: 900, align: 'center', color: accentColor('#FFD43A'),
         shadow: true, blur: 16, oy: 6, lang: 'ko'
       });
     }
@@ -878,7 +1077,7 @@
       const lh = s2 * 1.18;
       lines.forEach(function (t, i) {
         txt(ctx, t, W / 2, 1331 * S + yOff + s2 * 0.78 + i * lh, {
-          size: s2, weight: 900, align: 'center', color: '#FFFFFF',
+          size: s2, weight: 900, align: 'center', color: mainColor('#FFFFFF'),
           shadow: true, blur: 16, oy: 6, lang: 'ko'
         });
       });
@@ -916,7 +1115,8 @@
       ctx.restore();
 
       drawCoverRounded(ctx, ins.img, x, y, w, h, 22 * S, 1, 0.5);
-      ctx.strokeStyle = '#FFD43A';
+      const insAccent = accentColor('#FFD43A');
+      ctx.strokeStyle = insAccent;
       ctx.lineWidth = 4 * S;
       rrect(ctx, x, y, w, h, 22 * S);
       ctx.stroke();
@@ -926,10 +1126,10 @@
         const fs = 24 * S, pad = 16 * S, bh = 50 * S;
         const bw = tw(bt, 800, fs, 'ko') + pad * 2;
         const bx = x, by = y - bh - 12 * S;
-        ctx.fillStyle = '#FFD43A';
+        ctx.fillStyle = insAccent;
         rrect(ctx, bx, by, bw, bh, 10 * S);
         ctx.fill();
-        txt(ctx, bt, bx + pad, by + bh / 2, { size: fs, weight: 800, color: '#14161A', baseline: 'middle', lang: 'ko' });
+        txt(ctx, bt, bx + pad, by + bh / 2, { size: fs, weight: 800, color: contrastInk(insAccent), baseline: 'middle', lang: 'ko' });
       }
     }
 
@@ -947,11 +1147,11 @@
     const t2 = String(st.t2 || '').trim();
     if (t1) {
       const s = fitSize(t1, 900, 86 * S * sc, maxW, 'ko');
-      txt(ctx, t1, W / 2, 282 * S + s * 0.80, { size: s, weight: 900, align: 'center', color: '#FFFFFF', lang: 'ko' });
+      txt(ctx, t1, W / 2, 282 * S + s * 0.80, { size: s, weight: 900, align: 'center', color: mainColor('#FFFFFF'), lang: 'ko' });
     }
     if (t2) {
       const s = fitSize(t2, 900, 94 * S * sc, maxW, 'ko');
-      txt(ctx, t2, W / 2, 389 * S + s * 0.80, { size: s, weight: 900, align: 'center', color: '#FFD43A', lang: 'ko' });
+      txt(ctx, t2, W / 2, 389 * S + s * 0.80, { size: s, weight: 900, align: 'center', color: accentColor('#FFD43A'), lang: 'ko' });
     }
 
     const card = { x: 40 * S, y: 505 * S, w: 1000 * S, h: 980 * S, r: 36 * S };
@@ -999,11 +1199,11 @@
     const t2 = String(st.t2 || '').trim();
     if (t1) {
       const s = fitSize(t1, 900, 86 * S * sc, maxW, 'ko');
-      txt(ctx, t1, W / 2, 282 * S + s * 0.80, { size: s, weight: 900, align: 'center', color: '#FFFFFF', lang: 'ko' });
+      txt(ctx, t1, W / 2, 282 * S + s * 0.80, { size: s, weight: 900, align: 'center', color: mainColor('#FFFFFF'), lang: 'ko' });
     }
     if (t2) {
       const s = fitSize(t2, 900, 94 * S * sc, maxW, 'ko');
-      txt(ctx, t2, W / 2, 389 * S + s * 0.80, { size: s, weight: 900, align: 'center', color: '#FFD43A', lang: 'ko' });
+      txt(ctx, t2, W / 2, 389 * S + s * 0.80, { size: s, weight: 900, align: 'center', color: accentColor('#FFD43A'), lang: 'ko' });
     }
 
     /* 질문 */
@@ -1014,7 +1214,7 @@
       const lines = wrapText(q, 800, qs, 900 * S, 'ko');
       const lh = qs * 1.3;
       lines.forEach(function (t, i) {
-        txt(ctx, t, W / 2, y + i * lh + qs * 0.8, { size: qs, weight: 800, align: 'center', color: '#FFFFFF', lang: 'ko' });
+        txt(ctx, t, W / 2, y + i * lh + qs * 0.8, { size: qs, weight: 800, align: 'center', color: mainColor('#FFFFFF'), lang: 'ko' });
       });
       y += lines.length * lh + 26 * S;
     }
@@ -1044,7 +1244,7 @@
       txt(ctx, String(i + 1), cxc, cyc, { size: 26 * S, weight: 800, align: 'center', baseline: 'middle', color: '#FFFFFF', lang: 'ko' });
 
       const ts = fitSize(label, 700, 48 * S * sc, bw - 130 * S, 'ko');
-      txt(ctx, label, bx + 96 * S, cyc, { size: ts, weight: 700, baseline: 'middle', color: '#FFFFFF', lang: 'ko' });
+      txt(ctx, label, bx + 96 * S, cyc, { size: ts, weight: 700, baseline: 'middle', color: mainColor('#FFFFFF'), lang: 'ko' });
     }
     y += n * (bh + gap);
 
@@ -1052,7 +1252,7 @@
     const ft = String(st.footer || '').trim();
     if (ft) {
       const fs = fitSize(ft, 900, 52 * S * sc, 900 * S, 'ko');
-      txt(ctx, ft, W / 2, y + 74 * S, { size: fs, weight: 900, align: 'center', color: '#FFD43A', lang: 'ko' });
+      txt(ctx, ft, W / 2, y + 74 * S, { size: fs, weight: 900, align: 'center', color: accentColor('#FFD43A'), lang: 'ko' });
     }
 
     txt(ctx, ACC.simsim.handle, W - 55 * S, 1561 * S, {
@@ -1154,8 +1354,8 @@
     /* 위쪽 제목(선택) */
     if (st.titleOn) {
       const t1 = String(st.t1 || '').trim(), t2 = String(st.t2 || '').trim();
-      if (t1) txt(ctx, t1, W / 2, 108 * S, { size: 56 * S * sc, weight: 900, align: 'center', color: '#FFFFFF', lang: 'jp' });
-      if (t2) txt(ctx, t2, W / 2, 196 * S, { size: 56 * S * sc, weight: 900, align: 'center', color: '#FFE600', lang: 'jp' });
+      if (t1) txt(ctx, t1, W / 2, 108 * S, { size: 56 * S * sc, weight: 900, align: 'center', color: mainColor('#FFFFFF'), lang: 'jp' });
+      if (t2) txt(ctx, t2, W / 2, 196 * S, { size: 56 * S * sc, weight: 900, align: 'center', color: accentColor('#FFE600'), lang: 'jp' });
     }
 
     /* 상태바 */
@@ -1286,11 +1486,11 @@
 
     if (t1) {
       const s = fitSize(t1, 900, base, 940 * S, 'jp');
-      txt(ctx, t1, 72 * S, y1, { size: s, weight: 900, color: '#FFE600', lang: 'jp' });
+      txt(ctx, t1, 72 * S, y1, { size: s, weight: 900, color: accentColor('#FFE600'), lang: 'jp' });
     }
     if (t2) {
       const s = fitSize(t2, 900, base, 940 * S, 'jp');
-      txt(ctx, t2, 72 * S, y1 + 112 * S, { size: s, weight: 900, color: '#FFFFFF', lang: 'jp' });
+      txt(ctx, t2, 72 * S, y1 + 112 * S, { size: s, weight: 900, color: mainColor('#FFFFFF'), lang: 'jp' });
     }
 
     const divY = y1 + (t2 ? 168 : 96) * S;
@@ -1303,7 +1503,7 @@
 
     let y = divY + 78 * S;
     parcels.forEach(function (p) {
-      if (y <= limit) txt(ctx, p.text, 120 * S, y, { size: p.size, weight: 600, color: '#F2F2F3', lang: 'jp' });
+      if (y <= limit) txt(ctx, p.text, 120 * S, y, { size: p.size, weight: 600, color: mainColor('#F2F2F3'), lang: 'jp' });
       y += lhB + 12 * S;
     });
 
@@ -1397,6 +1597,16 @@
   }
 
   /* ── 6. 화면 동기화 ────────────────────────────────────── */
+  function outText(el, v) {
+    const n = +v || 0;
+    if (el.dataset.scale) return Math.round(n * 100) + '%';
+    if (el.dataset.unit) {
+      const r = Math.round(n * 10) / 10;
+      return (r > 0 ? '+' : '') + (Number.isInteger(r) ? String(r) : r.toFixed(1)) + el.dataset.unit;
+    }
+    return String(Math.round(n));
+  }
+
   function syncFields() {
     $$('[data-k]').forEach(function (el) {
       const v = getPath(el.dataset.k);
@@ -1406,10 +1616,24 @@
         el.value = String(Math.round((v == null ? 0 : v) * sc));
       } else el.value = (v == null ? '' : v);
       const o = el.closest('.slider') ? el.closest('.slider').querySelector('output') : null;
-      if (o && el.type === 'range') {
-        const val = (v == null ? 0 : v);
-        o.textContent = el.dataset.scale ? Math.round(val * 100) + '%' : String(Math.round(val));
-      }
+      if (o && el.type === 'range') o.textContent = outText(el, v);
+    });
+    syncFontUI();
+  }
+
+  function syncFontUI() {
+    const f = state.font;
+    $$('#swMain [data-color]').forEach(function (b) { b.classList.toggle('on', (b.dataset.color || '') === (f.color || '')); });
+    $$('#swAccent [data-color]').forEach(function (b) { b.classList.toggle('on', (b.dataset.color || '') === (f.accent || '')); });
+    $$('#fontChips [data-font]').forEach(function (b) { b.classList.toggle('on', b.dataset.font === f.family); });
+    const pm = $('#colorPickMain'), pa = $('#colorPickAccent');
+    if (pm) pm.value = f.color || '#FFFFFF';
+    if (pa) pa.value = f.accent || ACC[state.account].accent;
+    const fd = FONTS[f.family] || FONTS.pretendard;
+    const sp = +f.spacing || 0;
+    $('#fontNameEm').textContent = fd.label + (sp ? ' · 자간 ' + (sp > 0 ? '+' : '') + sp : '');
+    $$('#sizeQuick button').forEach(function (b) {
+      b.classList.toggle('on', Math.round(state.scale * 100) === +b.dataset.size);
     });
   }
 
@@ -1935,7 +2159,8 @@
     setPath(el.dataset.k, v);
     if (el.type === 'range') {
       const o = el.closest('.slider') ? el.closest('.slider').querySelector('output') : null;
-      if (o) o.textContent = el.dataset.scale ? Math.round(v * 100) + '%' : String(Math.round(v));
+      if (o) o.textContent = outText(el, v);
+      if (el.dataset.k === 'font.spacing' || el.dataset.k === 'scale') syncFontUI();
     }
     if (el.dataset.k === 'sekai.line.titleOn') $('#titleBlock').hidden = !v;
     if (el.dataset.k === 'winnie.inset.on') document.body.classList.toggle('inset-on', !!v);
@@ -1977,6 +2202,40 @@
       updateVisibility();
       render();
       saveSoon();
+    });
+  });
+
+  /* 글씨 도구 — 색 · 크기 · 글씨체 */
+  function applyFont(partial) {
+    Object.keys(partial).forEach(function (k) { state.font[k] = partial[k]; });
+    syncFontUI();
+    render();
+    saveSoon();
+  }
+  $$('#swMain [data-color]').forEach(function (b) {
+    b.addEventListener('click', function () { applyFont({ color: b.dataset.color || '' }); });
+  });
+  $$('#swAccent [data-color]').forEach(function (b) {
+    b.addEventListener('click', function () { applyFont({ accent: b.dataset.color || '' }); });
+  });
+  $('#colorPickMain').addEventListener('input', function () { applyFont({ color: this.value }); });
+  $('#colorPickAccent').addEventListener('input', function () { applyFont({ accent: this.value }); });
+  $$('#sizeQuick button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.scale = clamp(+b.dataset.size / 100, 0.7, 1.5);
+      syncFields();
+      render();
+      saveSoon();
+    });
+  });
+  $$('#fontChips [data-font]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (state.font.family === b.dataset.font) return;
+      state.font.family = b.dataset.font;
+      syncFontUI();
+      render();
+      saveSoon();
+      loadFonts();
     });
   });
 
@@ -2095,6 +2354,64 @@
   });
   document.addEventListener('focusout', function () { document.body.classList.remove('editing'); });
 
+  /* ── 미리보기 확대 ──────────────────────────────────────── */
+  const zoomModal = $('#zoomModal'), zoomStage = $('#zoomStage'), zoomImg = $('#zoomImg'), zoomToggleBtn = $('#zoomToggle');
+  let zoomActual = false;
+
+  function setZoomMode(actual) {
+    zoomActual = !!actual;
+    zoomStage.classList.toggle('actual', zoomActual);
+    zoomToggleBtn.textContent = zoomActual ? '맞춤' : '1:1';
+    if (zoomActual) {
+      /* 1:1에서는 가운데(제목 쪽)를 먼저 보여 줘요 */
+      requestAnimationFrame(function () {
+        zoomStage.scrollLeft = Math.max(0, (zoomStage.scrollWidth - zoomStage.clientWidth) / 2);
+        zoomStage.scrollTop = Math.max(0, (zoomStage.scrollHeight - zoomStage.clientHeight) * 0.6);
+      });
+    } else {
+      zoomStage.scrollTop = 0;
+      zoomStage.scrollLeft = 0;
+    }
+  }
+  function zoomRefresh() {
+    if (zoomModal.hidden) return;
+    try { zoomImg.src = exportDataUrl(); } catch (e) { /* ignore */ }
+  }
+  function openZoom() {
+    try { zoomImg.src = exportDataUrl(); }
+    catch (e) { toast('확대 화면을 만들지 못했어요. 다시 한 번 눌러 주세요.'); return; }
+    $('#zoomInfo').textContent = dims().W + ' × ' + dims().H + ' · 원본';
+    zoomModal.hidden = false;
+    document.body.classList.add('zooming');
+    setZoomMode(false);
+    $('#zoomClose').focus({ preventScroll: true });
+  }
+  function closeZoom() {
+    if (zoomModal.hidden) return;
+    zoomModal.hidden = true;
+    document.body.classList.remove('zooming');
+    zoomImg.removeAttribute('src');
+    setZoomMode(false);
+  }
+  $('#btnZoom').addEventListener('click', function (e) { e.stopPropagation(); openZoom(); });
+  zoomToggleBtn.addEventListener('click', function () { setZoomMode(!zoomActual); });
+  $('#zoomClose').addEventListener('click', closeZoom);
+  zoomStage.addEventListener('click', function (e) { if (e.target === zoomStage) closeZoom(); });
+  zoomImg.addEventListener('click', function () { setZoomMode(!zoomActual); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !zoomModal.hidden) closeZoom();
+  });
+
+  /* 미리보기 톡 치면 확대 (끌어서 사진 옮기기는 그대로) */
+  let tap = null;
+  board.addEventListener('pointerdown', function (e) { tap = { x: e.clientX, y: e.clientY, t: Date.now() }; });
+  board.addEventListener('pointerup', function (e) {
+    if (!tap) return;
+    const moved = Math.abs(e.clientX - tap.x) + Math.abs(e.clientY - tap.y) > 10;
+    if (!moved && Date.now() - tap.t < 900) openZoom();
+    tap = null;
+  });
+
   /* 토스트 */
   let toastTimer = 0;
   function toast(msg) {
@@ -2106,13 +2423,32 @@
   }
 
   /* 폰트 */
+  let fontsListening = false;
+  function refreshAfterFonts() { mcCache.clear(); render(); zoomRefresh(); }
   function loadFonts() {
     if (!document.fonts) return;
-    ['900 40px Pretendard', '700 40px Pretendard', '900 40px "M PLUS 1p"', '700 40px "M PLUS 1p"'].forEach(function (f) {
-      try { document.fonts.load(f); } catch (e) { /* ignore */ }
+    const f = FONTS[state.font.family] || FONTS.pretendard;
+    const specs = [];
+    f.weights.forEach(function (w) {
+      specs.push(w + ' 64px "' + f.ko + '"');
+      specs.push(w + ' 64px "' + f.jp + '"');
     });
-    document.fonts.ready.then(function () { render(); });
-    setTimeout(render, 1200);
+    [
+      '700 64px "Pretendard"', '900 64px "Pretendard"',
+      '700 64px "M PLUS 1p"', '900 64px "M PLUS 1p"',
+      '700 64px "Noto Sans JP"', '900 64px "Noto Sans JP"'
+    ].forEach(function (s) { specs.push(s); });
+    const jobs = specs.map(function (s) {
+      try { return document.fonts.load(s); } catch (e) { return null; }
+    }).filter(Boolean);
+    Promise.all(jobs).then(refreshAfterFonts).catch(function () { });
+    document.fonts.ready.then(refreshAfterFonts);
+    setTimeout(refreshAfterFonts, 1200);
+    setTimeout(refreshAfterFonts, 3000);
+    if (!fontsListening && document.fonts.addEventListener) {
+      fontsListening = true;
+      document.fonts.addEventListener('loadingdone', refreshAfterFonts);
+    }
   }
 
   /* ── 12. 시작 ──────────────────────────────────────────── */
@@ -2130,6 +2466,11 @@
     syncAll: syncAll,
     exportBlob: exportBlob,
     exportDataUrl: exportDataUrl,
+    measure: tw,
+    fonts: FONTS,
+    openZoom: openZoom,
+    closeZoom: closeZoom,
+    get zoomOpen() { return !zoomModal.hidden; },
     setPhotoFromDataUrl: function (path, dataUrl) {
       return new Promise(function (res) {
         const img = new Image();
