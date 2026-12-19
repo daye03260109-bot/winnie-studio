@@ -349,6 +349,20 @@
   .quick{display:flex;gap:6px;margin-top:8px}
   .quick button{flex:1;padding:7px 4px;border-radius:10px;background:#FBF4F9;border:1px solid #F2E7F1;font-size:11.5px;font-weight:800;color:#8A8090}
   .quick button.on{background:#fff;border-color:#FFB7D0;color:#C4507F;box-shadow:var(--shadow-sm)}
+  /* ── 글씨 크기 스테퍼 — 실수 터치로 값이 바뀌지 않게 화살표 버튼으로만 조절 ── */
+  .stepper{display:flex;align-items:center;gap:8px;min-height:44px}
+  .stepper .stepbtn{
+    flex:0 0 auto;width:54px;height:42px;border-radius:12px;background:#FBF4F9;border:1.5px solid #F2E7F1;
+    color:#C4507F;font-size:15px;font-weight:900;line-height:1;display:inline-flex;align-items:center;justify-content:center;
+    cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;transition:.12s;
+  }
+  .stepper .stepbtn:active{background:#FFE9F2;border-color:#FFB7D0;transform:scale(.96)}
+  .stepper .stepbtn:disabled{opacity:.3;cursor:default;transform:none;background:#FBF4F9;border-color:#F2E7F1}
+  .stepper output{
+    flex:1;min-width:0;min-height:42px;display:flex;align-items:center;justify-content:center;
+    background:#fff;border:1.5px solid #F1E6F0;border-radius:12px;
+    font-size:14px;font-weight:900;color:#6C6472;text-align:center;
+  }
   .swatches{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:34px}
   .sw{width:34px;height:34px;border-radius:50%;background:var(--c,#fff);border:2px solid #fff;box-shadow:0 0 0 1.5px #E3D3E2,0 2px 6px rgba(190,140,170,.18);transition:.12s;position:relative}
   .sw.on{box-shadow:0 0 0 2.5px #FF8FB6,0 3px 9px rgba(255,150,190,.45)}
@@ -757,8 +771,17 @@
       <h2><span class="num">4</span> 글씨 <em id="fontNameEm">프리텐다드</em></h2>
 
       <div class="row">
+        <label>제목 정렬 <span class="sub">제목 두 줄에 함께 적용 · 모든 템플릿에 함께 바뀌어요</span></label>
+        <div class="seg wide" id="titleAlignSeg">
+          <button type="button" data-align="left">⬅️ 왼쪽</button>
+          <button type="button" data-align="center">↔️ 가운데</button>
+        </div>
+        <div class="note" id="titleAlignNote"></div>
+      </div>
+
+      <div class="row">
         <label>제목 첫줄 크기 <span class="sub">제목 첫 번째 줄만 커지거나 작아져요</span></label>
-        <div class="slider"><input type="range" min="60" max="160" step="1" data-scale="100" data-k="title1Scale"><output>100%</output></div>
+        <div class="stepper" data-stepk="title1Scale" data-step="0.05" data-min="0.6" data-max="1.6" data-scale="100"><button class="stepbtn" type="button" data-dir="-1" aria-label="제목 첫줄 크기 작게">◀</button><output>100%</output><button class="stepbtn" type="button" data-dir="1" aria-label="제목 첫줄 크기 크게">▶</button></div>
         <div class="quick" id="title1SizeQuick">
           <button type="button" data-size="80">80%</button>
           <button type="button" data-size="100">100%</button>
@@ -769,7 +792,7 @@
 
       <div class="row">
         <label>제목 둘째줄 크기 <span class="sub">제목 두 번째 줄만 커지거나 작아져요</span></label>
-        <div class="slider"><input type="range" min="60" max="160" step="1" data-scale="100" data-k="title2Scale"><output>100%</output></div>
+        <div class="stepper" data-stepk="title2Scale" data-step="0.05" data-min="0.6" data-max="1.6" data-scale="100"><button class="stepbtn" type="button" data-dir="-1" aria-label="제목 둘째줄 크기 작게">◀</button><output>100%</output><button class="stepbtn" type="button" data-dir="1" aria-label="제목 둘째줄 크기 크게">▶</button></div>
         <div class="quick" id="title2SizeQuick">
           <button type="button" data-size="80">80%</button>
           <button type="button" data-size="100">100%</button>
@@ -780,7 +803,7 @@
 
       <div class="row">
         <label>내용 크기 <span class="sub">본문·선택지·출처만 커져요</span></label>
-        <div class="slider"><input type="range" min="60" max="160" step="1" data-scale="100" data-k="bodyScale"><output>100%</output></div>
+        <div class="stepper" data-stepk="bodyScale" data-step="0.05" data-min="0.6" data-max="1.6" data-scale="100"><button class="stepbtn" type="button" data-dir="-1" aria-label="내용 크기 작게">◀</button><output>100%</output><button class="stepbtn" type="button" data-dir="1" aria-label="내용 크기 크게">▶</button></div>
         <div class="quick" id="bodySizeQuick">
           <button type="button" data-size="80">80%</button>
           <button type="button" data-size="100">100%</button>
@@ -791,7 +814,7 @@
 
       <div class="row">
         <label>제목 행간 <span class="sub">제목 줄 사이 간격</span></label>
-        <div class="slider"><input type="range" min="70" max="160" step="5" data-scale="100" data-k="titleLeading"><output>100%</output></div>
+        <div class="stepper" data-stepk="titleLeading" data-step="0.05" data-min="0.7" data-max="1.6" data-scale="100"><button class="stepbtn" type="button" data-dir="-1" aria-label="제목 행간 좁게">◀</button><output>100%</output><button class="stepbtn" type="button" data-dir="1" aria-label="제목 행간 넓게">▶</button></div>
         <div class="quick" id="titleLeadingQuick">
           <button type="button" data-size="80">80%</button>
           <button type="button" data-size="100">100%</button>
@@ -802,7 +825,7 @@
 
       <div class="row">
         <label>내용 행간 <span class="sub">본문·선택지·말풍선 줄 사이 간격</span></label>
-        <div class="slider"><input type="range" min="70" max="160" step="5" data-scale="100" data-k="bodyLeading"><output>100%</output></div>
+        <div class="stepper" data-stepk="bodyLeading" data-step="0.05" data-min="0.7" data-max="1.6" data-scale="100"><button class="stepbtn" type="button" data-dir="-1" aria-label="내용 행간 좁게">◀</button><output>100%</output><button class="stepbtn" type="button" data-dir="1" aria-label="내용 행간 넓게">▶</button></div>
         <div class="quick" id="bodyLeadingQuick">
           <button type="button" data-size="80">80%</button>
           <button type="button" data-size="100">100%</button>
@@ -813,7 +836,7 @@
 
       <div class="row">
         <label>글씨 자간 <span class="sub">+ 넓게 · − 좁게</span></label>
-        <div class="slider"><input type="range" min="-4" max="10" step="0.5" data-unit="px" data-k="font.spacing"><output>0px</output></div>
+        <div class="stepper" data-stepk="font.spacing" data-step="0.5" data-min="-4" data-max="10" data-unit="px"><button class="stepbtn" type="button" data-dir="-1" aria-label="글씨 자간 좁게">◀</button><output>0px</output><button class="stepbtn" type="button" data-dir="1" aria-label="글씨 자간 넓게">▶</button></div>
       </div>
 
       <div class="row">
@@ -888,11 +911,11 @@
         <div class="posgrid">
           <div>
             <div class="lab" style="margin:0 0 2px">제목 위치</div>
-            <div class="slider"><input type="range" min="-250" max="250" step="5" data-unit="px" data-k="pos.title"><output>0px</output></div>
+            <div class="stepper" data-stepk="pos.title" data-step="5" data-min="-250" data-max="250" data-unit="px"><button class="stepbtn" type="button" data-dir="-1" aria-label="제목 위치 올리기">◀</button><output>0px</output><button class="stepbtn" type="button" data-dir="1" aria-label="제목 위치 내리기">▶</button></div>
           </div>
           <div>
             <div class="lab" style="margin:0 0 2px">내용 위치</div>
-            <div class="slider"><input type="range" min="-250" max="250" step="5" data-unit="px" data-k="pos.body"><output>0px</output></div>
+            <div class="stepper" data-stepk="pos.body" data-step="5" data-min="-250" data-max="250" data-unit="px"><button class="stepbtn" type="button" data-dir="-1" aria-label="내용 위치 올리기">◀</button><output>0px</output><button class="stepbtn" type="button" data-dir="1" aria-label="내용 위치 내리기">▶</button></div>
           </div>
         </div>
         <button class="pillbtn wide" type="button" id="posReset" style="margin-top:9px">위치 초기화</button>
@@ -1087,6 +1110,19 @@
     });
     return m;
   })();
+
+  /* 제목 정렬 — 'left' / 'center'를 고르면 모든 템플릿의 제목 줄에 똑같이 적용해요.
+     고르지 않았을 때(기본 '')는 템플릿마다 지금까지의 정렬을 그대로 써요.
+     · 원래 가운데: @winnie__zip 사진+제목 · @simsim_zip 이미지 카드/텍스트 퀴즈 · @sekai__clip LINE 톡방
+     · 원래 왼쪽  : @simsim_zip 글 카드 · @sekai__clip 메시지 카드 */
+  const TITLE_ALIGN_DEFAULT = {
+    'winnie:photo': 'center',
+    'simsim:card': 'center',
+    'simsim:quiz': 'center',
+    'simsim:text': 'left',
+    'sekai:line': 'center',
+    'sekai:message': 'left'
+  };
 
   /* ── 1. 유틸 ───────────────────────────────────────────── */
   const $ = function (s) { return document.querySelector(s); };
@@ -1427,6 +1463,12 @@
   /* 제목·내용 위치 (릴스 1080×1920 기준 px — 3:4에서는 비율대로 줄어요) */
   function posTitle(S) { return (+((state.pos || {}).title) || 0) * S; }
   function posBody(S) { return (+((state.pos || {}).body) || 0) * S; }
+  /* 지금 템플릿에 적용할 제목 정렬 — 고른 값이 있으면 그 값, 없으면 템플릿 원래 정렬 */
+  function titleAlign() {
+    if (state.titleAlign === 'left' || state.titleAlign === 'center') return state.titleAlign;
+    return TITLE_ALIGN_DEFAULT[state.account + ':' + state.mode[state.account]] || 'left';
+  }
+  function titleCentered() { return titleAlign() === 'center'; }
   function contrastInk(hex) {
     const h = String(hex || '').replace('#', '');
     if (h.length !== 6) return '#14161A';
@@ -1443,6 +1485,8 @@
       account: 'winnie',
       mode: { winnie: 'photo', simsim: 'card', sekai: 'line' },
       format: 'reels',
+      /* 제목 정렬 — ''이면 템플릿 원래 정렬, 'left' / 'center'면 모든 템플릿에 적용 */
+      titleAlign: '',
       scale: 1,
       title1Scale: 1,
       title2Scale: 1,
@@ -1534,6 +1578,7 @@
         out.mode[out.account] = MODES[out.account][0].id;
       }
       out.format = out.format === 'feed' ? 'feed' : 'reels';
+      out.titleAlign = (out.titleAlign === 'left' || out.titleAlign === 'center') ? out.titleAlign : '';
       out.winnie.inset.side = out.winnie.inset.side === 'right' ? 'right' : 'left';
       out.simsim.quiz.n = clamp(+out.simsim.quiz.n || 4, 2, 4);
       out.sekai.line.bubbles = (out.sekai.line.bubbles || []).slice(0, 6);
@@ -1617,6 +1662,7 @@
     try {
       localStorage.setItem(STORE_KEY, JSON.stringify({
         account: state.account, mode: state.mode, format: state.format,
+        titleAlign: state.titleAlign,
         title1Scale: state.title1Scale, title2Scale: state.title2Scale, bodyScale: state.bodyScale,
         titleLeading: state.titleLeading, bodyLeading: state.bodyLeading,
         safe: state.safe, font: state.font, pos: state.pos, marks: state.marks,
@@ -1700,18 +1746,22 @@
     const shiftUp = Math.max(0, lastBaseline - (1530 * S + yBody));
     l1Last -= shiftUp; l2First -= shiftUp;
 
+    /* 제목 정렬 — 가운데면 캔버스 가운데, 왼쪽이면 제목 영역(maxW) 왼쪽 끝에 붙여요 */
+    const centered = titleCentered();
+    const tX = centered ? W / 2 : (W - maxW) / 2;
+    const tAlign = centered ? 'center' : 'left';
     if (n1) {
       r1.lines.forEach(function (t, i) {
-        txt(ctx, t.text, W / 2, l1Last - (n1 - 1 - i) * lh1, {
-          size: s1, weight: 900, align: 'center', color: title1Color(),
+        txt(ctx, t.text, tX, l1Last - (n1 - 1 - i) * lh1, {
+          size: s1, weight: 900, align: tAlign, color: title1Color(),
           spans: sp1, start: t.start, shadow: true, blur: 16, oy: 6, lang: 'ko'
         });
       });
     }
     if (n2) {
       r2.lines.forEach(function (t, i) {
-        txt(ctx, t.text, W / 2, l2First + i * lh2, {
-          size: s2, weight: 900, align: 'center', color: title2Color(),
+        txt(ctx, t.text, tX, l2First + i * lh2, {
+          size: s2, weight: 900, align: tAlign, color: title2Color(),
           spans: sp2, start: t.start, shadow: true, blur: 16, oy: 6, lang: 'ko'
         });
       });
@@ -1906,11 +1956,14 @@
     const t1 = String(st.t1 || '').trim();
     const t2 = String(st.t2 || '').trim();
     const lay = layoutCardTitle(t1, t2, S, maxW, yTitle, tl);
+    const centered = titleCentered();
+    const tX = centered ? W / 2 : (W - maxW) / 2;
+    const tAlign = centered ? 'center' : 'left';
     lay.g1.forEach(function (ln) {
-      txt(ctx, ln.text, W / 2, ln.baseline, { size: ln.size, weight: 900, align: 'center', color: title1Color(), spans: titleSpans('simsim.card.t1'), start: ln.start, lang: 'ko' });
+      txt(ctx, ln.text, tX, ln.baseline, { size: ln.size, weight: 900, align: tAlign, color: title1Color(), spans: titleSpans('simsim.card.t1'), start: ln.start, lang: 'ko' });
     });
     lay.g2.forEach(function (ln) {
-      txt(ctx, ln.text, W / 2, ln.baseline, { size: ln.size, weight: 900, align: 'center', color: title2Color(), spans: titleSpans('simsim.card.t2'), start: ln.start, lang: 'ko' });
+      txt(ctx, ln.text, tX, ln.baseline, { size: ln.size, weight: 900, align: tAlign, color: title2Color(), spans: titleSpans('simsim.card.t2'), start: ln.start, lang: 'ko' });
     });
 
     /* 사진 영역 — 흰 카드·테두리 없이 제목 아래부터 아래 띄까지.
@@ -1965,11 +2018,14 @@
     const t1 = String(st.t1 || '').trim();
     const t2 = String(st.t2 || '').trim();
     const lay = layoutCardTitle(t1, t2, S, maxW, yTitle, tl);
+    const centered = titleCentered();
+    const tX = centered ? W / 2 : (W - maxW) / 2;
+    const tAlign = centered ? 'center' : 'left';
     lay.g1.forEach(function (ln) {
-      txt(ctx, ln.text, W / 2, ln.baseline, { size: ln.size, weight: 900, align: 'center', color: title1Color(), spans: titleSpans('simsim.quiz.t1'), start: ln.start, lang: 'ko' });
+      txt(ctx, ln.text, tX, ln.baseline, { size: ln.size, weight: 900, align: tAlign, color: title1Color(), spans: titleSpans('simsim.quiz.t1'), start: ln.start, lang: 'ko' });
     });
     lay.g2.forEach(function (ln) {
-      txt(ctx, ln.text, W / 2, ln.baseline, { size: ln.size, weight: 900, align: 'center', color: title2Color(), spans: titleSpans('simsim.quiz.t2'), start: ln.start, lang: 'ko' });
+      txt(ctx, ln.text, tX, ln.baseline, { size: ln.size, weight: 900, align: tAlign, color: title2Color(), spans: titleSpans('simsim.quiz.t2'), start: ln.start, lang: 'ko' });
     });
 
     /* 질문 */
@@ -2137,9 +2193,13 @@
 
     if (titleLines.length) {
       const gTop = yTop + yTitle;
+      /* 제목 정렬 — 가운데면 캔버스 가운데, 왼쪽이면 제목 칸(titleX) 왼쪽에 붙여요 */
+      const centered = titleCentered();
+      const tX = centered ? W / 2 : titleX;
+      const tAlign = centered ? 'center' : 'left';
       titleLines.forEach(function (ln, i) {
-        txt(ctx, ln.text, titleX, gTop + titleBaselines[i], {
-          size: ln.size, weight: 900, color: ln.color, lang: 'ko',
+        txt(ctx, ln.text, tX, gTop + titleBaselines[i], {
+          size: ln.size, weight: 900, align: tAlign, color: ln.color, lang: 'ko',
           spans: titleSpans(ln.key), start: ln.start
         });
       });
@@ -2175,7 +2235,7 @@
         bodyTop: yTop + titleBlockH + yBody, bodyBottom: y - (L.items.length ? L.gap : 0), fs: fsB, items: L.items.length,
         watermarkY: 1561 * S, bottomLimit: bottomLimit, titleLH: tLH, lh: L.lh, gap: L.gap, squeeze: L.sq,
         titleBaselines: titleBaselines, titleSizes: titleLines.map(function (ln) { return ln.size; }),
-        titleKeys: titleLines.map(function (ln) { return ln.key; })
+        titleKeys: titleLines.map(function (ln) { return ln.key; }), titleAlign: titleAlign(), titleX: titleCentered() ? W / 2 : titleX
       };
     }
 
@@ -2296,8 +2356,12 @@
       const y2 = y1 + Math.max(88 * S, ts01 * 1.15, ts02 * 1.15) * tl;
       /* 행간을 크게 올려도 상태바(시계·아이콘)를 침범하지 않게 두 줄을 같이 위로 올려요 */
       const tOver = t2 ? Math.max(0, (y2 + f2 * 0.28) - 264 * S) : 0;
-      if (t1) txt(ctx, t1, W / 2, y1 - tOver, { size: f1, weight: 900, align: 'center', color: title1Color(), spans: titleSpans('sekai.line.t1'), start: 0, lang: 'jp' });
-      if (t2) txt(ctx, t2, W / 2, y2 - tOver, { size: f2, weight: 900, align: 'center', color: title2Color(), spans: titleSpans('sekai.line.t2'), start: 0, lang: 'jp' });
+      /* 제목 정렬 — 가운데면 캔버스 가운데, 왼쪽이면 제목 영역(maxTW) 왼쪽 끝 */
+      const lCentered = titleCentered();
+      const lTX = lCentered ? W / 2 : 50 * S;
+      const lTAlign = lCentered ? 'center' : 'left';
+      if (t1) txt(ctx, t1, lTX, y1 - tOver, { size: f1, weight: 900, align: lTAlign, color: title1Color(), spans: titleSpans('sekai.line.t1'), start: 0, lang: 'jp' });
+      if (t2) txt(ctx, t2, lTX, y2 - tOver, { size: f2, weight: 900, align: lTAlign, color: title2Color(), spans: titleSpans('sekai.line.t2'), start: 0, lang: 'jp' });
     }
 
     /* 상태바 */
@@ -2486,9 +2550,13 @@
 
     if (titleLines.length) {
       const gTop = yTop + yTitle;
+      /* 제목 정렬 — 가운데면 캔버스 가운데, 왼쪽이면 제목 칸(titleX) 왼쪽에 붙여요 */
+      const centered = titleCentered();
+      const tX = centered ? W / 2 : titleX;
+      const tAlign = centered ? 'center' : 'left';
       titleLines.forEach(function (ln, i) {
-        txt(ctx, ln.text, titleX, gTop + titleBaselines[i], {
-          size: ln.size, weight: 900, color: ln.color, lang: 'jp',
+        txt(ctx, ln.text, tX, gTop + titleBaselines[i], {
+          size: ln.size, weight: 900, align: tAlign, color: ln.color, lang: 'jp',
           spans: titleSpans(ln.key), start: ln.start
         });
       });
@@ -2523,7 +2591,7 @@
         bodyTop: yTop + titleBlockH + yBody, bodyBottom: y - (L.items.length ? L.gap : 0), fs: fsB, items: L.items.length,
         titleLH: tLH, lh: L.lh, gap: L.gap, squeeze: L.sq,
         titleBaselines: titleBaselines, titleSizes: titleLines.map(function (ln) { return ln.size; }),
-        titleKeys: titleLines.map(function (ln) { return ln.key; })
+        titleKeys: titleLines.map(function (ln) { return ln.key; }), titleAlign: titleAlign(), titleX: titleCentered() ? W / 2 : titleX
       };
     }
 
@@ -2638,6 +2706,60 @@
     return String(Math.round(n));
   }
 
+  /* ── 글씨 크기 스테퍼 ─────────────────────────────────────
+     · 모바일에서 스크롤하다 슬라이더를 잘못 터치해 값이 바뀌지 않게,
+       range 슬라이더 대신 ◀ · 값 · ▶ 버튼으로만 값을 바꿔요.
+     · 짧게 누르면 한 칸(크기 5%), 길게 누르면 누르고 있는 동안 계속 움직여요. */
+  function stepDecimals(step) {
+    const s = String(step);
+    const dot = s.indexOf('.');
+    return dot < 0 ? 0 : s.length - dot - 1;
+  }
+  function stepDef(el) {
+    return {
+      k: el.dataset.stepk,
+      step: Math.abs(+el.dataset.step || 1),
+      min: +el.dataset.min,
+      max: +el.dataset.max,
+      scale: el.dataset.scale ? +el.dataset.scale : 1
+    };
+  }
+  function fmtStep(el, v) {
+    const n = +v || 0;
+    if (el.dataset.scale) return Math.round(n * (+el.dataset.scale)) + '%';
+    if (el.dataset.unit) {
+      const r = Math.round(n * 10) / 10;
+      return (r > 0 ? '+' : '') + (Number.isInteger(r) ? String(r) : r.toFixed(1)) + el.dataset.unit;
+    }
+    return String(Math.round(n));
+  }
+  function syncSteppers() {
+    $$('.stepper[data-stepk]').forEach(function (el) {
+      const d = stepDef(el);
+      const cur = +getPath(d.k);
+      const v = isFinite(cur) ? cur : 0;
+      const out = el.querySelector('output');
+      if (out) out.textContent = fmtStep(el, v);
+      const eps = Math.pow(10, -Math.max(stepDecimals(d.step), 2)) / 2;
+      const minus = el.querySelector('.stepbtn[data-dir="-1"]');
+      const plus = el.querySelector('.stepbtn[data-dir="1"]');
+      if (minus) minus.disabled = v <= d.min + eps;
+      if (plus) plus.disabled = v >= d.max - eps;
+    });
+  }
+  function stepValue(el, dir) {
+    const d = stepDef(el);
+    const cur = +getPath(d.k);
+    const base = isFinite(cur) ? cur : 0;
+    const dec = Math.max(stepDecimals(d.step), 2);
+    const p = Math.pow(10, dec);
+    const nv = clamp(Math.round((base + dir * d.step) * p) / p, d.min, d.max);
+    if (Math.abs(nv - base) < Math.pow(10, -(dec + 1))) return false;
+    setPath(d.k, nv);
+    syncSteppers();
+    return true;
+  }
+
   function syncFields() {
     $$('[data-k]').forEach(function (el) {
       const v = getPath(el.dataset.k);
@@ -2649,6 +2771,7 @@
       const o = el.closest('.slider') ? el.closest('.slider').querySelector('output') : null;
       if (o && el.type === 'range') o.textContent = outText(el, v);
     });
+    syncSteppers();
     syncFontUI();
   }
 
@@ -2691,6 +2814,17 @@
       const v = +getPath(b.dataset.setk) || 1;
       b.classList.toggle('on', Math.round(v * 100) === +b.dataset.pct);
     });
+    /* 제목 정렬 — 지금 템플릿에 적용되는 정렬(고른 값 또는 기본값)을 표시해요 */
+    const effAlign = titleAlign();
+    $$('#titleAlignSeg button').forEach(function (b) {
+      b.classList.toggle('on', b.dataset.align === effAlign);
+    });
+    const alignNote = $('#titleAlignNote');
+    if (alignNote) {
+      alignNote.textContent = (state.titleAlign === 'left' || state.titleAlign === 'center')
+        ? '모든 템플릿 제목 → ' + (state.titleAlign === 'center' ? '가운데 정렬' : '왼쪽 정렬')
+        : '기본 정렬을 쓰고 있어요 · 이 템플릿은 ' + (effAlign === 'center' ? '가운데' : '왼쪽') + ' 정렬';
+    }
   }
 
   /* ── 제목 단어 색 UI ─────────────────────────────────────
@@ -3581,6 +3715,56 @@
     });
   });
 
+  /* 제목 정렬 버튼 — 고르면 모든 템플릿의 제목 줄에 함께 적용돼요 */
+  $$('#titleAlignSeg button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      const v = b.dataset.align === 'center' ? 'center' : 'left';
+      if (state.titleAlign === v) return;
+      state.titleAlign = v;
+      syncFontUI();
+      render();
+      saveSoon();
+      toast('제목 정렬 → ' + (v === 'center' ? '가운데' : '왼쪽') + ' · 모든 템플릿에 적용돼요');
+    });
+  });
+
+  /* 글씨 크기 스테퍼 — ◀ ▶ 버튼을 눌렀을 때만 값이 바뀌어요 (꾹 누르면 계속) */
+  $$('.stepper[data-stepk]').forEach(function (el) {
+    let holdT = 0, repT = 0, lastPtr = 0;
+    function stopHold() { clearTimeout(holdT); clearInterval(repT); holdT = 0; repT = 0; }
+    function applyStep(dir) {
+      if (!stepValue(el, dir)) return;
+      syncFontUI();
+      render();
+      saveSoon();
+    }
+    $$('.stepbtn', el).forEach(function (btn) {
+      const dir = +btn.dataset.dir < 0 ? -1 : 1;
+      btn.addEventListener('pointerdown', function (e) {
+        if (btn.disabled) return;
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        lastPtr = Date.now();
+        stopHold();
+        applyStep(dir);
+        holdT = setTimeout(function () {
+          repT = setInterval(function () {
+            if (btn.disabled) { stopHold(); return; }
+            applyStep(dir);
+          }, 80);
+        }, 420);
+      });
+      ['pointerup', 'pointercancel', 'pointerleave', 'blur'].forEach(function (ev) {
+        btn.addEventListener(ev, function () { lastPtr = Date.now(); stopHold(); });
+      });
+      btn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+      btn.addEventListener('click', function (e) {
+        /* 포인터로 누른 경우 pointerdown에서 이미 한 칸 옮겼어요 (키보드 Enter/Space만 여기서 처리) */
+        if (Date.now() - lastPtr < 700) { e.preventDefault(); return; }
+        applyStep(dir);
+      });
+    });
+  });
+
   /* 글씨 도구 — 색 · 크기 · 글씨체 · 위치 */
   function applyFont(partial) {
     Object.keys(partial).forEach(function (k) { state.font[k] = partial[k]; });
@@ -4115,6 +4299,7 @@
   /* 디버깅·자동화용 */
   window.WinnieStudio = {
     get state() { return state; },
+    get titleAlign() { return titleAlign(); },
     render: render,
     syncAll: syncAll,
     exportBlob: exportBlob,
